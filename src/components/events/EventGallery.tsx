@@ -26,7 +26,7 @@ export function EventGallery({ photos, title }: { photos: string[]; title: strin
               className={`overflow-hidden rounded-xl border-2 transition-[border-color,opacity] ${src === current ? 'border-sun' : 'border-transparent opacity-75 hover:opacity-100'}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" onError={() => drop(src)} className="aspect-[4/3] w-full object-cover" />
+              <img src={src} alt="" loading="lazy" decoding="async" onError={() => drop(src)} className="aspect-[4/3] w-full object-cover" />
             </button>
           ))}
         </div>

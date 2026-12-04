@@ -40,7 +40,7 @@ export function SaveButton({
           else if (next) toast('Saved', { detail: 'Find it in My Summer → Saved.' });
         });
       }}
-      className={`group relative grid ${dim} shrink-0 place-items-center rounded-full border border-line bg-paper/90 backdrop-blur transition-[transform,background-color,border-color] duration-300 hover:scale-105 hover:border-sun/40 active:scale-95 ${className}`}
+      className={`group relative grid ${dim} shrink-0 place-items-center rounded-full border border-line bg-paper/95 transition-[transform,background-color,border-color] duration-300 hover:scale-105 hover:border-sun/40 active:scale-95 ${className}`}
     >
       {burst ? <span key={burst} className="ripple" aria-hidden="true" /> : null}
       <Heart

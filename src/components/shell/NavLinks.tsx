@@ -74,7 +74,7 @@ export function BottomNav() {
   const [path, setPending] = useOptimisticPath();
   const items = NAV.filter((n) => n.href !== '/profile');
   return (
-    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-cream/85 backdrop-blur-xl backdrop-saturate-150 lg:hidden">
+    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-cream/[0.97] lg:hidden">
       <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-2">
         {items.map((item) => {
           const { href, label, icon: Icon } = item;
