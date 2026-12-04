@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { MapPin } from 'lucide-react';
@@ -47,9 +48,8 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
       <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
       <div className="relative aspect-[16/10] overflow-hidden bg-sand">
         {event.image_url ? (
-          // Provider images (Ticketmaster, Quicket, organisers) are shown as published by the source.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={event.image_url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
+          <Image src={event.image_url} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         ) : (
           <DatePanel event={event} category={category} tall />
         )}
@@ -113,8 +113,7 @@ export function EventRowItem({ event, category, showDistance }: { event: EventRo
         </div>
       </div>
       {event.image_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={event.image_url} alt="" loading="lazy" decoding="async" className="hidden h-auto w-36 shrink-0 rounded-2xl object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03] sm:block" />
+        <Image src={event.image_url} alt="" width={288} height={216} sizes="144px" className="hidden h-auto w-36 shrink-0 rounded-2xl object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03] sm:block" />
       ) : null}
       <div className="relative z-10 self-start">
         <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />

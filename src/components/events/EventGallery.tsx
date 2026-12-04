@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 
 /** The event's own photos: one large, the rest as thumbnails that swap into the large spot. */
@@ -12,8 +13,7 @@ export function EventGallery({ photos, title }: { photos: string[]; title: strin
   const drop = (src: string) => setBroken((b) => (b.includes(src) ? b : [...b, src]));
   return (
     <div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={current} alt={`${title}: photo ${shown.indexOf(current) + 1} of ${shown.length}`} onError={() => drop(current)} className="aspect-[16/9] w-full object-cover" />
+      <Image src={current} width={1200} height={675} sizes="(min-width: 768px) 720px, 100vw" priority alt={`${title}: photo ${shown.indexOf(current) + 1} of ${shown.length}`} onError={() => drop(current)} className="aspect-[16/9] h-auto w-full object-cover" />
       {shown.length > 1 ? (
         <div className="grid grid-cols-4 gap-2 p-2" role="group" aria-label="More photos">
           {shown.map((src, i) => (
@@ -25,8 +25,7 @@ export function EventGallery({ photos, title }: { photos: string[]; title: strin
               aria-pressed={src === current}
               className={`overflow-hidden rounded-xl border-2 transition-[border-color,opacity] ${src === current ? 'border-sun' : 'border-transparent opacity-75 hover:opacity-100'}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" decoding="async" onError={() => drop(src)} className="aspect-[4/3] w-full object-cover" />
+              <Image src={src} alt="" width={300} height={225} sizes="25vw" onError={() => drop(src)} className="aspect-[4/3] h-auto w-full object-cover" />
             </button>
           ))}
         </div>

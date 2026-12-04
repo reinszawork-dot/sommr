@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Event photos come from many ticketing and organiser sites; Next resizes them for phones.
+    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+    minimumCacheTTL: 2592000, // 30 days, so each photo is resized once (saves the Vercel image allowance)
   },
   poweredByHeader: false,
   async headers() {
