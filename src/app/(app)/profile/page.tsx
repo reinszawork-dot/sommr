@@ -87,7 +87,8 @@ export default async function ProfilePage() {
       </div>
 
       <p className="mt-8 text-xs leading-relaxed text-ink-3">
-        Your memories and photos are private to you. If you share your location, we store it rounded to about 100 m and only use it for nearby suggestions.
+        Your memories and photos are private to you. If you share your location, we store it rounded to about 100 m and only use it for nearby suggestions.{' '}
+        <Link href="/privacy" className="underline">Privacy policy</Link> · <Link href="/terms" className="underline">Terms</Link>
       </p>
     </Page>
   );

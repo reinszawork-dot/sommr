@@ -1024,3 +1024,42 @@ textarea,
 [role='button'] {
   touch-action: manipulation;
 }
+
+/* Privacy policy and terms pages */
+.legal h2 {
+  margin-top: 2rem;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal li + li {
+  margin-top: 0.4rem;
+}
+.legal a {
+  text-decoration: underline;
+}
+
+/* iPhone feel: cards press in under your finger, no sticky hover after a tap, no long-press callouts on the tab bar. */
+@media (hover: none) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+    border-color: var(--color-line);
+  }
+  .card-hover:active {
+    transform: scale(0.98);
+    transition-duration: 120ms;
+  }
+  nav[aria-label='Main'] a {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  nav[aria-label='Main'] a:active > span:first-child {
+    transform: scale(0.92);
+    transition: transform 120ms var(--ease-soft);
+  }
+}
