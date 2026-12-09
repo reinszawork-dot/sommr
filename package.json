@@ -2,7 +2,7 @@
   "name": "sommr",
   "version": "0.1.0",
   "private": true,
-  "description": "SOMMR \u2014 a South African summer lifestyle and discovery platform. Make this summer count.",
+  "description": "SOMMR — a South African summer lifestyle and discovery platform. Make this summer count.",
   "type": "module",
   "engines": {
     "node": ">=20.9.0"
@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.16",
+    "@vercel/analytics": "2.0.1",
     "lucide-react": "1.73.0",
     "maplibre-gl": "6.18.0",
     "motion": "14.9.0",

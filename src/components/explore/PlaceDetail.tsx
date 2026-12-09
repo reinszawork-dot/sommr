@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { ArrowLeft, Check, Clock, ExternalLink, Globe, Heart, ListPlus, Navigation, Phone, Star } from 'lucide-react';
 import { CategoryPill, type CategoryLite } from '@/components/common/CategoryGlyph';
 import { Spinner } from '@/components/ui/Spinner';
+import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 import { useToast } from '@/components/ui/Toast';
 import { prettyOpeningHours } from '@/lib/opening-hours';
 import { addBucketAction, markPlaceAction } from '@/server/actions/activity';
@@ -57,6 +58,7 @@ export function PlaceDetail({
   onChange?: (patch: Partial<PlaceDetailData>) => void;
 }) {
   const toast = useToast();
+  const askToJoin = useSignUpPrompt();
   const [saved, setSaved] = useState(place.saved);
   const [visited, setVisited] = useState(place.visited);
   const [pending, start] = useTransition();
@@ -66,6 +68,7 @@ export function PlaceDetail({
   const dir = directionsLinks(place.lat, place.lng);
 
   const mark = (field: 'saved' | 'visited', next: boolean) => {
+    if (askToJoin?.(field === 'saved' ? 'Save it for later' : 'Keep track of where you’ve been')) return;
     setBusy(field);
     if (field === 'saved') setSaved(next);
     else setVisited(next);
@@ -188,6 +191,7 @@ export function PlaceDetail({
           type="button"
           className="btn btn-soft btn-sm"
           onClick={() =>
+            askToJoin?.('Start your summer bucket list') ||
             start(async () => {
               const r = await addBucketAction({ title: `Visit ${place.name}`, placeId: place.id });
               if (!r.ok) return toast(r.error, { tone: 'error' });

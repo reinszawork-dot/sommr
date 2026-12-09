@@ -1,9 +1,10 @@
 'use client';
 
 import { Share2 } from 'lucide-react';
+import { track } from '@/components/analytics/track';
 import { useToast } from '@/components/ui/Toast';
 
-export function ShareButton({ title, text, className = 'btn btn-ghost' }: { title: string; text?: string; className?: string }) {
+export function ShareButton({ title, text, eventId, className = 'btn btn-ghost' }: { title: string; text?: string; eventId?: string; className?: string }) {
   const toast = useToast();
   return (
     <button
@@ -17,6 +18,7 @@ export function ShareButton({ title, text, className = 'btn btn-ghost' }: { titl
             await navigator.clipboard.writeText(url);
             toast('Link copied');
           }
+          track('share', { eventId });
         } catch {
           /* share sheet dismissed */
         }

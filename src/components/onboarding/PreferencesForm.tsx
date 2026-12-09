@@ -16,10 +16,13 @@ export function PreferencesForm({
   action,
   initial,
   mode,
+  next,
 }: {
   action: Action;
   initial: { city: string | null; interests: string[]; lat: number | null; lng: number | null; name?: string };
   mode: 'onboarding' | 'settings';
+  /** Onboarding only: where to go afterwards (e.g. the event a visitor wanted to save). */
+  next?: string;
 }) {
   const [state, formAction] = useActionState<PrefsState, FormData>(action, {});
   const [step, setStep] = useState(mode === 'onboarding' ? 0 : -1);
@@ -70,6 +73,7 @@ export function PreferencesForm({
   return (
     <form action={formAction} className="space-y-10">
       <input type="hidden" name="city" value={city} />
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       {coords ? (
         <>
           <input type="hidden" name="lat" value={coords.lat} />

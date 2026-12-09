@@ -1,4 +1,4 @@
-import { apiError, apiRateLimit, apiUser, json, num, placeDto } from '@/server/api';
+import { apiError, apiRateLimit, apiViewer, json, placeDto } from '@/server/api';
 import { ensureCells, cellsForBbox, MAX_SYNC_SPAN, placesInBbox } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
 import { listEvents } from '@/server/events/service';
@@ -9,10 +9,10 @@ export const maxDuration = 60;
  * GET /api/places?bbox=west,south,east,north&categories=a,b&q=
  * Real places inside the map view. Fresh OpenStreetMap data is fetched for the
  * visible area when it's zoomed in enough; wider views show what's cached.
+ * Public: visitors get the same places, without saved/visited marks.
  */
 export async function GET(req: Request) {
-  const user = await apiUser();
-  if (user instanceof Response) return user;
+  const user = await apiViewer();
   const u = new URL(req.url);
   const parts = (u.searchParams.get('bbox') ?? '').split(',').map(Number);
   if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n))) return apiError(400, 'Invalid bbox.');
@@ -45,10 +45,10 @@ export async function GET(req: Request) {
   }
   const [places, events] = await Promise.all([
     osmCats.length || chosen.some((c) => c.osm_filters.length === 0 && c.event_categories.length === 0)
-      ? placesInBbox({ bbox, categories: chosen.map((c) => c.slug), userId: user.id, q, limit: 500 })
+      ? placesInBbox({ bbox, categories: chosen.map((c) => c.slug), userId: user?.id ?? null, q, limit: 500 })
       : Promise.resolve([]),
     eventCats.length
-      ? listEvents({ categories: eventCats, withCoords: true, when: 'month', q, limit: 200 }, user.id).then((evs) =>
+      ? listEvents({ categories: eventCats, withCoords: true, when: 'month', q, limit: 200 }, user?.id ?? null).then((evs) =>
           evs.filter((e) => e.lat! >= south && e.lat! <= north && e.lng! >= west && e.lng! <= east),
         )
       : Promise.resolve([]),

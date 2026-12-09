@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { m } from 'motion/react';
-import { CalendarDays, Compass, House, Sun, Trophy, User } from 'lucide-react';
+import { CalendarDays, Compass, House, Sun, Trophy, User, UserPlus } from 'lucide-react';
 import { SPRING } from '@/components/motion/MotionProvider';
 
 export const NAV = [
@@ -15,6 +15,12 @@ export const NAV = [
   { href: '/my-summer', label: 'My Summer', icon: Sun },
   { href: '/profile', label: 'Profile', icon: User },
 ] as const;
+
+type NavItem = { href: string; label: string; short?: string; icon: typeof House };
+
+/** Visitors without an account see the public pages, and a way to join. */
+const GUEST_NAV: NavItem[] = NAV.filter((n) => ['/', '/explore', '/whats-on'].includes(n.href));
+const GUEST_JOIN: NavItem = { href: '/register', label: 'Join free', short: 'Join', icon: UserPlus };
 
 function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
@@ -34,11 +40,12 @@ function useOptimisticPath() {
   return [pending ?? pathname, setPending] as const;
 }
 
-export function SidebarNav() {
+export function SidebarNav({ guest = false }: { guest?: boolean }) {
   const [path, setPending] = useOptimisticPath();
+  const items: readonly NavItem[] = guest ? GUEST_NAV : NAV;
   return (
     <nav aria-label="Main" className="mt-10 flex flex-col gap-1">
-      {NAV.map(({ href, label, icon: Icon }) => {
+      {items.map(({ href, label, icon: Icon }) => {
         const active = isActive(path, href);
         return (
           <Link
@@ -70,9 +77,9 @@ export function SidebarNav() {
   );
 }
 
-export function BottomNav() {
+export function BottomNav({ guest = false }: { guest?: boolean }) {
   const [path, setPending] = useOptimisticPath();
-  const items = NAV.filter((n) => n.href !== '/profile');
+  const items: NavItem[] = guest ? [...GUEST_NAV, GUEST_JOIN] : NAV.filter((n) => n.href !== '/profile');
   return (
     <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-cream/[0.97] lg:hidden">
       <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-2">
@@ -95,7 +102,7 @@ export function BottomNav() {
                     <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-sun-deep' : 'text-ink-3'}`} aria-hidden="true" />
                   </m.span>
                 </span>
-                <span className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`}>{'short' in item ? item.short : label}</span>
+                <span className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`}>{item.short ?? label}</span>
               </Link>
             </li>
           );

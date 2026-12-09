@@ -16,7 +16,7 @@ It's a complete web app: accounts, a real database, an interactive map with real
 | **Challenges** | A daily and a weekly challenge picked for your city (no beach challenges inland), the month and your interests — mostly free. Swap up to twice. Points, streaks, 16 badges and a history. |
 | **My Summer** | A timeline of memories (photos + notes), completed challenges, visited places and ticked-off bucket-list items; the bucket list with a sun-arc progress visual and suggestions; and everything you've saved. |
 | **Profile** | Name, city or shared location, interests, password, sign out, delete account. |
-| **Admin** | Overview and configuration health, event sources and import history, events (create, correct, feature, hide), places, challenges, categories (including the OpenStreetMap tags each map category imports), featured picks, member submissions (approve/reject) and users. |
+| **Admin** | Overview and configuration health, **Insights** (daily visitors, visitor → sign-up → onboarded funnel, weekly active members, top events by ticket clicks, referrers, pages, devices), event sources and import history, events (create, correct, feature, hide), places, challenges, categories (including the OpenStreetMap tags each map category imports), featured picks, member submissions (approve/reject) and users. |
 
 ### Honest data, by design
 
@@ -129,6 +129,7 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 - Passwords hashed with **scrypt** (N=2¹⁵); sessions are random tokens stored only as SHA-256 hashes, in `httpOnly`, `SameSite=Lax`, `Secure` (in production) cookies.
 - Rate limiting on sign-in, sign-up, password resets, submissions and third-party API proxies (database-backed, works across serverless instances).
 - Server Actions get Next.js's built-in origin checks; every page, action and API route verifies the session on the server (`src/proxy.ts` only adds a fast redirect).
+- **Public pages:** What's On, event pages, Explore and place pages (and the read-only `/api/places`, `/api/places/:id`, `/api/geocode` and event calendar download) are open to visitors without an account, so shared links and search engines work. Visitors get a light guest frame (`GuestShell`); saving, "I've been" and the bucket list open a sign-up prompt (`useSignUpPrompt()`), and `?next=` carries them back to the page after sign-up and onboarding. Public APIs are rate-limited per IP for visitors. Everything else still needs sign-in.
 - All API keys and secrets are server-only (`src/server/env.ts`); the browser never sees them.
 - Admin-supplied URLs are fetched through an SSRF guard (public addresses only, limited redirects, size and time limits).
 - Strict security headers and a Content-Security-Policy (`next.config.ts`).
@@ -140,6 +141,13 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 - **Google:** event pages carry schema.org `Event` data (`src/server/seo.ts`) in South African time (+02:00) with ZAR prices, so they can appear in Google's event listings. `/sitemap.xml` lists upcoming and recent events, places with something to read, and the public pages; `/robots.txt` keeps accounts, admin and APIs out and blocks preview deployments entirely.
 - Previews and Google only see pages visitors can open without signing in. Links are built from `APP_URL` (Vercel's production URL by default): set it to your own domain once you have one. After deploying, add the sitemap in Google Search Console and test an event with the [Rich Results Test](https://search.google.com/test/rich-results).
 - Fonts for the cards are in `src/assets/fonts` (Instrument Serif and Geist, both SIL Open Font License).
+
+### Visit statistics (Insights)
+
+Two cookie-free trackers, both POPIA-friendly:
+
+- **Somer's own log** (`analytics_events`, migration `006`) powers **Admin → Insights**. The browser sends page views and ticket, share, calendar and directions clicks to `/api/t`; saves are recorded on the server. Visitors are counted as `sha256(daily random salt + IP + browser)`; the salt is deleted after two days and no IP, browser string, query string or full referrer URL is stored. Signed-in members' rows carry their user id (for weekly active members) and are deleted with the account. Admins, bots, the admin area and browsers sending Do Not Track / Global Privacy Control are not counted. Rows older than ~13 months are pruned by the daily cron.
+- **Vercel Web Analytics** (`@vercel/analytics`, production builds only, admin pages and query strings stripped). Turn it on once in **Vercel → your project → Analytics → Enable**; it adds countries, browsers and Web Vitals.
 
 ### Project map
 

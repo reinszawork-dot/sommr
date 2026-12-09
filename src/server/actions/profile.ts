@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { CITIES, nearestCity, getCity } from '@/lib/cities';
 import { INTEREST_SLUGS } from '@/lib/interests';
+import { safeNext } from '@/lib/safe-next';
 import { destroySession, getCurrentUser, hashPassword, requireUser, verifyPassword } from '../auth';
 import { maybeOne, query, sql } from '../db';
 import { reverseGeocode } from '../geocode';
@@ -50,7 +51,8 @@ export async function completeOnboarding(_: PrefsState, form: FormData): Promise
   const parsed = readPrefs(form);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Please check your choices.' };
   await savePrefs(user.id, parsed.data);
-  redirect('/?welcome=1');
+  const next = safeNext(form.get('next'));
+  redirect(next !== '/' ? next : '/?welcome=1');
 }
 
 export async function updatePreferences(_: PrefsState, form: FormData): Promise<PrefsState> {

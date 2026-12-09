@@ -1,11 +1,10 @@
-import { apiError, apiRateLimit, apiUser, json } from '@/server/api';
+import { apiError, apiRateLimit, apiViewer, json } from '@/server/api';
 import { searchLocations } from '@/server/geocode';
 import { CITIES } from '@/lib/cities';
 
-/** GET /api/geocode?q= — find a town, suburb or landmark in South Africa. */
+/** GET /api/geocode?q= — find a town, suburb or landmark in South Africa. Public (the Explore search box). */
 export async function GET(req: Request) {
-  const user = await apiUser();
-  if (user instanceof Response) return user;
+  const user = await apiViewer();
   const q = (new URL(req.url).searchParams.get('q') ?? '').trim();
   if (q.length < 2) return json({ results: [] });
   // Instant answers for our listed cities; only unknown places go to the geocoder.
@@ -17,7 +16,7 @@ export async function GET(req: Request) {
     bbox: null,
   }));
   if (local.length) return json({ results: local });
-  if (!(await apiRateLimit(user, 'geocode', 30, 60))) return apiError(429, 'Too many searches — try again in a minute.');
+  if (!(await apiRateLimit(user, 'geocode', user ? 30 : 15, 60))) return apiError(429, 'Too many searches — try again in a minute.');
   try {
     return json({ results: await searchLocations(q) });
   } catch {

@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
       </div>
       <p className="mt-8 text-center text-sm text-ink-3">
         New to Somer?{' '}
-        <Link href="/register" className="link font-medium">
+        <Link href={typeof next === 'string' ? `/register?next=${encodeURIComponent(next)}` : '/register'} className="link font-medium">
           Create an account
         </Link>
       </p>

@@ -8,6 +8,7 @@ import { SPRING } from '@/components/motion/MotionProvider';
 
 const ITEMS = [
   { href: '/admin', label: 'Overview' },
+  { href: '/admin/insights', label: 'Insights' },
   { href: '/admin/submissions', label: 'Submissions' },
   { href: '/admin/events', label: 'Events' },
   { href: '/admin/sources', label: 'Imports' },
