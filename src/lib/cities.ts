@@ -41,6 +41,15 @@ export const CITIES: City[] = [
   { slug: 'howick', name: 'Howick', province: 'KwaZulu-Natal', lat: -29.4778, lng: 30.2297, coastal: false, events: false },
   { slug: 'scottburgh', name: 'Scottburgh', province: 'KwaZulu-Natal', lat: -30.2861, lng: 30.7531, coastal: true, events: false },
   { slug: 'magaliesburg', name: 'Magaliesburg', province: 'Gauteng', lat: -25.9989, lng: 27.542, coastal: false, events: false },
+  // Metro suburbs (Centurion, Midrand, Umhlanga, Amanzimtoti) stay under their metro: city filters are exact matches.
+  { slug: 'franschhoek', name: 'Franschhoek', province: 'Western Cape', lat: -33.9133, lng: 19.1169, coastal: false, events: false },
+  { slug: 'worcester', name: 'Worcester', province: 'Western Cape', lat: -33.6465, lng: 19.4485, coastal: false, events: false },
+  { slug: 'langebaan', name: 'Langebaan', province: 'Western Cape', lat: -33.0928, lng: 18.0335, coastal: true, events: false },
+  { slug: 'hartbeespoort', name: 'Hartbeespoort', province: 'North West', lat: -25.7472, lng: 27.8939, coastal: false, events: false },
+  { slug: 'parys', name: 'Parys', province: 'Free State', lat: -26.9033, lng: 27.457, coastal: false, events: false },
+  { slug: 'clarens', name: 'Clarens', province: 'Free State', lat: -28.5167, lng: 28.4167, coastal: false, events: false },
+  { slug: 'st-lucia', name: 'St Lucia', province: 'KwaZulu-Natal', lat: -28.3772, lng: 32.4147, coastal: true, events: false },
+  { slug: 'port-alfred', name: 'Port Alfred', province: 'Eastern Cape', lat: -33.5906, lng: 26.8910, coastal: true, events: false },
 ];
 
 export const EVENT_CITIES = CITIES.filter((c) => c.events);
