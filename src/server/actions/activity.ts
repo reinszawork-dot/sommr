@@ -7,6 +7,7 @@ import { POINTS } from '@/lib/achievements';
 import { requireUser } from '../auth';
 import { UserError } from '../errors';
 import { query, sql } from '../db';
+import { recordEvent } from '../analytics';
 import { setEventSaved } from '../events/service';
 import { markPlace } from '../places/service';
 import { evaluateAchievements } from '../services/achievements';
@@ -160,7 +161,9 @@ export async function markPlaceAction(placeId: string, field: 'saved' | 'visited
 export async function saveEventAction(eventId: string, saved: boolean): Promise<ActionResult> {
   try {
     const user = await requireUser();
-    await setEventSaved(user.id, uuid.parse(eventId), saved);
+    const id = uuid.parse(eventId);
+    await setEventSaved(user.id, id, saved);
+    if (saved) await recordEvent({ name: 'event_save', path: `/events/${id}`, eventId: id, user });
     refresh();
     return { ok: true };
   } catch (err) {

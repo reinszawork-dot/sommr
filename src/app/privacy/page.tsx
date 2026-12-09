@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = 'reinsza.work@gmail.com';
-const UPDATED = '7 December 2026';
+const UPDATED = '9 December 2026';
 
 export default function PrivacyPage() {
   return (
@@ -38,12 +38,13 @@ export default function PrivacyPage() {
           <li><strong>Memories:</strong> the photos and notes you choose to upload.</li>
           <li><strong>Events and places you submit:</strong> the details you send, so we can check and list them.</li>
           <li><strong>Sign-in records:</strong> your active sessions and the type of device and browser, so you stay signed in and we can stop misuse. We briefly count sign-in attempts to block password guessing.</li>
+          <li><strong>Visit statistics:</strong> which pages are opened and which buttons (tickets, save, share, calendar, directions) are used, with the referring website, the type of device and, if you’re signed in, your account. We don’t store your IP address. Visitors who aren’t signed in are counted with a one-way code made from a random key that changes every day, so nobody can be recognised from one day to the next. If your browser sends “Do Not Track” or Global Privacy Control, we don’t count your visits.</li>
         </ul>
         <p>We don’t sell your information, show ads or use tracking for advertising.</p>
 
         <h2>Why we keep it</h2>
         <p>
-          To run your account and show you events, places and challenges near you (POPIA allows this because it’s needed to provide the service you
+          To run your account and show you events, places and challenges near you, to understand in total how Somer is used so we can improve it (POPIA allows this because it’s needed to provide the service you
           signed up for), to keep Somer secure, and to answer you when you contact us. Location from your device is used only with your permission,
           and you can switch back to a city at any time in your profile.
         </p>
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
         <h2>Who helps us run Somer</h2>
         <p>These service providers process information for us, under their own security and privacy terms:</p>
         <ul>
-          <li><strong>Vercel</strong> hosts the app.</li>
+          <li><strong>Vercel</strong> hosts the app and counts visits anonymously, without cookies (Vercel Web Analytics).</li>
           <li><strong>Neon</strong> stores the database.</li>
           <li><strong>Resend</strong> sends emails such as password resets.</li>
           <li><strong>OpenFreeMap</strong> serves the map tiles your browser loads.</li>
@@ -64,7 +65,7 @@ export default function PrivacyPage() {
         <h2>How long we keep it</h2>
         <p>
           For as long as you have an account. When you delete your account (Profile → Delete account), your account, saved items, memories and photos
-          are deleted straight away. Events or places you submitted stay listed, but are no longer linked to you.
+          are deleted straight away, together with the visit statistics linked to your account. Events or places you submitted stay listed, but are no longer linked to you. Anonymous visit statistics are kept for about 13 months.
         </p>
 
         <h2>Your rights</h2>
@@ -83,7 +84,7 @@ export default function PrivacyPage() {
         <p>Somer is meant for people aged 18 and older. Anyone younger needs a parent’s or guardian’s permission to use it.</p>
 
         <h2>Cookies</h2>
-        <p>We use one essential cookie to keep you signed in. We don’t use advertising or tracking cookies.</p>
+        <p>We use one essential cookie to keep you signed in. We don’t use advertising or tracking cookies, and our visit statistics work without cookies.</p>
 
         <h2>Changes</h2>
         <p>If we change this policy, we’ll update the date at the top. For important changes, we’ll tell you in the app.</p>

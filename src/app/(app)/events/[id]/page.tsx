@@ -9,6 +9,7 @@ import { CategoryPill } from '@/components/common/CategoryGlyph';
 import { MiniMap } from '@/components/common/MiniMap';
 import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 import { DatePanel } from '@/components/events/EventCard';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
@@ -158,9 +159,9 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             ) : null}
             {e.ticket_url && !ended && e.status === 'published' ? (
               <div className="flex gap-2 pt-2">
-                <a href={e.ticket_url} target="_blank" rel="noopener noreferrer nofollow" className={`btn flex-1 ${ticketLink ? 'btn-primary' : 'btn-ghost'}`}>
+                <TrackedLink event="ticket_click" eventId={e.id} href={e.ticket_url} target="_blank" rel="noopener noreferrer nofollow" className={`btn flex-1 ${ticketLink ? 'btn-primary' : 'btn-ghost'}`}>
                   {ticketLink ? <Ticket size={17} aria-hidden="true" /> : <ExternalLink size={17} aria-hidden="true" />} {linkLabel}
-                </a>
+                </TrackedLink>
                 <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null, e.id)} label={e.title} />
               </div>
             ) : null}
@@ -169,15 +170,15 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
                 <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null, e.id)} label={e.title} size="sm" />
               ) : null}
               {!ended ? (
-                <a href={`/api/events/${e.id}/ics`} className="btn btn-ghost btn-sm">
+                <TrackedLink event="calendar_add" eventId={e.id} href={`/api/events/${e.id}/ics`} className="btn btn-ghost btn-sm">
                   <CalendarPlus size={16} aria-hidden="true" /> Add to calendar
-                </a>
+                </TrackedLink>
               ) : null}
-              <ShareButton title={e.title} className="btn btn-ghost btn-sm" />
+              <ShareButton title={e.title} eventId={e.id} className="btn btn-ghost btn-sm" />
               {e.lat != null && e.lng != null ? (
-                <a href={directionsLinks(e.lat, e.lng).google} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
+                <TrackedLink event="directions_click" eventId={e.id} href={directionsLinks(e.lat, e.lng).google} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
                   <Navigation size={16} aria-hidden="true" /> Directions
-                </a>
+                </TrackedLink>
               ) : null}
             </div>
           </div>

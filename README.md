@@ -16,7 +16,7 @@ It's a complete web app: accounts, a real database, an interactive map with real
 | **Challenges** | A daily and a weekly challenge picked for your city (no beach challenges inland), the month and your interests — mostly free. Swap up to twice. Points, streaks, 16 badges and a history. |
 | **My Summer** | A timeline of memories (photos + notes), completed challenges, visited places and ticked-off bucket-list items; the bucket list with a sun-arc progress visual and suggestions; and everything you've saved. |
 | **Profile** | Name, city or shared location, interests, password, sign out, delete account. |
-| **Admin** | Overview and configuration health, event sources and import history, events (create, correct, feature, hide), places, challenges, categories (including the OpenStreetMap tags each map category imports), featured picks, member submissions (approve/reject) and users. |
+| **Admin** | Overview and configuration health, **Insights** (daily visitors, visitor → sign-up → onboarded funnel, weekly active members, top events by ticket clicks, referrers, pages, devices), event sources and import history, events (create, correct, feature, hide), places, challenges, categories (including the OpenStreetMap tags each map category imports), featured picks, member submissions (approve/reject) and users. |
 
 ### Honest data, by design
 
@@ -134,6 +134,13 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 - Admin-supplied URLs are fetched through an SSRF guard (public addresses only, limited redirects, size and time limits).
 - Strict security headers and a Content-Security-Policy (`next.config.ts`).
 - Uploaded photos are re-encoded on the server, which **removes EXIF data including GPS location**; photos are only ever served to their owner. Shared device locations are stored rounded to ~100 m. Account deletion removes everything.
+
+### Visit statistics (Insights)
+
+Two cookie-free trackers, both POPIA-friendly:
+
+- **Somer's own log** (`analytics_events`, migration `006`) powers **Admin → Insights**. The browser sends page views and ticket, share, calendar and directions clicks to `/api/t`; saves are recorded on the server. Visitors are counted as `sha256(daily random salt + IP + browser)`; the salt is deleted after two days and no IP, browser string, query string or full referrer URL is stored. Signed-in members' rows carry their user id (for weekly active members) and are deleted with the account. Admins, bots, the admin area and browsers sending Do Not Track / Global Privacy Control are not counted. Rows older than ~13 months are pruned by the daily cron.
+- **Vercel Web Analytics** (`@vercel/analytics`, production builds only, admin pages and query strings stripped). Turn it on once in **Vercel → your project → Analytics → Enable**; it adds countries, browsers and Web Vitals.
 
 ### Project map
 
