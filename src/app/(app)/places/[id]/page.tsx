@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_NAME, placeDescription } from '@/server/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Map as MapIcon } from 'lucide-react';
@@ -13,7 +14,16 @@ import { categoryLite } from '@/server/services/context';
 export async function generateMetadata({ params }: PageProps<'/places/[id]'>): Promise<Metadata> {
   const { id } = await params;
   const place = await getPlace(id, null);
-  return { title: place?.name ?? 'Place' };
+  if (!place || place.status !== 'published') return { title: 'Place', robots: { index: false, follow: false } };
+  const description = placeDescription(place);
+  const url = `/places/${place.id}`;
+  return {
+    title: place.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url, title: place.name, description },
+    twitter: { card: 'summary_large_image', title: place.name, description },
+  };
 }
 
 export default async function PlacePage({ params }: PageProps<'/places/[id]'>) {

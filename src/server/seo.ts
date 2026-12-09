@@ -1,0 +1,155 @@
+import 'server-only';
+import { getCity } from '@/lib/cities';
+import { dateKey, formatLongDate, formatTime, toSaIso } from '@/lib/time';
+import { query, sql } from './db';
+import { env } from './env';
+import { priceLabel, type EventRow } from './events/service';
+import type { PlaceRow } from './places/service';
+
+/**
+ * Everything search engines and link previews (WhatsApp, Facebook, X, iMessage)
+ * read about a page: descriptions, absolute URLs and schema.org structured data.
+ * Only real fields from the database are used; nothing is filled in or guessed.
+ */
+
+export const SITE_NAME = 'Somer';
+
+/** The public origin, e.g. https://sommr.vercel.app (no trailing slash). */
+export const siteUrl = (): string => env.APP_URL.replace(/\/+$/, '');
+
+/** An absolute URL for a path or an already absolute URL. */
+export function absoluteUrl(pathOrUrl: string): string {
+  try {
+    return new URL(pathOrUrl, siteUrl() + '/').toString();
+  } catch {
+    return siteUrl() + '/';
+  }
+}
+
+/** Statuses a visitor may see on an event page (drafts and pending submissions stay hidden). */
+export const PUBLIC_EVENT_STATUSES = ['published', 'cancelled', 'archived'];
+
+const clip = (text: string, max: number) => {
+  const flat = text.replace(/\s+/g, ' ').trim();
+  if (flat.length <= max) return flat;
+  const cut = flat.slice(0, max - 1);
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 20)).replace(/[\s,.;:–-]+$/, '') + '…';
+};
+
+/** When an event happens, in South African time, as one line: "Saturday 20 December · 18:30". */
+export function eventDateLine(e: Pick<EventRow, 'starts_at' | 'ends_at' | 'all_day' | 'time_tbc'>): string {
+  const multiDay = e.ends_at && dateKey(e.ends_at) !== dateKey(e.starts_at);
+  const day = multiDay ? `${formatLongDate(e.starts_at)} – ${formatLongDate(e.ends_at!)}` : formatLongDate(e.starts_at);
+  if (e.all_day || e.time_tbc) return day;
+  return `${day} · ${formatTime(e.starts_at)}`;
+}
+
+/** Where an event happens: "Kirstenbosch, Cape Town". */
+export function eventWhere(e: Pick<EventRow, 'venue_name' | 'city_slug' | 'address'>): string | null {
+  const city = getCity(e.city_slug)?.name ?? null;
+  const parts = [e.venue_name ?? e.address, city].filter((p): p is string => !!p);
+  return [...new Set(parts)].join(', ') || null;
+}
+
+/** The short summary used for search results and link previews (≤ 200 characters). */
+export function eventDescription(e: EventRow): string {
+  const price = e.sold_out ? 'Sold out' : priceLabel(e);
+  const facts = [eventDateLine(e), eventWhere(e), price].filter(Boolean).join(' · ');
+  const lead = e.status === 'cancelled' ? `Cancelled. ${facts}` : facts;
+  if (!e.description) return lead;
+  return clip(`${lead}. ${e.description}`, 200);
+}
+
+/** The short summary of a place for search results and link previews. */
+export function placeDescription(p: Pick<PlaceRow, 'name' | 'description' | 'suburb' | 'city' | 'address'>): string {
+  const where = [p.suburb, p.city].filter(Boolean).join(', ') || p.address;
+  const lead = where ? `${p.name} in ${where}` : p.name;
+  return clip(p.description ? `${lead}. ${p.description}` : `${lead}. Find it on the Somer map.`, 200);
+}
+
+/** The province of a South African city we know, for schema.org addressRegion. */
+const province = (slug: string | null) => getCity(slug)?.province;
+
+/**
+ * schema.org Event for Google's event listings.
+ * https://developers.google.com/search/docs/appearance/structured-data/event
+ */
+export function eventJsonLd(e: EventRow): Record<string, unknown> {
+  const url = absoluteUrl(`/events/${e.id}`);
+  const city = getCity(e.city_slug);
+  const images = [e.image_url, ...e.gallery].filter((p): p is string => !!p).map(absoluteUrl);
+  // All-day events use the plain calendar date, as Google asks; timed events carry the +02:00 offset.
+  const dateOnly = e.all_day || e.time_tbc;
+  const start = dateOnly ? dateKey(e.starts_at) : toSaIso(e.starts_at);
+  const end = e.ends_at ? (dateOnly ? dateKey(e.ends_at) : toSaIso(e.ends_at)) : undefined;
+
+  const address: Record<string, unknown> = {
+    '@type': 'PostalAddress',
+    ...(e.address ? { streetAddress: e.address } : {}),
+    ...(city ? { addressLocality: city.name } : {}),
+    ...(province(e.city_slug) ? { addressRegion: province(e.city_slug) } : {}),
+    addressCountry: 'ZA',
+  };
+
+  const location: Record<string, unknown> = {
+    '@type': 'Place',
+    name: e.venue_name ?? e.address ?? city?.name ?? 'South Africa',
+    address,
+    ...(e.lat != null && e.lng != null ? { geo: { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lng } } : {}),
+  };
+
+  // Offers only when we actually know a price or that entry is free.
+  const free = e.is_free || (e.price_min === 0 && e.price_max === 0);
+  const knownPrice = free || e.price_min != null;
+  const offers = knownPrice
+    ? {
+        '@type': 'Offer',
+        url: e.ticket_url ?? url,
+        price: free ? 0 : e.price_min,
+        priceCurrency: e.currency || 'ZAR',
+        availability: e.sold_out ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+      }
+    : undefined;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: e.title,
+    url,
+    startDate: start,
+    ...(end ? { endDate: end } : {}),
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: e.status === 'cancelled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+    location,
+    ...(e.description ? { description: clip(e.description, 5000) } : {}),
+    ...(images.length ? { image: images } : {}),
+    ...(offers ? { offers } : {}),
+    ...(e.organiser ? { organizer: { '@type': 'Organization', name: e.organiser } } : {}),
+    inLanguage: 'en-ZA',
+  };
+}
+
+/** Serialises JSON-LD for a <script> tag without letting any text close the tag. */
+export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+/** Events for the sitemap: everything published that hasn't ended, plus the last 30 days (still useful pages). */
+export async function sitemapEvents(): Promise<{ id: string; updated_at: Date; image_url: string | null }[]> {
+  return query(sql`
+    select id, updated_at, image_url from events
+    where status = 'published'
+      and coalesce(ends_at, starts_at + interval '6 hours') >= now() - interval '30 days'
+    order by starts_at
+    limit 40000`);
+}
+
+/**
+ * Places for the sitemap. Bare OpenStreetMap entries (a name and a pin) are thin pages,
+ * so only places with something to read are listed: featured, described, or added by people.
+ */
+export async function sitemapPlaces(): Promise<{ id: string; updated_at: Date }[]> {
+  return query(sql`
+    select id, updated_at from places
+    where status = 'published' and (featured or description is not null or source <> 'osm')
+    order by featured desc, updated_at desc
+    limit 10000`);
+}

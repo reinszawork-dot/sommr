@@ -167,3 +167,9 @@ export function toSaLocalInput(d: Date | null | undefined): string {
   const p = saParts(d);
   return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}`;
 }
+
+/** ISO 8601 in South African time with its offset, e.g. '2026-12-20T18:30:00+02:00' (for schema.org and feeds). */
+export function toSaIso(d: Date): string {
+  const p = saParts(d);
+  return `${dateKey(d)}T${pad(p.hour)}:${pad(p.minute)}:00+02:00`;
+}

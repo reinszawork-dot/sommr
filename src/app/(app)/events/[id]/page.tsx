@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PUBLIC_EVENT_STATUSES, SITE_NAME, eventDescription, eventJsonLd, jsonLdHtml } from '@/server/seo';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { WordReveal } from '@/components/motion/WordReveal';
@@ -25,7 +26,19 @@ import { categoryLite } from '@/server/services/context';
 export async function generateMetadata({ params }: PageProps<'/events/[id]'>): Promise<Metadata> {
   const { id } = await params;
   const e = await getEvent(id, null);
-  return { title: e?.title ?? 'Event' };
+  // Drafts and pending submissions: no details in the head, and never indexed.
+  if (!e || !PUBLIC_EVENT_STATUSES.includes(e.status)) return { title: 'Event', robots: { index: false, follow: false } };
+  const description = eventDescription(e);
+  const url = `/events/${e.id}`;
+  return {
+    title: e.title,
+    description,
+    alternates: { canonical: url },
+    // Ended and cancelled events stay readable for people with the link but drop out of search.
+    robots: e.status === 'published' ? undefined : { index: false, follow: true },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url, title: e.title, description },
+    twitter: { card: 'summary_large_image', title: e.title, description },
+  };
 }
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -58,6 +71,10 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
 
   return (
     <Page>
+      {e.status === 'published' || e.status === 'cancelled' ? (
+        // schema.org Event, so Google can show this in its event listings.
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
+      ) : null}
       <Link href="/whats-on" transitionTypes={['nav-back']} className="group mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
         <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
       </Link>
