@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { apiError, apiRateLimit, apiViewer, json, placeDto } from '@/server/api';
 import { ensureCells, cellsForBbox, MAX_SYNC_SPAN, placesInBbox } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
@@ -41,7 +42,8 @@ export async function GET(req: Request) {
       };
       return d(a) - d(b);
     });
-    syncError = (await ensureCells(cells, osmCats)).error ?? null;
+    // Areas we already have are shown at once and refreshed after the response.
+    syncError = (await ensureCells(cells, osmCats, { defer: after })).error ?? null;
   }
   const [places, events] = await Promise.all([
     osmCats.length || chosen.some((c) => c.osm_filters.length === 0 && c.event_categories.length === 0)

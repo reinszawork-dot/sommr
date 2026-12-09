@@ -140,7 +140,8 @@ export async function eventsForDashboard(opts: {
   city: string | null;
   near: { lat: number; lng: number } | null;
   categories: string[];
-  userId: string;
+  /** Null for visitors without an account (nothing is marked saved). */
+  userId: string | null;
   limit?: number;
 }): Promise<EventRow[]> {
   const now = new Date();

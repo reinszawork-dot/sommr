@@ -20,7 +20,7 @@ It's a complete web app: accounts, a real database, an interactive map with real
 
 ### Honest data, by design
 
-- **Places** come from **OpenStreetMap** (free, open data — © OpenStreetMap contributors) via the Overpass API, cached per map area for 14 days. Nothing is invented; places without a name are skipped.
+- **Places** come from **OpenStreetMap** (free, open data — © OpenStreetMap contributors) via the Overpass API, cached per map area for 14 days. Areas already downloaded show at once and refresh in the background; a failed download is retried after 30 minutes, not on every visit. Nothing is invented; places without a name are skipped.
 - **Events** come only from configured sources — **Ticketmaster**, **Quicket**, **iCalendar feeds**, **web pages with schema.org event data** — or from admins and approved member suggestions. There is no sample or placeholder event data anywhere.
 - **Finished events are never shown as current**: every query filters by end time (or start + 6 hours), and the daily import also archives them. Events removed from a complete feed are archived; cancellations are flagged.
 - **Admin corrections stick**: if an admin edits an imported event or place, those fields are locked against future imports.
@@ -148,6 +148,7 @@ Two cookie-free trackers, both POPIA-friendly:
 
 - **Somer's own log** (`analytics_events`, migration `006`) powers **Admin → Insights**. The browser sends page views and ticket, share, calendar and directions clicks to `/api/t`; saves are recorded on the server. Visitors are counted as `sha256(daily random salt + IP + browser)`; the salt is deleted after two days and no IP, browser string, query string or full referrer URL is stored. Signed-in members' rows carry their user id (for weekly active members) and are deleted with the account. Admins, bots, the admin area and browsers sending Do Not Track / Global Privacy Control are not counted. Rows older than ~13 months are pruned by the daily cron.
 - **Vercel Web Analytics** (`@vercel/analytics`, production builds only, admin pages and query strings stripped). Turn it on once in **Vercel → your project → Analytics → Enable**; it adds countries, browsers and Web Vitals.
+- **Vercel Speed Insights** (`@vercel/speed-insights`, same rules): real loading-speed scores (LCP, INP, CLS) from visitors' phones, per page. Turn it on once in **Vercel → your project → Speed Insights → Enable**.
 
 ### Project map
 

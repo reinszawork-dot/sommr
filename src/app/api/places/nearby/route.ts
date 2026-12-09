@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { apiError, apiRateLimit, apiUser, json, num, placeDto } from '@/server/api';
 import { nearbyPlaces } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
@@ -20,6 +21,6 @@ export async function GET(req: Request) {
   if (!categories.length) return apiError(400, 'Choose at least one category.');
   const limit = Math.min(24, Math.max(1, num(u.searchParams.get('limit')) ?? 8));
   const radiusKm = Math.min(25, Math.max(1, num(u.searchParams.get('radius')) ?? 12));
-  const { places, error } = await nearbyPlaces({ lat, lng, categories, userId: user.id, limit, radiusKm });
+  const { places, error } = await nearbyPlaces({ lat, lng, categories, userId: user.id, limit, radiusKm, defer: after });
   return json({ places: places.map(placeDto), error: error ?? null });
 }
