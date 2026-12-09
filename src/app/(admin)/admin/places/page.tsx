@@ -32,7 +32,7 @@ export default async function AdminPlaces({ searchParams }: PageProps<'/admin/pl
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl">Places</h1>
+          <h1 className="display wave-under w-fit text-5xl">Places</h1>
           <p className="mt-2 text-sm text-ink-3">{totals.map((t) => `${t.n} from ${t.source === 'osm' ? 'OpenStreetMap' : t.source}`).join(' · ') || 'No places yet — they load from OpenStreetMap as people explore.'}</p>
         </div>
         <Link href="/admin/places/new" className="btn btn-primary">

@@ -25,7 +25,7 @@ export default async function SourcesPage() {
     <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl">Imports</h1>
+          <h1 className="display wave-under w-fit text-5xl">Imports</h1>
           <p className="mt-2 max-w-2xl text-ink-3">
             Events are imported daily from these sources. Changed events are updated, cancelled ones flagged, removed ones archived and finished ones hidden automatically. Your manual corrections are never overwritten.
           </p>

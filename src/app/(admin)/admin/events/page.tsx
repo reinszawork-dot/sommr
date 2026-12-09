@@ -35,7 +35,7 @@ export default async function AdminEvents({ searchParams }: PageProps<'/admin/ev
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="display text-5xl">Events</h1>
+        <h1 className="display wave-under w-fit text-5xl">Events</h1>
         <Link href="/admin/events/new" className="btn btn-primary">
           <Plus size={17} aria-hidden="true" /> Add event
         </Link>

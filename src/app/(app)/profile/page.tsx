@@ -26,7 +26,7 @@ export default async function ProfilePage() {
         <div className="flex items-center gap-5">
           <Avatar name={user.displayName} size={76} />
           <div>
-            <h1 className="display text-5xl">{user.displayName}</h1>
+            <h1 className="display wave-under w-fit text-5xl">{user.displayName}</h1>
             <p className="mt-1 text-ink-3">
               {city?.name ?? 'South Africa'}
               {user.locationMode === 'device' ? ' · using your location' : ''} · member since {formatDateWithYear(user.createdAt)}
@@ -48,7 +48,7 @@ export default async function ProfilePage() {
       </section>
 
       <Link href="/challenges" className="card card-hover mt-8 flex items-center gap-4 p-5">
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-sun-soft text-sun-deep">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-coral-soft text-coral">
           <Trophy size={22} aria-hidden="true" />
         </span>
         <span className="flex-1">

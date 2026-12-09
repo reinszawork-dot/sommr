@@ -36,7 +36,7 @@ export default async function SubmissionsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="display text-5xl">Submissions</h1>
+        <h1 className="display wave-under w-fit text-5xl">Submissions</h1>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">
           Events and places suggested by members. Check each one against an official source before approving — nothing is shown publicly until you do.
         </p>

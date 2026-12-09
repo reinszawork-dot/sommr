@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { Camera, Check, Compass, Lightbulb, Shuffle, Undo2 } from 'lucide-react';
 import { Celebrate } from '@/components/common/Celebrate';
 import { Spinner } from '@/components/ui/Spinner';
+import { SummerArt } from '@/components/ui/SummerArt';
 import { useToast } from '@/components/ui/Toast';
 import { completeChallengeAction, swapChallengeAction, undoChallengeAction } from '@/server/actions/activity';
 
@@ -55,30 +56,22 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
 
   return (
     <article
-      className={`relative overflow-hidden ${hero ? 'rounded-[26px] border border-[#efd8c4] p-6 sm:p-8' : 'card p-5'}`}
-      style={hero ? { background: 'linear-gradient(150deg, #fff6ec 0%, #fdeedf 55%, #f8e3cf 100%)' } : undefined}
+      className={`relative overflow-hidden ${hero ? 'rounded-[18px] bg-sun-soft p-6 sm:p-8' : 'card p-5'}`}
       aria-labelledby={`ch-${c.id}`}
     >
       <Celebrate show={!!celebrate} label={celebrate ?? undefined} />
       {hero ? (
-        <svg className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 text-sun opacity-[0.14]" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="22" fill="currentColor" className="breathe" style={{ transformBox: 'view-box', transformOrigin: '50% 50%' }} />
-          <g className="spin-slow" style={{ transformBox: 'view-box', transformOrigin: '50% 50%' }}>
-            {Array.from({ length: 12 }, (_, i) => (
-              <rect key={i} x="48.5" y="8" width="3" height="14" rx="1.5" fill="currentColor" transform={`rotate(${i * 30} 50 50)`} />
-            ))}
-          </g>
-        </svg>
+        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-[#a86f00] opacity-70" />
       ) : null}
 
       <div className="relative flex flex-wrap items-center gap-2">
-        <span className={`tag ${hero ? '!bg-white/70' : ''} !text-sun-deep`}>
+        <span className="sticker bg-coral text-white">
           {c.period === 'daily' ? 'Today’s challenge' : 'This week'}
         </span>
-        <span className={`tag ${hero ? '!bg-white/70' : ''}`}>{COST[c.cost]}</span>
-        <span className={`tag ${hero ? '!bg-white/70' : ''}`}>{c.points} pts</span>
+        <span className={`tag ${hero ? '!bg-white' : ''}`}>{COST[c.cost]}</span>
+        <span className={`tag ${hero ? '!bg-white' : ''}`}>{c.points} pts</span>
         {daysLeft != null && !done ? (
-          <span className={`tag ${hero ? '!bg-white/70' : ''}`}>{daysLeft === 1 ? 'Last day' : `${daysLeft} days left`}</span>
+          <span className={`tag ${hero ? '!bg-white' : ''}`}>{daysLeft === 1 ? 'Last day' : `${daysLeft} days left`}</span>
         ) : null}
       </div>
 
@@ -88,7 +81,7 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
       <p className={`relative mt-2 max-w-xl ${hero ? 'text-[1.02rem]' : 'text-[0.95rem]'} leading-relaxed text-ink-2`}>{c.description}</p>
       {c.tip && hero && !done ? (
         <p className="relative mt-3 flex max-w-xl items-start gap-2 text-sm text-ink-3">
-          <Lightbulb size={16} className="mt-0.5 shrink-0 text-sun-deep" aria-hidden="true" /> {c.tip}
+          <Lightbulb size={16} className="mt-0.5 shrink-0 text-ink" aria-hidden="true" /> {c.tip}
         </p>
       ) : null}
 

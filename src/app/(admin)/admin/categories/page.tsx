@@ -10,7 +10,7 @@ export default async function CategoriesPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="display text-5xl">Categories</h1>
+        <h1 className="display wave-under w-fit text-5xl">Categories</h1>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">
           Place categories control what Explore imports from OpenStreetMap (by tag). Event categories sort imported events using their keywords.
         </p>

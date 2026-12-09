@@ -84,7 +84,7 @@ export function EventsMap({ events, center }: { events: EventPinData[]; center: 
   }, [ready, events]);
 
   return (
-    <div className="relative h-[62vh] min-h-[420px] overflow-hidden rounded-[22px] border border-line bg-[#f6f1e8]">
+    <div className="relative h-[62vh] min-h-[420px] overflow-hidden rounded-[18px] border border-line bg-sand">
       <div ref={el} style={{ position: 'absolute', inset: 0 }} role="region" aria-label="Map of events" />
       {selected ? (
         <div className="absolute inset-x-3 bottom-3 z-10 rounded-2xl border border-line bg-paper p-4 shadow-[var(--shadow-float)] sm:left-auto sm:right-3 sm:w-80 fade-in">

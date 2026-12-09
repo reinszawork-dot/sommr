@@ -97,8 +97,8 @@ export function PreferencesForm({
         <section key="city" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="city-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="eyebrow">Step 1 of 2</p>
-              <h1 id="city-heading" className="display mt-2 text-4xl sm:text-5xl">
+              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 1 of 2</p>
+              <h1 id="city-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 Where are you spending summer?
               </h1>
               <p className="mt-3 max-w-lg text-ink-3">
@@ -127,7 +127,7 @@ export function PreferencesForm({
           ) : null}
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="City">
-            {EVENT_CITIES.map((c) => {
+            {EVENT_CITIES.map((c, i) => {
               const active = city === c.slug;
               return (
                 <button
@@ -140,12 +140,12 @@ export function PreferencesForm({
                     if (coords && !area) setCoords(null);
                   }}
                   className={`card card-hover relative flex h-24 flex-col justify-end p-4 text-left transition-colors ${
-                    active ? '!border-ink !bg-ink text-cream' : ''
+                    active ? '!border-ink !bg-ink text-white' : `!border-transparent ${['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-leaf-soft'][i % 4]}`
                   }`}
                 >
                   {active ? <Check size={16} className="absolute right-3 top-3" aria-hidden="true" /> : null}
                   <span className="text-base font-semibold">{c.name}</span>
-                  <span className={`text-xs ${active ? 'text-cream/70' : 'text-ink-3'}`}>{c.province}</span>
+                  <span className={`text-xs ${active ? 'text-white/75' : 'text-ink-2'}`}>{c.province}</span>
                 </button>
               );
             })}
@@ -182,8 +182,8 @@ export function PreferencesForm({
         <section key="interests" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="interests-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="eyebrow">Step 2 of 2</p>
-              <h1 id="interests-heading" className="display mt-2 text-4xl sm:text-5xl">
+              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 2 of 2</p>
+              <h1 id="interests-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 What makes it summer for you?
               </h1>
               <p className="mt-3 max-w-lg text-ink-3">Pick as many as you like. We’ll tune your challenges and picks to match.</p>
@@ -206,15 +206,15 @@ export function PreferencesForm({
                   style={{ ['--i' as string]: i }}
                   data-tilt="4"
                   data-tilt-glare=""
-                  className={`group relative aspect-[4/5] overflow-hidden rounded-[20px] text-left outline-offset-4 ${
-                    active ? 'ring-[3px] ring-sun ring-offset-2 ring-offset-cream' : ''
+                  className={`group relative aspect-[4/5] overflow-hidden rounded-[18px] text-left outline-offset-4 ${
+                    active ? 'ring-[3px] ring-ink ring-offset-2 ring-offset-white' : ''
                   }`}
                 >
                   <Image src={photo.src} alt="" fill sizes="(min-width: 768px) 22vw, 45vw" className={`object-cover transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105 ${active ? 'scale-[1.04]' : ''}`} />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                   <span
                     className={`absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border transition-[background-color,border-color,color,scale] duration-300 ease-[var(--ease-spring)] ${
-                      active ? 'scale-110 border-sun bg-sun text-white' : 'border-white/70 bg-black/10 text-transparent'
+                      active ? 'scale-110 border-lemon bg-lemon text-black' : 'border-white/70 bg-black/10 text-transparent'
                     }`}
                   >
                     <Check size={15} strokeWidth={2.5} aria-hidden="true" />

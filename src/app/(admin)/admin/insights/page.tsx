@@ -99,7 +99,7 @@ export default async function InsightsPage({ searchParams }: PageProps<'/admin/i
     <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl">Insights</h1>
+          <h1 className="display wave-under w-fit text-5xl">Insights</h1>
           <p className="mt-2 max-w-xl text-ink-3">
             Who visits Somer and what they do. Counted without cookies; admins and bots are left out.
             {ins.firstRecorded ? ` Recording since ${formatDateWithYear(ins.firstRecorded)}.` : ' Nothing recorded yet: numbers appear as people visit.'}

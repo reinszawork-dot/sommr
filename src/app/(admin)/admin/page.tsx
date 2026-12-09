@@ -35,7 +35,7 @@ export default async function AdminOverview() {
     <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl">Overview</h1>
+          <h1 className="display wave-under w-fit text-5xl">Overview</h1>
           <p className="mt-2 text-ink-3">Keep Somer’s places and events accurate and fresh.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -58,7 +58,8 @@ export default async function AdminOverview() {
           ['New this week', c.new_users, '/admin/users'],
           ['Challenges done (7 days)', c.completions, null],
           ['Memories saved', c.memories, null],
-        ].map(([label, value, href]) => {
+        ].map(([label, value, href], i) => {
+          const tint = ['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-leaf-soft'][i % 4];
           const inner = (
             <>
               <p className="eyebrow">{label as string}</p>
@@ -66,11 +67,11 @@ export default async function AdminOverview() {
             </>
           );
           return href ? (
-            <Link key={label as string} href={href as string} className="card card-hover block px-5 py-4">
+            <Link key={label as string} href={href as string} className={`card-hover block rounded-[18px] px-5 py-4 ${tint}`}>
               {inner}
             </Link>
           ) : (
-            <div key={label as string} className="card px-5 py-4">
+            <div key={label as string} className={`rounded-[18px] px-5 py-4 ${tint}`}>
               {inner}
             </div>
           );

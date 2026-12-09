@@ -559,7 +559,7 @@ export function ExploreMap({
 
       {desktop === false ? (
         <section
-          className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[26px] border-t border-line bg-cream shadow-[0_-12px_40px_-20px_rgba(31,28,24,0.35)] transition-[height] duration-500 ease-[var(--ease-soft)]"
+          className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[18px] border-t border-line bg-cream shadow-[0_-12px_40px_-20px_rgba(31,28,24,0.35)] transition-[height] duration-500 ease-[var(--ease-soft)]"
           style={{ height: sheetOpen ? '62%' : '116px' }}
           aria-label="Places list"
         >

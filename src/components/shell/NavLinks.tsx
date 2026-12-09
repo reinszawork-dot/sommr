@@ -58,12 +58,12 @@ export function SidebarNav({ guest = false }: { guest?: boolean }) {
             }`}
           >
             {active ? (
-              <m.span layoutId="sidebar-pill" transition={SPRING.layout} className="absolute inset-0 rounded-2xl bg-paper shadow-[var(--shadow-card)]" aria-hidden="true" />
+              <m.span layoutId="sidebar-pill" transition={SPRING.layout} className="absolute inset-0 rounded-2xl bg-sun-soft" aria-hidden="true" />
             ) : null}
             <Icon
               size={19}
               strokeWidth={active ? 2.1 : 1.8}
-              className={`icon-wiggle relative transition-colors duration-300 ${active ? 'text-sun-deep' : 'text-ink-3 group-hover:text-ink-2'}`}
+              className={`icon-wiggle relative transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3 group-hover:text-ink-2'}`}
               aria-hidden="true"
             />
             <span className="relative">{label}</span>
@@ -99,7 +99,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
                     <m.span layoutId="bottom-pill" transition={SPRING.layout} className="absolute inset-0 rounded-full bg-sun-soft" aria-hidden="true" />
                   ) : null}
                   <m.span className="relative" animate={active ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-                    <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-sun-deep' : 'text-ink-3'}`} aria-hidden="true" />
+                    <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`} aria-hidden="true" />
                   </m.span>
                 </span>
                 <span className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`}>{item.short ?? label}</span>

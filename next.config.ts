@@ -23,6 +23,8 @@ const csp = [
 const nextConfig: NextConfig = {
   turbopack: { root },
   outputFileTracingRoot: root,
+  // Link-preview cards read their fonts and the site card's photo from disk.
+  outputFileTracingIncludes: { '/**/opengraph-image*': ['./src/assets/fonts/*.ttf', './public/photos/clifton-beach.jpg'] },
   serverExternalPackages: ['@electric-sql/pglite', 'pg'],
   experimental: {
     serverActions: { bodySizeLimit: '8mb' },
