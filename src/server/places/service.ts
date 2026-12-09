@@ -128,58 +128,105 @@ async function upsertElements(elements: OsmElement[], cats: { slug: string; filt
 }
 
 const inFlight = new Map<string, Promise<void>>();
+/** After a failed download, leave the cell alone this long (shared by every server instance). */
+const RETRY_AFTER_ERROR_MIN = 30;
 
 /**
  * Make sure the given cells have fresh OpenStreetMap data for the requested
  * categories. Returns how the data was fetched, or an error message.
+ *
+ * With `defer` (e.g. Next's `after`), cells that were downloaded before are
+ * refreshed after the response is sent, so people see the places we already have
+ * straight away; only areas we have never downloaded are waited for. A failed
+ * download is remembered so later visitors don't each wait on the same timeout.
  */
-export async function ensureCells(cells: string[], wanted: string[]): Promise<{ synced: number; error?: string }> {
+export async function ensureCells(
+  cells: string[],
+  wanted: string[],
+  opts: { defer?: (task: () => Promise<unknown>) => void } = {},
+): Promise<{ synced: number; error?: string }> {
   const categories = await getCategories('place');
   const all = osmCategories(categories);
   const wantedOsm = all.filter((c) => wanted.includes(c.slug));
   if (cells.length === 0 || wantedOsm.length === 0) return { synced: 0 };
 
-  const fresh = await query<{ cell: string; category_slug: string }>(sql`
-    select cell, category_slug from place_sync_cells
-    where cell = any(${cells}) and category_slug = any(${wantedOsm.map((c) => c.slug)})
-      and status = 'ok' and synced_at > now() - make_interval(days => ${SYNC_TTL_DAYS})`);
-  const freshSet = new Set(fresh.map((f) => `${f.cell}|${f.category_slug}`));
-  const stale = cells
-    .filter((cell) => wantedOsm.some((c) => !freshSet.has(`${cell}|${c.slug}`)))
+  const rows = await query<{ cell: string; category_slug: string; fresh: boolean; cooling: boolean }>(sql`
+    select cell, category_slug,
+      (status = 'ok' and synced_at > now() - make_interval(days => ${SYNC_TTL_DAYS})) as fresh,
+      (status = 'error' and synced_at > now() - make_interval(mins => ${RETRY_AFTER_ERROR_MIN})) as cooling
+    from place_sync_cells
+    where cell = any(${cells}) and category_slug = any(${wantedOsm.map((c) => c.slug)})`);
+  const skip = new Set(rows.filter((r) => r.fresh || r.cooling).map((r) => `${r.cell}|${r.category_slug}`));
+  const seen = new Set(rows.map((r) => r.cell));
+  const due = cells
+    .filter((cell) => wantedOsm.some((c) => !skip.has(`${cell}|${c.slug}`)))
     .slice(0, MAX_CELLS_PER_REQUEST);
 
-  let synced = 0;
-  let error: string | undefined;
-  let slowFallback = false;
-  for (const cell of stale) {
-    // The Nominatim fallback is slow (one request per tag per second): fill one cell per request.
-    if (slowFallback) break;
-    const missing = wantedOsm.filter((c) => !freshSet.has(`${cell}|${c.slug}`));
+  const syncCell = (cell: string, slowFallback: { hit: boolean }) => {
+    const missing = wantedOsm.filter((c) => !skip.has(`${cell}|${c.slug}`));
     const flightKey = `${cell}|${missing.map((m) => m.slug).join(',')}`;
     let job = inFlight.get(flightKey);
     if (!job) {
       job = (async () => {
-        // Overpass returns every category in one go; the fallback only fetches what's missing.
-        const { elements, via } = await fetchOsmPlaces(
-          cellBbox(cell),
-          all.flatMap((c) => c.filters),
-          missing.flatMap((c) => c.filters),
-        );
-        if (via === 'nominatim') slowFallback = true;
-        const coveredCats = via === 'nominatim' ? missing : all;
-        const count = await upsertElements(elements, coveredCats);
-        for (const c of coveredCats) {
-          await query(sql`
-            insert into place_sync_cells (cell, category_slug, synced_at, element_count, status)
-            values (${cell}, ${c.slug}, now(), ${count}, 'ok')
-            on conflict (cell, category_slug) do update set synced_at = now(), element_count = ${count}, status = 'ok'`);
+        try {
+          // Overpass returns every category in one go; the fallback only fetches what's missing.
+          const { elements, via } = await fetchOsmPlaces(
+            cellBbox(cell),
+            all.flatMap((c) => c.filters),
+            missing.flatMap((c) => c.filters),
+          );
+          if (via === 'nominatim') slowFallback.hit = true;
+          const coveredCats = via === 'nominatim' ? missing : all;
+          const count = await upsertElements(elements, coveredCats);
+          for (const c of coveredCats) {
+            await query(sql`
+              insert into place_sync_cells (cell, category_slug, synced_at, element_count, status)
+              values (${cell}, ${c.slug}, now(), ${count}, 'ok')
+              on conflict (cell, category_slug) do update set synced_at = now(), element_count = ${count}, status = 'ok'`);
+          }
+        } catch (err) {
+          // Remember the failure; the places already stored for this cell stay as they are.
+          for (const c of missing) {
+            await query(sql`
+              insert into place_sync_cells (cell, category_slug, synced_at, element_count, status)
+              values (${cell}, ${c.slug}, now(), 0, 'error')
+              on conflict (cell, category_slug) do update set synced_at = now(), status = 'error'`).catch(() => {});
+          }
+          throw err;
         }
       })();
       inFlight.set(flightKey, job);
       job.finally(() => inFlight.delete(flightKey)).catch(() => {});
     }
+    return job;
+  };
+
+  const later = opts.defer ? due.filter((cell) => seen.has(cell)) : [];
+  const now = due.filter((cell) => !later.includes(cell));
+
+  if (later.length && opts.defer) {
+    opts.defer(async () => {
+      const slow = { hit: false };
+      for (const cell of later) {
+        if (slow.hit) break;
+        try {
+          await syncCell(cell, slow);
+        } catch (err) {
+          console.warn('[places] background sync failed for cell', cell, (err as Error).message);
+          break;
+        }
+      }
+    });
+  }
+
+  let synced = 0;
+  let error: string | undefined;
+  const slow = { hit: false };
+  for (const cell of now) {
+    // The Nominatim fallback is slow (one request per tag per second): fill one cell per request.
+    if (slow.hit) break;
     try {
-      await job;
+      await syncCell(cell, slow);
       synced++;
     } catch (err) {
       error = 'Live place data is temporarily unavailable. Showing what we have.';
@@ -236,13 +283,15 @@ export async function nearbyPlaces(opts: {
   radiusKm?: number;
   limit?: number;
   sync?: boolean;
+  /** Refresh areas we already have after the response (e.g. Next's `after`). */
+  defer?: (task: () => Promise<unknown>) => void;
 }): Promise<{ places: PlaceRow[]; error?: string }> {
   const { lat, lng, categories, userId, radiusKm = 12, limit = 12 } = opts;
   let error: string | undefined;
   if (opts.sync !== false) {
     const d = 0.05;
     const cells = nearestFirst(cellsForBbox({ south: lat - d, north: lat + d, west: lng - d, east: lng + d }), lat, lng);
-    error = (await ensureCells(cells.slice(0, 4), categories)).error;
+    error = (await ensureCells(cells.slice(0, 4), categories, { defer: opts.defer })).error;
   }
   const dist = distanceExpr(lat, lng);
   const span = radiusKm / 111;
