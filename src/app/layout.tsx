@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Instrument_Serif } from 'next/font/google';
 import { Suspense } from 'react';
+import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { MOTION_BOOT_SCRIPT, MotionEffects } from '@/components/motion/MotionEffects';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { NavProgress } from '@/components/motion/NavProgress';
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
+        <SiteAnalytics />
       </body>
     </html>
   );
