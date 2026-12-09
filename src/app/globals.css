@@ -1114,3 +1114,71 @@ textarea,
     transition: transform 120ms var(--ease-soft);
   }
 }
+
+/* Mood chips on the map: summer-coloured stickers with a black edge. */
+@layer components {
+  .mood-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 200ms ease, transform 200ms ease;
+  }
+  .mood-chip:hover {
+    background: color-mix(in srgb, var(--mood) 18%, white);
+  }
+  .mood-chip:active {
+    transform: scale(0.97);
+  }
+  .mood-chip[aria-pressed='true'] {
+    background: var(--mood);
+    color: var(--mood-ink);
+  }
+}
+
+/* Numbered stops on a day plan's map. */
+.plan-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px #000, 0 6px 12px -4px rgb(0 0 0 / 0.5);
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: width 200ms ease, height 200ms ease;
+}
+.plan-pin small {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  margin-top: 4px;
+  padding: 0 4px;
+  background: var(--color-mark);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.plan-pin[data-current] {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  box-shadow: 0 0 0 2px #000, 0 0 0 9px rgb(0 0 0 / 0.12);
+}
+.plan-pin:focus-visible {
+  outline: 3px solid var(--color-sea);
+  outline-offset: 3px;
+}

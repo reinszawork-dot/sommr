@@ -1,4 +1,6 @@
 import {
+  Beer,
+  Sunset,
   CalendarDays,
   Camera,
   Coffee,
@@ -32,6 +34,8 @@ import {
 /** Category icons are stored by name in the database; this maps them to components. */
 const ICONS: Record<string, LucideIcon> = {
   waves: Waves,
+  beer: Beer,
+  sunset: Sunset,
   utensils: Utensils,
   flame: Flame,
   coffee: Coffee,

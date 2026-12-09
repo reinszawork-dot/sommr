@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { ArrowUpRight, CalendarDays, Compass, Flame, Sun, Sunset, Trophy } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Compass, Flame, Route, Sun, Sunset, Trophy } from 'lucide-react';
+import { CategoryIcon } from '@/components/ui/Icon';
+import { inkOn } from '@/lib/colors';
+import { MOODS } from '@/lib/moods';
 import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
@@ -258,6 +261,26 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         <Suspense fallback={<EventsSkeleton />}>
           <EventsSection user={user} />
         </Suspense>
+      </section>
+
+      <div className="wave-rule mt-12" aria-hidden="true" />
+
+      {/* ── Plan a day ── */}
+      <section className="mt-10" aria-labelledby="plan-heading">
+        <SectionHeader title={<span id="plan-heading">Plan a day</span>} href="/plans" linkLabel="Your plans">
+          Coffee here, a braai there, sundowners to finish. Build the day, see it on the map and send it to the group.
+        </SectionHeader>
+        <div className="flex flex-wrap gap-2">
+          {MOODS.map((m) => (
+            <Link key={m.slug} href={`/moods/${m.slug}`} className="mood-chip" style={{ '--mood': m.color, '--mood-ink': inkOn(m.color) } as React.CSSProperties}>
+              <CategoryIcon name={m.icon} size={15} strokeWidth={2.2} />
+              {m.label}
+            </Link>
+          ))}
+          <Link href="/plans/new" className="btn btn-primary btn-sm">
+            <Route size={15} aria-hidden="true" /> Start a blank plan
+          </Link>
+        </div>
       </section>
 
       <div className="wave-rule mt-12" aria-hidden="true" />
