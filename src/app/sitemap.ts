@@ -1,0 +1,30 @@
+import type { MetadataRoute } from 'next';
+import { absoluteUrl, sitemapEvents, sitemapPlaces } from '@/server/seo';
+
+// Built from the database on request (and cached briefly), never at build time.
+export const dynamic = 'force-dynamic';
+
+/** /sitemap.xml — the public pages Google should know about, events first. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [events, places] = await Promise.all([sitemapEvents(), sitemapPlaces()]);
+  return [
+    { url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
+    { url: absoluteUrl('/whats-on'), changeFrequency: 'daily', priority: 0.9 },
+    { url: absoluteUrl('/organisers'), changeFrequency: 'monthly', priority: 0.4 },
+    { url: absoluteUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },
+    { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.1 },
+    ...events.map((e) => ({
+      url: absoluteUrl(`/events/${e.id}`),
+      lastModified: e.updated_at,
+      changeFrequency: 'daily' as const,
+      priority: 0.8,
+      ...(e.image_url ? { images: [absoluteUrl(e.image_url)] } : {}),
+    })),
+    ...places.map((p) => ({
+      url: absoluteUrl(`/places/${p.id}`),
+      lastModified: p.updated_at,
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    })),
+  ];
+}

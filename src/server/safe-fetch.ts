@@ -45,13 +45,22 @@ export async function safeFetchText(
   input: string,
   { accept = 'text/html,application/xhtml+xml,text/calendar,application/ld+json;q=0.9,*/*;q=0.5', maxBytes = 3_000_000 } = {},
 ): Promise<{ text: string; finalUrl: string; contentType: string }> {
+  const { body, finalUrl, contentType } = await safeFetchBytes(input, { accept, maxBytes, timeoutMs: 15_000, tooLarge: 'That page is too large to import.' });
+  return { text: new TextDecoder().decode(body), finalUrl, contentType };
+}
+
+/** The same guarded fetch, returning raw bytes (e.g. an event photo for a link-preview card). */
+export async function safeFetchBytes(
+  input: string,
+  { accept = '*/*', maxBytes = 3_000_000, timeoutMs = 15_000, tooLarge = 'That file is too large.' } = {},
+): Promise<{ body: Buffer; finalUrl: string; contentType: string }> {
   let url = new URL(input);
   for (let hop = 0; hop < 4; hop++) {
     await assertPublic(url);
     const res = await fetch(url, {
       redirect: 'manual',
       headers: { 'User-Agent': userAgent(), Accept: accept },
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
     });
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
@@ -59,8 +68,9 @@ export async function safeFetchText(
       continue;
     }
     if (!res.ok) throw new Error(`The page answered with HTTP ${res.status}.`);
+    const contentType = res.headers.get('content-type') ?? '';
     const reader = res.body?.getReader();
-    if (!reader) return { text: '', finalUrl: url.toString(), contentType: res.headers.get('content-type') ?? '' };
+    if (!reader) return { body: Buffer.alloc(0), finalUrl: url.toString(), contentType };
     const chunks: Uint8Array[] = [];
     let size = 0;
     for (;;) {
@@ -69,12 +79,11 @@ export async function safeFetchText(
       size += value.byteLength;
       if (size > maxBytes) {
         await reader.cancel();
-        throw new Error('That page is too large to import.');
+        throw new Error(tooLarge);
       }
       chunks.push(value);
     }
-    const text = new TextDecoder().decode(Buffer.concat(chunks));
-    return { text, finalUrl: url.toString(), contentType: res.headers.get('content-type') ?? '' };
+    return { body: Buffer.concat(chunks), finalUrl: url.toString(), contentType };
   }
   throw new Error('Too many redirects.');
 }
