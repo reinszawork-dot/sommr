@@ -95,7 +95,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <ViewTransition name={`event-media-${e.id}`} share="morph" default="none">
-          <div className="relative overflow-hidden rounded-[26px] border border-line">
+          <div className="relative overflow-hidden rounded-md">
             {photos.length ? (
               <EventGallery photos={photos} title={e.title} />
             ) : (

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { MapPin } from 'lucide-react';
-import { CategoryIcon } from '@/components/ui/Icon';
+import { SummerArt, summerTone } from '@/components/ui/SummerArt';
 import { SaveButton } from '@/components/common/SaveButton';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
 import { getCity } from '@/lib/cities';
@@ -27,20 +27,18 @@ export function eventWhen(e: Pick<EventRow, 'starts_at' | 'all_day' | 'ends_at' 
   return `${day} · ${startTime(e)}`;
 }
 
-function DatePanel({ event, category, tall = false }: { event: EventRow; category?: CategoryLite; tall?: boolean }) {
-  const color = category?.color ?? '#a44e27';
+function DatePanel({ event, tall = false }: { event: EventRow; category?: CategoryLite; tall?: boolean }) {
+  // Events without a photo get a summer-coloured date block with a line drawing.
+  const tone = summerTone(event.id);
   return (
-    <div
-      className={`relative flex ${tall ? 'aspect-[16/10]' : 'h-full'} w-full items-end justify-between overflow-hidden p-4`}
-      style={{ background: `linear-gradient(145deg, color-mix(in srgb, ${color} 16%, #fffdf9), color-mix(in srgb, ${color} 30%, #f4ede2))` }}
-    >
-      <div className="leading-none" style={{ color: `color-mix(in srgb, ${color} 85%, black)` }}>
-        <span className="block text-xs font-semibold tracking-[0.14em]">{formatMonthShort(event.starts_at)}</span>
-        <span className="display block text-5xl">{formatDayNumber(event.starts_at)}</span>
-      </div>
-      <span className="opacity-70" style={{ color }}>
-        <CategoryIcon name={category?.icon ?? 'calendar'} size={34} strokeWidth={1.4} />
+    <div className={`relative flex ${tall ? 'aspect-[16/10]' : 'h-full'} w-full items-end overflow-hidden p-4`} style={{ background: tone.bg }}>
+      <span className="absolute bottom-3 right-3" style={{ color: tone.ink }}>
+        <SummerArt name={tone.art} size={tall ? 84 : 132} stroke={1.1} />
       </span>
+      <div className="relative leading-none text-ink">
+        <span className="block text-[0.95rem] font-bold tracking-[-0.01em]">{formatMonthShort(event.starts_at)}</span>
+        <span className="display block text-[5.5rem] font-black tracking-[-0.06em]">{formatDayNumber(event.starts_at)}</span>
+      </div>
     </div>
   );
 }
@@ -50,9 +48,9 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
   const price = priceLabel(event);
   const city = getCity(event.city_slug);
   return (
-    <article className={`card card-hover group relative flex flex-col overflow-hidden ${className}`}>
+    <article className={`group relative flex flex-col ${className}`}>
       <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
-      <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-sand">
         {event.image_url ? (
           // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
           <Image src={event.image_url} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -62,12 +60,12 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
         <div className="absolute right-3 top-3 z-10">
           <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
         </div>
-        {event.featured ? <span className="tag tag-sun absolute left-3 top-3 !bg-paper/95">Editor’s pick</span> : null}
+        {event.featured ? <span className="sticker absolute left-3 top-3 border-2 border-coral bg-white text-coral">Editor’s pick</span> : null}
       </div>
       </ViewTransition>
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-[0.8rem] font-semibold text-sun-deep">{eventWhen(event)}</p>
-        <h3 className="mt-1 line-clamp-2 text-[1.02rem] font-semibold leading-snug">
+      <div className="flex flex-1 flex-col pt-3">
+        <p className="mark text-[0.8rem]">{eventWhen(event)}</p>
+        <h3 className="mt-1.5 line-clamp-2 text-[1.05rem] font-semibold leading-snug">
           <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
             {event.title}
           </Link>
@@ -93,13 +91,13 @@ export function EventRowItem({ event, category, showDistance }: { event: EventRo
   const city = getCity(event.city_slug);
   return (
     <article className="card card-hover group relative flex items-stretch gap-4 overflow-hidden p-3 sm:p-4">
-      <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-sand py-2 text-center transition-colors duration-500 group-hover:bg-sun-soft sm:w-[4.5rem]">
-        <span className="text-[0.68rem] font-semibold tracking-[0.12em] text-ink-3">{formatWeekday(event.starts_at).toUpperCase()}</span>
+      <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl py-2 text-center sm:w-[4.5rem]" style={{ background: summerTone(event.id).bg }}>
+        <span className="text-[0.72rem] font-semibold text-ink-2">{formatWeekday(event.starts_at)}</span>
         <span className="display text-[2rem] leading-none">{formatDayNumber(event.starts_at)}</span>
-        <span className="text-[0.68rem] font-semibold tracking-[0.12em] text-sun-deep">{formatMonthShort(event.starts_at)}</span>
+        <span className="text-[0.72rem] font-semibold text-ink-2">{formatMonthShort(event.starts_at)}</span>
       </div>
       <div className="min-w-0 flex-1 py-0.5">
-        <p className="text-[0.78rem] font-semibold text-sun-deep">
+        <p className="mark text-[0.78rem]">
           {startTime(event)}
           {event.ends_at && !event.all_day && !event.time_tbc && formatDayNumber(event.ends_at) === formatDayNumber(event.starts_at) ? ` – ${formatTime(event.ends_at)}` : ''}
         </p>

@@ -19,7 +19,7 @@ SOMMR is a South African summer lifestyle and discovery app (Next.js 16, React 1
 ## Rules for this project
 - **Never invent data.** No sample events, places or listings shown as real. Missing integrations get a clear empty state and a note in the README.
 - Secrets stay server-side in `src/server/env.ts`; document new settings in `.env.example`.
-- Keep the design language: warm cream/charcoal, muted orange and soft blue, rounded cards, Instrument Serif headings. Respect `prefers-reduced-motion`.
+- Keep the design language (chosen by the owner, Dec 2026): white page, bold black Schibsted Grotesk headings, summer colours as tilted stickers and date blocks, single-line summer drawings, the logo's wave as a divider, yellow highlight for dates and times, real South African photos. Don't highlight a single word in a headline. Keep the SunMark logo as it is. Respect `prefers-reduced-motion`.
 - Check accessibility (WCAG AA) and the phone layout for UI changes.
 - Times are South African (SAST, UTC+2).
 

@@ -2,34 +2,39 @@
 
 /* ─────────────────────────────  Somer design tokens  ───────────────────────────── */
 @theme {
-  --color-cream: #faf6ef;
-  --color-paper: #fffdf9;
-  --color-sand: #f4ede2;
-  --color-sand-2: #ebe2d4;
-  --color-line: #e7ded0;
-  --color-line-strong: #d6c9b6;
-  --color-ink: #1f1c18;
-  --color-ink-2: #48423a;
-  --color-ink-3: #6f675b;
+  /* B5 "summer edition": white page, black type, five summer colours used as stickers and marks. */
+  --color-cream: #ffffff;
+  --color-paper: #ffffff;
+  --color-sand: #f3f3f1;
+  --color-sand-2: #e9e9e6;
+  --color-line: #e6e6e2;
+  --color-line-strong: #cfcfca;
+  --color-ink: #000000;
+  --color-ink-2: #262626;
+  --color-ink-3: #5e5e5e;
 
-  --color-sun: #d9733b;
-  --color-sun-deep: #a44e27;
-  --color-sun-soft: #f7e5d5;
-  --color-sea: #7aa3c8;
-  --color-sea-deep: #3d6c93;
-  --color-sea-soft: #e5eef6;
-  --color-leaf: #5e8a52;
-  --color-leaf-soft: #e6eedf;
+  --color-sun: #ff7a1a;
+  --color-sun-deep: #c2410c;
+  --color-sun-soft: #fff1cc;
+  --color-sea: #2f7de1;
+  --color-sea-deep: #1f5fb8;
+  --color-sea-soft: #e4f0ff;
+  --color-leaf: #12a594;
+  --color-leaf-soft: #ddf5f1;
+  --color-coral: #d63a3f;
+  --color-coral-soft: #ffe4e4;
+  --color-lemon: #ffd23f;
+  --color-mark: #ffe14d;
   --color-danger: #b4432f;
   --color-danger-soft: #f6e1dc;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: var(--font-instrument), 'Iowan Old Style', Georgia, ui-serif, serif;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 1px 0 rgb(31 28 24 / 0.03), 0 12px 32px -22px rgb(31 28 24 / 0.22);
-  --shadow-lift: 0 1px 0 rgb(31 28 24 / 0.04), 0 22px 44px -24px rgb(31 28 24 / 0.32);
-  --shadow-float: 0 18px 50px -20px rgb(31 28 24 / 0.35);
+  --shadow-card: none;
+  --shadow-lift: 0 14px 30px -22px rgb(0 0 0 / 0.35);
+  --shadow-float: 0 18px 50px -20px rgb(0 0 0 / 0.3);
 }
 
 :root {
@@ -48,7 +53,6 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -68,24 +72,62 @@ body {
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  /* Headlines are one colour and one style: no single highlighted word. */
+  .display em {
+    font-style: normal;
+    color: inherit;
   }
 
   .eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--color-ink-3);
   }
 
   .card {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 22px;
+    border-radius: 18px;
     box-shadow: var(--shadow-card);
+  }
+
+  /* Highlighter: marks *when* something is on. */
+  .mark {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--color-mark);
+    color: #000;
+    padding: 1px 6px;
+    font-weight: 700;
+  }
+
+  /* Stickers: small labels set at a slight tilt. */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    height: 1.7rem;
+    padding: 0 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+    rotate: -4deg;
+  }
+
+  /* The wave from the logo, drawn as a divider. */
+  .wave-rule {
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff7a1a' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+      repeat-x left center / 40px 14px;
+  }
+  .wave-under {
+    padding-bottom: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+      repeat-x left bottom / 34px 12px;
   }
 
   .card-hover {
@@ -133,12 +175,15 @@ body {
     opacity: 0.55;
     cursor: not-allowed;
   }
+  .btn {
+    font-weight: 700;
+  }
   .btn-primary {
     background: var(--color-ink);
-    color: var(--color-cream);
+    color: #fff;
   }
   .btn-primary:hover:not(:disabled) {
-    background: #34302a;
+    background: #2b2b2b;
   }
   .btn-sun {
     background: var(--color-sun-deep);
@@ -150,7 +195,7 @@ body {
   .btn-ghost {
     background: transparent;
     color: var(--color-ink);
-    border: 1px solid var(--color-line-strong);
+    border: 1.5px solid var(--color-ink);
   }
   .btn-ghost:hover:not(:disabled) {
     background: var(--color-sand);
@@ -196,11 +241,11 @@ body {
     height: 2.25rem;
     padding: 0 0.9rem;
     border-radius: 999px;
-    border: 1px solid var(--color-line);
-    background: var(--color-paper);
-    color: var(--color-ink-2);
+    border: 1px solid transparent;
+    background: var(--color-sand);
+    color: var(--color-ink);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
     transition:
       background-color 200ms ease,
@@ -209,7 +254,7 @@ body {
       transform 200ms var(--ease-soft);
   }
   .chip:hover {
-    border-color: var(--color-line-strong);
+    border-color: var(--color-ink);
     color: var(--color-ink);
   }
   .chip:active {
@@ -231,19 +276,25 @@ body {
     height: 1.6rem;
     padding: 0 0.6rem;
     border-radius: 999px;
-    background: var(--color-sand);
-    color: var(--color-ink-2);
+    border: 1.5px solid currentColor;
+    background: transparent;
+    color: var(--color-ink);
     font-size: 0.75rem;
-    font-weight: 550;
+    font-weight: 600;
     white-space: nowrap;
   }
   .tag-sun {
-    background: var(--color-sun-soft);
-    color: var(--color-sun-deep);
+    border-color: var(--color-coral);
+    background: var(--color-coral);
+    color: #fff;
+    font-weight: 800;
+    rotate: -5deg;
   }
   .tag-sea {
-    background: var(--color-sea-soft);
-    color: var(--color-sea-deep);
+    border-color: var(--color-sea-deep);
+    background: var(--color-sea-deep);
+    color: #fff;
+    rotate: 3deg;
   }
   .tag-leaf {
     background: var(--color-leaf-soft);
@@ -288,14 +339,14 @@ body {
   }
   .input::placeholder,
   .textarea::placeholder {
-    color: #a39a8c;
+    color: #8a8a85;
   }
   .input:focus,
   .select:focus,
   .textarea:focus {
     outline: none;
     border-color: var(--color-sea-deep);
-    box-shadow: 0 0 0 4px rgb(61 108 147 / 0.14);
+    box-shadow: 0 0 0 4px rgb(47 125 225 / 0.16);
   }
   .input[aria-invalid='true'],
   .textarea[aria-invalid='true'] {
@@ -303,7 +354,7 @@ body {
   }
   .select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f675b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235e5e5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
     padding-right: 2.5rem;
@@ -353,7 +404,7 @@ body {
   .segmented:not([data-pill]) > [aria-selected='true'] {
     background: var(--color-paper);
     color: var(--color-ink);
-    box-shadow: 0 1px 2px rgb(31 28 24 / 0.08), 0 4px 12px -6px rgb(31 28 24 / 0.2);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -6px rgb(0 0 0 / 0.2);
   }
 
   /* Loading skeletons */
@@ -368,7 +419,7 @@ body {
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgb(255 253 249 / 0.65), transparent);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
     animation: shimmer 1.6s infinite;
   }
 
@@ -393,7 +444,7 @@ body {
   .link {
     color: var(--color-sea-deep);
     text-decoration: underline;
-    text-decoration-color: rgb(61 108 147 / 0.35);
+    text-decoration-color: rgb(31 95 184 / 0.35);
     text-underline-offset: 3px;
     transition: text-decoration-color 160ms ease;
   }
