@@ -22,6 +22,6 @@ First read `C:\Users\RENGE\Downloads\Budget App\SOMMR\agents\_common.md` and fol
    - place closed for good → `@{ status='hidden' }`
 
    Give the page that proves it as `source_url`. Only send a fix when a page you opened clearly shows it.
-5. Report everything else (unclear cases, duplicates, things you couldn't verify) in the final report's `check` list, in this form: "<what's wrong> — <name> — fix at https://sommr.vercel.app/admin/events/<id>" (for places: `/admin/places/<id>`). Put "all fine" items in `summary` as a count only.
+5. Report everything else (unclear cases, duplicates, things you couldn't verify) in the final report's `check` list, in this form: "<what's wrong> — <name> — fix at https://mysomer.co.za/admin/events/<id>" (for places: `/admin/places/<id>`). Put "all fine" items in `summary` as a count only.
 
 Agent name for reports: "Freshness checker".
