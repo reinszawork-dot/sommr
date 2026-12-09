@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { m } from 'motion/react';
-import { CalendarDays, Compass, House, Sun, Trophy, User, UserPlus } from 'lucide-react';
+import { CalendarDays, Compass, House, Route, Sun, Trophy, User, UserPlus } from 'lucide-react';
 import { SPRING } from '@/components/motion/MotionProvider';
 
 export const NAV = [
   { href: '/', label: 'Home', icon: House },
   { href: '/explore', label: 'Explore', icon: Compass },
+  { href: '/plans', label: 'Day plans', short: 'Plans', icon: Route },
   { href: '/whats-on', label: 'What’s On?', short: 'What’s On', icon: CalendarDays },
   { href: '/challenges', label: 'Challenges', icon: Trophy },
   { href: '/my-summer', label: 'My Summer', icon: Sun },
@@ -27,7 +28,7 @@ function isActive(pathname: string, href: string) {
   return (
     pathname === href ||
     pathname.startsWith(href + '/') ||
-    (href === '/explore' && pathname.startsWith('/places')) ||
+    (href === '/explore' && (pathname.startsWith('/places') || pathname.startsWith('/moods'))) ||
     (href === '/whats-on' && pathname.startsWith('/events'))
   );
 }
@@ -82,7 +83,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
   const items: NavItem[] = guest ? [...GUEST_NAV, GUEST_JOIN] : NAV.filter((n) => n.href !== '/profile');
   return (
     <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-cream/[0.97] lg:hidden">
-      <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-2">
+      <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-1">
         {items.map((item) => {
           const { href, label, icon: Icon } = item;
           const active = isActive(path, href);
@@ -94,7 +95,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
                 aria-current={active ? 'page' : undefined}
                 className="group relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.68rem] font-medium"
               >
-                <span className="relative grid h-8 w-14 place-items-center">
+                <span className="relative grid h-8 w-12 place-items-center">
                   {active ? (
                     <m.span layoutId="bottom-pill" transition={SPRING.layout} className="absolute inset-0 rounded-full bg-sun-soft" aria-hidden="true" />
                   ) : null}

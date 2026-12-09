@@ -5,8 +5,11 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
 import { AnimatePresence, m } from 'motion/react';
-import { CalendarDays, ChevronUp, Info, LocateFixed, Search } from 'lucide-react';
-import { CategoryGlyph, type CategoryLite } from '@/components/common/CategoryGlyph';
+import { CalendarDays, ChevronUp, Info, LocateFixed, Route, Search, X } from 'lucide-react';
+import { CategoryDot, CategoryGlyph, type CategoryLite } from '@/components/common/CategoryGlyph';
+import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
+import { inkOn } from '@/lib/colors';
+import { MOODS, type Mood } from '@/lib/moods';
 import { distanceLabel } from '@/components/places/PlaceCard';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
@@ -14,7 +17,8 @@ import { useToast } from '@/components/ui/Toast';
 import { haversineKm } from '@/lib/cities';
 import type { PlaceDto } from '@/server/api';
 import { LocationSearch, type GeoResult } from './LocationSearch';
-import { MAP_STYLE_URL, warmStyle } from './mapStyle';
+import { addCategoryMarkers } from './markerImages';
+import { MAP_BG, MAP_STYLE_URL, warmStyle } from './mapStyle';
 import { PlaceDetail, type PlaceDetailData } from './PlaceDetail';
 
 export interface ExploreCategory extends CategoryLite {
@@ -77,6 +81,10 @@ export function ExploreMap({
   const [filter, setFilter] = useState('');
   const [viewCenter, setViewCenter] = useState({ lat: center.lat, lng: center.lng });
   const [locating, setLocating] = useState(false);
+  const [mood, setMood] = useState<Mood | null>(null);
+  const [keyOpen, setKeyOpen] = useState(false);
+  const sprite = useRef<HTMLDivElement>(null);
+  const askToJoin = useSignUpPrompt();
 
   const catMap = useMemo(() => new Map(categories.map((c) => [c.slug, c])), [categories]);
   const activeCats = selectedCats.length ? selectedCats : categories.map((c) => c.slug);
@@ -109,9 +117,11 @@ export function ExploreMap({
       map.on('error', (e) => {
         if (!map?.isStyleLoaded() && /style|Failed to fetch/i.test(String(e.error?.message))) setMapFailed(true);
       });
-      map.on('load', () => {
+      map.on('load', async () => {
         if (!map) return;
         warmStyle(map);
+        await addCategoryMarkers(map, sprite.current, categories);
+        if (cancelled || !map) return;
         map.addSource('places', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 42, clusterMaxZoom: 14 });
         map.addSource('events', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         map.addLayer({
@@ -145,12 +155,27 @@ export function ExploreMap({
           id: 'points',
           type: 'circle',
           source: 'places',
+          maxzoom: 13.5,
           filter: ['!', ['has', 'point_count']],
           paint: {
             'circle-color': ['get', 'color'],
-            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 5, 15, 8, 18, 10],
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 5, 13.5, 7],
             'circle-stroke-width': 2,
             'circle-stroke-color': '#ffffff',
+          },
+        });
+        // Closer in, each dot becomes a sticker with the icon for its kind.
+        map.addLayer({
+          id: 'points-icon',
+          type: 'symbol',
+          source: 'places',
+          minzoom: 13.5,
+          filter: ['!', ['has', 'point_count']],
+          layout: {
+            'icon-image': ['concat', 'cat-', ['get', 'category']],
+            'icon-size': ['interpolate', ['linear'], ['zoom'], 13.5, 0.85, 16, 1.1],
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
           },
         });
         map.addLayer({
@@ -163,12 +188,12 @@ export function ExploreMap({
             'text-field': ['get', 'name'],
             'text-font': ['Noto Sans Regular'],
             'text-size': 11.5,
-            'text-offset': [0, 1.1],
+            'text-offset': [0, 1.5],
             'text-anchor': 'top',
             'text-max-width': 9,
             'text-optional': true,
           },
-          paint: { 'text-color': '#48423a', 'text-halo-color': '#fbf7f0', 'text-halo-width': 1.6 },
+          paint: { 'text-color': '#000000', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
         });
         map.addLayer({
           id: 'events-points',
@@ -178,12 +203,12 @@ export function ExploreMap({
             'circle-color': '#ffffff',
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 9],
             'circle-stroke-width': 3.5,
-            'circle-stroke-color': '#95577f',
+            'circle-stroke-color': '#000000',
           },
         });
         const pointer = () => map && (map.getCanvas().style.cursor = 'pointer');
         const unpointer = () => map && (map.getCanvas().style.cursor = '');
-        for (const layer of ['points', 'clusters', 'events-points']) {
+        for (const layer of ['points', 'points-icon', 'clusters', 'events-points']) {
           map.on('mouseenter', layer, pointer);
           map.on('mouseleave', layer, unpointer);
         }
@@ -194,13 +219,15 @@ export function ExploreMap({
           const zoom = await src.getClusterExpansionZoom(f.properties.cluster_id as number);
           map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3, duration: 600 });
         });
-        map.on('click', 'points', (e) => {
-          const id = e.features?.[0]?.properties?.id as string | undefined;
-          if (id) {
-            setSelection({ kind: 'place', id });
-            setSheetOpen(true);
-          }
-        });
+        for (const layer of ['points', 'points-icon']) {
+          map.on('click', layer, (e) => {
+            const id = e.features?.[0]?.properties?.id as string | undefined;
+            if (id) {
+              setSelection({ kind: 'place', id });
+              setSheetOpen(true);
+            }
+          });
+        }
         map.on('click', 'events-points', (e) => {
           const id = e.features?.[0]?.properties?.id as string | undefined;
           if (id) {
@@ -275,7 +302,7 @@ export function ExploreMap({
       features: places.map((p) => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
-        properties: { id: p.id, name: p.name, color: catMap.get(p.category)?.color ?? '#7c756b' },
+        properties: { id: p.id, name: p.name, category: p.category, color: catMap.get(p.category)?.color ?? '#7c756b' },
       })),
     });
     (map.getSource('events') as GeoJSONSource | undefined)?.setData({
@@ -366,8 +393,25 @@ export function ExploreMap({
 
   const toggleCat = (slug: string | null) => {
     setSelection(null);
+    setMood(null);
     if (!slug) return setSelectedCats([]);
     setSelectedCats((xs) => (xs.includes(slug) ? xs.filter((x) => x !== slug) : [...xs, slug]));
+  };
+
+  const pickMood = (m: Mood) => {
+    setSelection(null);
+    if (mood?.slug === m.slug) {
+      setMood(null);
+      setSelectedCats([]);
+      return;
+    }
+    setMood(m);
+    setSelectedCats(m.categories.filter((c) => catMap.has(c)));
+  };
+
+  const planHref = `/plans/new?lat=${viewCenter.lat.toFixed(5)}&lng=${viewCenter.lng.toFixed(5)}${mood ? `&mood=${mood.slug}` : ''}`;
+  const planDay = (e: React.MouseEvent) => {
+    if (askToJoin?.('Plan a day with friends')) e.preventDefault();
   };
 
   const listed = useMemo(() => {
@@ -383,12 +427,26 @@ export function ExploreMap({
 
   const chips = (
     <div className={desktop ? 'flex flex-wrap gap-2 py-1' : 'scroller !gap-2 py-1'} role="group" aria-label="Filter by category">
+      {MOODS.map((m) => (
+        <button
+          key={m.slug}
+          type="button"
+          className="mood-chip"
+          aria-pressed={mood?.slug === m.slug}
+          style={{ '--mood': m.color, '--mood-ink': inkOn(m.color) } as React.CSSProperties}
+          onClick={() => pickMood(m)}
+        >
+          <CategoryIcon name={m.icon} size={15} strokeWidth={2.2} />
+          {m.label}
+        </button>
+      ))}
+      <span className="mx-0.5 w-px shrink-0 self-stretch bg-line-strong" aria-hidden="true" />
       <button type="button" className="chip" aria-pressed={selectedCats.length === 0} onClick={() => toggleCat(null)}>
         All
       </button>
       {categories.map((c) => (
-        <button key={c.slug} type="button" className="chip" aria-pressed={selectedCats.includes(c.slug)} onClick={() => toggleCat(c.slug)}>
-          <CategoryIcon name={c.icon} size={15} />
+        <button key={c.slug} type="button" className="chip !pl-1.5" aria-pressed={!mood && selectedCats.includes(c.slug)} onClick={() => toggleCat(c.slug)}>
+          <CategoryDot category={c} size={24} />
           {c.label}
         </button>
       ))}
@@ -519,7 +577,15 @@ export function ExploreMap({
 
       <div className="relative min-w-0 flex-1">
         {/* Inline position: MapLibre's own CSS would otherwise override it with position: relative. */}
-        <div ref={mapEl} style={{ position: 'absolute', inset: 0 }} className="bg-[#f6f1e8]" role="region" aria-label="Map of places" />
+        <div ref={mapEl} style={{ position: 'absolute', inset: 0, background: MAP_BG }} role="region" aria-label="Map of places" />
+        {/* Icons for the map markers, rendered once and read by addCategoryMarkers(). */}
+        <div ref={sprite} hidden>
+          {categories.map((c) => (
+            <span key={c.slug} data-slug={c.slug}>
+              <CategoryIcon name={c.icon} size={24} />
+            </span>
+          ))}
+        </div>
         {mapFailed ? (
           <div className="absolute inset-0 grid place-items-center bg-cream/90 p-6 text-center">
             <div className="max-w-sm">
@@ -545,6 +611,82 @@ export function ExploreMap({
             </span>
           </div>
         ) : null}
+
+        {/* The key: every kind of place in view, its colour and icon. Tap one to show or hide it. */}
+        <div className="absolute right-3 top-[124px] z-10 flex flex-col items-end gap-2 lg:top-4">
+          <button
+            type="button"
+            className="h-10 rounded-full border-[1.5px] border-ink bg-paper px-4 text-sm font-bold shadow-[3px_3px_0_#000] transition-transform active:scale-95"
+            aria-expanded={keyOpen}
+            aria-controls="map-key"
+            onClick={() => setKeyOpen((o) => !o)}
+          >
+            {keyOpen ? 'Hide key' : 'Key'}
+          </button>
+          {keyOpen ? (
+            <div id="map-key" className="max-h-[46vh] w-[208px] overflow-y-auto rounded-2xl border-[1.5px] border-ink bg-paper p-3 shadow-[4px_4px_0_#000] fade-in">
+              <p className="mb-1.5 flex items-baseline justify-between text-sm font-bold">
+                Key <span className="text-[11px] font-medium text-ink-3">Tap to show or hide</span>
+              </p>
+              <ul className="space-y-0.5">
+                {categories.map((c) => {
+                  const on = activeCats.includes(c.slug);
+                  return (
+                    <li key={c.slug}>
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => {
+                          setMood(null);
+                          setSelection(null);
+                          const base = selectedCats.length ? selectedCats : categories.map((x) => x.slug);
+                          const next = on ? base.filter((x) => x !== c.slug) : [...base, c.slug];
+                          setSelectedCats(next.length === categories.length || next.length === 0 ? [] : next);
+                        }}
+                        className={`flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left text-[13px] font-semibold transition-opacity hover:bg-sand ${on ? '' : 'opacity-40'}`}
+                      >
+                        <CategoryDot category={c} size={20} />
+                        {c.label}
+                      </button>
+                    </li>
+                  );
+                })}
+                <li className="flex items-center gap-2 px-1 py-1 text-[13px] font-semibold">
+                  <span className="h-5 w-5 shrink-0 rounded-full border-[3.5px] border-ink bg-paper" aria-hidden="true" />
+                  Events
+                </li>
+              </ul>
+            </div>
+          ) : null}
+        </div>
+
+        {mood ? (
+          <div className="absolute left-3 right-[92px] top-[124px] z-10 lg:left-4 lg:right-auto lg:top-4 lg:w-[340px]">
+            <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-paper p-3 shadow-[4px_4px_0_#000] fade-in">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full shadow-[0_0_0_1.5px_#000]" style={{ background: mood.color, color: inkOn(mood.color) }} aria-hidden="true">
+                <CategoryIcon name={mood.icon} size={19} strokeWidth={2.2} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold leading-tight">{mood.label}</span>
+                <Link href={`/moods/${mood.slug}`} className="text-xs font-semibold underline underline-offset-2">
+                  Ideas and plans to steal
+                </Link>
+              </span>
+              <button type="button" onClick={() => pickMood(mood)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-sand" aria-label={`Stop showing ${mood.label}`}>
+                <X size={17} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        <Link
+          href={planHref}
+          onClick={planDay}
+          className="absolute bottom-[132px] left-3 z-10 flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-[0.95rem] font-bold text-paper shadow-[0_12px_26px_-12px_rgba(0,0,0,0.6)] transition-transform active:scale-95 lg:bottom-8 lg:left-4"
+        >
+          <Route size={18} aria-hidden="true" />
+          Plan a day here
+        </Link>
 
         <button
           type="button"

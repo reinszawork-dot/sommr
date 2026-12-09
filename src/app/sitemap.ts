@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { MOODS } from '@/lib/moods';
 import { absoluteUrl, sitemapEvents, sitemapPlaces } from '@/server/seo';
 
 // Built from the database on request (and cached briefly), never at build time.
@@ -10,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absoluteUrl('/whats-on'), changeFrequency: 'daily', priority: 0.9 },
+    ...MOODS.map((m) => ({ url: absoluteUrl(`/moods/${m.slug}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: absoluteUrl('/organisers'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },
     { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.1 },

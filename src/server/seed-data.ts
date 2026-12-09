@@ -20,15 +20,16 @@ export interface CategorySeed {
 
 export const CATEGORY_SEED: CategorySeed[] = [
   // Places — imported from OpenStreetMap using the tag filters
-  { slug: 'beaches', kind: 'place', label: 'Beaches', description: 'Sand, surf and tidal pools.', icon: 'waves', color: '#4f86b8', osm_filters: ['natural=beach'] },
-  { slug: 'restaurants', kind: 'place', label: 'Restaurants', description: 'Somewhere good to eat.', icon: 'utensils', color: '#c0613a', osm_filters: ['amenity=restaurant'] },
-  { slug: 'braai', kind: 'place', label: 'Braai spots', description: 'Public braai areas and picnic sites.', icon: 'flame', color: '#a34e2c', osm_filters: ['amenity=bbq', 'leisure=picnic_site'] },
-  { slug: 'coffee', kind: 'place', label: 'Coffee shops', description: 'Cafés and coffee bars.', icon: 'coffee', color: '#7e5f45', osm_filters: ['amenity=cafe'] },
-  { slug: 'markets', kind: 'place', label: 'Markets', description: 'Markets, padstals and farm shops.', icon: 'shopping-basket', color: '#7f8a3a', osm_filters: ['amenity=marketplace', 'shop=farm'] },
-  { slug: 'festivals', kind: 'place', label: 'Festivals', description: 'Festival venues from What’s On.', icon: 'party-popper', color: '#95577f', event_categories: ['festival'] },
-  { slug: 'scenic', kind: 'place', label: 'Scenic spots', description: 'Viewpoints and waterfalls.', icon: 'mountain', color: '#3f8580', osm_filters: ['tourism=viewpoint', 'waterway=waterfall'] },
-  { slug: 'outdoors', kind: 'place', label: 'Outdoors', description: 'Parks, gardens and nature reserves.', icon: 'trees', color: '#5b864a', osm_filters: ['leisure=park', 'leisure=nature_reserve', 'leisure=garden'] },
-  { slug: 'entertainment', kind: 'place', label: 'Entertainment', description: 'Cinemas, theatres, venues and water parks.', icon: 'ticket', color: '#6660a3', osm_filters: ['amenity=cinema', 'amenity=theatre', 'amenity=arts_centre', 'amenity=nightclub', 'leisure=water_park', 'leisure=bowling_alley', 'tourism=theme_park'] },
+  { slug: 'beaches', kind: 'place', label: 'Beaches', description: 'Sand, surf and tidal pools.', icon: 'waves', color: '#2f7de1', osm_filters: ['natural=beach'] },
+  { slug: 'restaurants', kind: 'place', label: 'Restaurants', description: 'Somewhere good to eat.', icon: 'utensils', color: '#d63a3f', osm_filters: ['amenity=restaurant'] },
+  { slug: 'braai', kind: 'place', label: 'Braai spots', description: 'Public braai areas and picnic sites.', icon: 'flame', color: '#ff7a1a', osm_filters: ['amenity=bbq', 'leisure=picnic_site'] },
+  { slug: 'coffee', kind: 'place', label: 'Coffee shops', description: 'Cafés and coffee bars.', icon: 'coffee', color: '#ffd23f', osm_filters: ['amenity=cafe'] },
+  { slug: 'bars', kind: 'place', label: 'Bars & beer', description: 'Bars, pubs and beer gardens.', icon: 'beer', color: '#7c5cff', osm_filters: ['amenity=bar', 'amenity=pub', 'amenity=biergarten'] },
+  { slug: 'markets', kind: 'place', label: 'Markets', description: 'Markets, padstals and farm shops.', icon: 'shopping-basket', color: '#8bc34a', osm_filters: ['amenity=marketplace', 'shop=farm'] },
+  { slug: 'festivals', kind: 'place', label: 'Festivals', description: 'Festival venues from What’s On.', icon: 'party-popper', color: '#000000', event_categories: ['festival'] },
+  { slug: 'scenic', kind: 'place', label: 'Views & sundowners', description: 'Viewpoints and waterfalls: good for sundowners.', icon: 'sunset', color: '#ff5c8a', osm_filters: ['tourism=viewpoint', 'waterway=waterfall'] },
+  { slug: 'outdoors', kind: 'place', label: 'Outdoors', description: 'Parks, gardens and nature reserves.', icon: 'trees', color: '#12a594', osm_filters: ['leisure=park', 'leisure=nature_reserve', 'leisure=garden'] },
+  { slug: 'entertainment', kind: 'place', label: 'Entertainment', description: 'Cinemas, theatres, venues and water parks.', icon: 'ticket', color: '#1f3a8a', osm_filters: ['amenity=cinema', 'amenity=theatre', 'amenity=arts_centre', 'amenity=nightclub', 'leisure=water_park', 'leisure=bowling_alley', 'tourism=theme_park'] },
 
   // Events — imported events are classified with these keywords
   { slug: 'music', kind: 'event', label: 'Music', description: 'Concerts, gigs and live bands.', icon: 'music', color: '#b4572a', keywords: ['concert', 'live music', 'band', 'jazz', 'gig', 'orchestra', 'choir', 'acoustic', 'symphony', 'unplugged', 'tour'] },

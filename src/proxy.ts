@@ -5,8 +5,9 @@ import { NextResponse, type NextRequest } from 'next/server';
  * sign-in page before any rendering starts. This is only a fast path — every page,
  * server action and API route still verifies the session itself.
  *
- * What's On, event pages, Explore and place pages are deliberately public (so
- * shared links and search engines can open them) and are not listed here.
+ * What's On, event pages, Explore, place pages, mood pages and shared day plans
+ * (/plans/<id>) are deliberately public (so shared links and search engines can
+ * open them) and are not listed here.
  */
 export function proxy(request: NextRequest) {
   if (request.method !== 'GET' || request.cookies.has('sommr_session')) return NextResponse.next();
@@ -17,5 +18,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/challenges', '/profile', '/onboarding', '/my-summer/:path*', '/submit/:path*', '/admin/:path*'],
+  matcher: ['/plans', '/plans/new', '/challenges', '/profile', '/onboarding', '/my-summer/:path*', '/submit/:path*', '/admin/:path*'],
 };
