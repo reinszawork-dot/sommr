@@ -8,7 +8,7 @@ import { EventsMap } from '@/components/events/EventsMap';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { EVENT_CITIES, getCity } from '@/lib/cities';
 import { dateKey, formatLongDate, relativeDay, timeAgo } from '@/lib/time';
-import { requireUser } from '@/server/auth';
+import { optionalUser } from '@/server/auth';
 import { eventCountsByCity, lastImportAt, listEvents, type DateFilter, type PriceFilter } from '@/server/events/service';
 import { getCategories } from '@/server/services/categories';
 import { categoryLite, userLocation } from '@/server/services/context';
@@ -19,11 +19,11 @@ const PRICES: PriceFilter[] = ['any', 'free', 'under-200', '200-500', 'over-500'
 const WHENS = ['today', 'weekend', 'week', 'month', 'all'];
 
 export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on'>) {
-  const user = await requireUser({ next: '/whats-on' });
+  const user = await optionalUser();
   const sp = await searchParams;
   const str = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : '');
   const loc = userLocation(user);
-  const defaultCity = EVENT_CITIES.find((c) => c.slug === user.citySlug)?.slug ?? 'all';
+  const defaultCity = EVENT_CITIES.find((c) => c.slug === user?.citySlug)?.slug ?? 'all';
   const city = str('city') === 'all' || EVENT_CITIES.some((c) => c.slug === str('city')) ? str('city') : defaultCity;
   const day = /^\d{4}-\d{2}-\d{2}$/.test(str('day')) ? str('day') : '';
   const when = (day ? `on:${day}` : WHENS.includes(str('when')) ? str('when') : 'week') as DateFilter;
@@ -48,7 +48,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
       withCoords: view === 'map',
       limit: 300,
     },
-    user.id,
+    user?.id ?? null,
   );
   const catMap = new Map(categories.map((c) => [c.slug, c]));
   const totalInCity = city === 'all' ? Object.values(counts).reduce((a, b) => a + b, 0) : (counts[city] ?? 0);

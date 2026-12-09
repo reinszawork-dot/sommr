@@ -5,7 +5,7 @@ import { ArrowLeft, Map as MapIcon } from 'lucide-react';
 import { Page } from '@/components/shell/AppShell';
 import { MiniMap } from '@/components/common/MiniMap';
 import { PlaceDetail } from '@/components/explore/PlaceDetail';
-import { requireUser } from '@/server/auth';
+import { optionalUser } from '@/server/auth';
 import { getPlace, osmUrl } from '@/server/places/service';
 import { getCategoryMap } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: PageProps<'/places/[id]'>): P
 
 export default async function PlacePage({ params }: PageProps<'/places/[id]'>) {
   const { id } = await params;
-  const user = await requireUser({ next: `/places/${id}` });
-  const place = await getPlace(id, user.id);
-  if (!place || (place.status !== 'published' && user.role !== 'admin')) notFound();
+  const user = await optionalUser();
+  const place = await getPlace(id, user?.id ?? null);
+  if (!place || (place.status !== 'published' && user?.role !== 'admin')) notFound();
   const categories = await getCategoryMap();
   const cat = categoryLite(categories.get(place.category_slug));
   return (

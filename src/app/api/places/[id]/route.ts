@@ -1,13 +1,12 @@
-import { apiError, apiUser, json } from '@/server/api';
+import { apiError, apiViewer, json } from '@/server/api';
 import { getPlace, osmUrl } from '@/server/places/service';
 
-/** GET /api/places/:id — full details for the map's place sheet. */
+/** GET /api/places/:id — full details for the map's place sheet. Public. */
 export async function GET(_: Request, ctx: RouteContext<'/api/places/[id]'>) {
-  const user = await apiUser();
-  if (user instanceof Response) return user;
+  const user = await apiViewer();
   const { id } = await ctx.params;
-  const p = await getPlace(id, user.id);
-  if (!p || (p.status !== 'published' && user.role !== 'admin')) return apiError(404, 'Place not found.');
+  const p = await getPlace(id, user?.id ?? null);
+  if (!p || (p.status !== 'published' && user?.role !== 'admin')) return apiError(404, 'Place not found.');
   return json({
     id: p.id,
     name: p.name,

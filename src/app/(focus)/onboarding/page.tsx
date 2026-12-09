@@ -6,7 +6,8 @@ import { requireUser } from '@/server/auth';
 
 export const metadata: Metadata = { title: 'Set up your summer' };
 
-export default async function OnboardingPage() {
+export default async function OnboardingPage({ searchParams }: PageProps<'/onboarding'>) {
+  const { next } = await searchParams;
   const user = await requireUser({ allowUnonboarded: true, next: '/onboarding' });
   if (user.onboarded) redirect('/');
   return (
@@ -17,6 +18,7 @@ export default async function OnboardingPage() {
       <PreferencesForm
         action={completeOnboarding}
         mode="onboarding"
+        next={typeof next === 'string' ? next : undefined}
         initial={{ city: user.citySlug, interests: user.interests, lat: user.homeLat, lng: user.homeLng }}
       />
     </>

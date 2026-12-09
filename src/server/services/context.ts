@@ -7,9 +7,10 @@ import { MAX_SWAPS } from './challenges';
 import type { Category } from './categories';
 import type { ChallengeView } from '@/components/challenges/ChallengeCard';
 
-/** Where to centre recommendations: the user's shared location, or their city. */
-export function userLocation(user: SessionUser): { lat: number; lng: number; city: City; precise: boolean } {
-  const city = getCity(user.citySlug) ?? DEFAULT_CITY;
+/** Where to centre recommendations: the user's shared location, their city, or (for visitors) the default city. */
+export function userLocation(user: SessionUser | null): { lat: number; lng: number; city: City; precise: boolean } {
+  const city = (user && getCity(user.citySlug)) || DEFAULT_CITY;
+  if (!user) return { lat: city.lat, lng: city.lng, city, precise: false };
   if (user.locationMode === 'device' && user.homeLat != null && user.homeLng != null) {
     return { lat: user.homeLat, lng: user.homeLng, city, precise: true };
   }

@@ -1,6 +1,6 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
-import { getCurrentUser, rateLimit, type SessionUser } from './auth';
+import { clientIp, getCurrentUser, rateLimit, type SessionUser } from './auth';
 import type { PlaceRow } from './places/service';
 
 export function json(data: unknown, init?: ResponseInit) {
@@ -17,9 +17,14 @@ export async function apiUser(): Promise<SessionUser | Response> {
   return user ?? apiError(401, 'Please sign in.');
 }
 
-/** Per-user request budget for endpoints that call third-party services. */
-export async function apiRateLimit(user: SessionUser, name: string, limit: number, windowSeconds: number) {
-  return rateLimit(`api:${name}:${user.id}`, limit, windowSeconds);
+/** For public endpoints: the signed-in user, or null for a visitor. */
+export async function apiViewer(): Promise<SessionUser | null> {
+  return getCurrentUser();
+}
+
+/** Request budget for endpoints that call third-party services: per user, or per IP for visitors. */
+export async function apiRateLimit(user: SessionUser | null, name: string, limit: number, windowSeconds: number) {
+  return rateLimit(user ? `api:${name}:${user.id}` : `api:${name}:ip:${await clientIp()}`, limit, windowSeconds);
 }
 
 export function num(v: string | null): number | null {

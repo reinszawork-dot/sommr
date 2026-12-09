@@ -3,8 +3,9 @@
 import { useOptimistic, useState, useTransition } from 'react';
 import { Heart } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 
-/** Heart toggle with optimistic UI. `onToggle` is a server action. */
+/** Heart toggle with optimistic UI. `onToggle` is a server action. Visitors get a sign-up prompt instead. */
 export function SaveButton({
   saved,
   onToggle,
@@ -21,6 +22,7 @@ export function SaveButton({
   const [optimistic, setOptimistic] = useOptimistic(saved);
   const [, start] = useTransition();
   const toast = useToast();
+  const askToJoin = useSignUpPrompt();
   const [burst, setBurst] = useState(0);
   const dim = size === 'sm' ? 'h-9 w-9' : 'h-11 w-11';
   return (
@@ -31,6 +33,7 @@ export function SaveButton({
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (askToJoin?.('Save it for later')) return;
         const next = !optimistic;
         if (next) setBurst((b) => b + 1);
         start(async () => {

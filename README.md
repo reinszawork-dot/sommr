@@ -129,6 +129,7 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 - Passwords hashed with **scrypt** (N=2¹⁵); sessions are random tokens stored only as SHA-256 hashes, in `httpOnly`, `SameSite=Lax`, `Secure` (in production) cookies.
 - Rate limiting on sign-in, sign-up, password resets, submissions and third-party API proxies (database-backed, works across serverless instances).
 - Server Actions get Next.js's built-in origin checks; every page, action and API route verifies the session on the server (`src/proxy.ts` only adds a fast redirect).
+- **Public pages:** What's On, event pages, Explore and place pages (and the read-only `/api/places`, `/api/places/:id`, `/api/geocode` and event calendar download) are open to visitors without an account, so shared links and search engines work. Visitors get a light guest frame (`GuestShell`); saving, "I've been" and the bucket list open a sign-up prompt (`useSignUpPrompt()`), and `?next=` carries them back to the page after sign-up and onboarding. Public APIs are rate-limited per IP for visitors. Everything else still needs sign-in.
 - All API keys and secrets are server-only (`src/server/env.ts`); the browser never sees them.
 - Admin-supplied URLs are fetched through an SSRF guard (public addresses only, limited redirects, size and time limits).
 - Strict security headers and a Content-Security-Policy (`next.config.ts`).
