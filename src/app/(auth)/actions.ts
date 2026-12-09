@@ -2,6 +2,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { redirect } from 'next/navigation';
+import { safeNext } from '@/lib/safe-next';
 import { z } from 'zod';
 import {
   clientIp,
@@ -30,11 +31,6 @@ const password = z
   .string()
   .min(10, 'Use at least 10 characters')
   .max(200, 'That password is too long');
-
-function safeNext(next: unknown): string {
-  const n = typeof next === 'string' ? next : '';
-  return n.startsWith('/') && !n.startsWith('//') && !n.startsWith('/\\') ? n : '/';
-}
 
 function fieldErrors(err: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
@@ -72,7 +68,9 @@ export async function registerAction(_: FormState, form: FormData): Promise<Form
     returning id`);
   if (!user) return { fields, fieldErrors: { email: 'An account with this email already exists.' } };
   await createSession(user.id);
-  redirect('/onboarding');
+  // Keep where they came from (e.g. an event they tried to save) for after onboarding.
+  const next = safeNext(form.get('next'), '');
+  redirect(next && next !== '/' ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding');
 }
 
 const loginSchema = z.object({ email, password: z.string().min(1, 'Enter your password').max(200) });
@@ -94,7 +92,8 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
   if (!user || !ok) return { fields, error: 'That email and password don’t match an account.' };
 
   await createSession(user.id);
-  redirect(user.onboarded_at ? safeNext(form.get('next')) : '/onboarding');
+  const next = safeNext(form.get('next'));
+  redirect(user.onboarded_at ? next : next !== '/' ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding');
 }
 
 export async function logoutAction(): Promise<void> {

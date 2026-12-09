@@ -140,6 +140,16 @@ export async function requireUser(opts: { allowUnonboarded?: boolean; next?: str
   return user;
 }
 
+/**
+ * For public pages: the signed-in user, or null for a visitor. Signed-in users
+ * who haven't finished onboarding are still sent there first.
+ */
+export async function optionalUser(): Promise<SessionUser | null> {
+  const user = await getCurrentUser();
+  if (user && !user.onboarded) redirect('/onboarding');
+  return user;
+}
+
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser({ allowUnonboarded: true, next: '/admin' });
   if (user.role !== 'admin') redirect('/');

@@ -1,12 +1,16 @@
 import { AppShell } from '@/components/shell/AppShell';
+import { GuestShell } from '@/components/shell/GuestShell';
 import { getCurrentUser } from '@/server/auth';
 
 /**
- * Signed-in pages get the app shell. Visitors (only `/` is public here) see the
- * page bare; every other page in this group redirects them to sign in.
+ * Members get the app shell. Visitors get a lighter guest frame: What's On,
+ * events, Explore and places are public; every other page in this group
+ * redirects them to sign in. Signed-in users who haven't finished onboarding
+ * see the page bare (it redirects them to onboarding).
  */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-  if (!user || !user.onboarded) return <>{children}</>;
+  if (!user) return <GuestShell>{children}</GuestShell>;
+  if (!user.onboarded) return <>{children}</>;
   return <AppShell user={user}>{children}</AppShell>;
 }

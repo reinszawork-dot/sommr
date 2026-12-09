@@ -184,6 +184,21 @@ await check('admin creates an event that appears in What’s On', async () => {
   await page.screenshot({ path: `${OUT}/06-whats-on.png`, fullPage: true });
 });
 
+await check('visitors can browse events and are invited to join when saving', async () => {
+  const p = await (await browser.newContext(ctxOpts)).newPage();
+  await p.goto(`${BASE}/whats-on?city=cape-town&when=all`);
+  if (new URL(p.url()).pathname !== '/whats-on') throw new Error(`What's On redirected to ${p.url()}`);
+  await p.goto(`${BASE}${eventPath}`);
+  await p.getByRole('heading', { level: 1 }).waitFor();
+  await p.getByRole('button', { name: /^Save / }).first().click();
+  const join = p.getByRole('dialog').getByRole('link', { name: 'Join free' });
+  if ((await join.getAttribute('href')) !== `/register?next=${encodeURIComponent(eventPath)}`) throw new Error('Join link does not return to the event');
+  await p.goto(`${BASE}/explore`);
+  if (new URL(p.url()).pathname !== '/explore') throw new Error(`Explore redirected to ${p.url()}`);
+  const r = await p.request.get(`${BASE}/api/places?bbox=18.40,-33.93,18.43,-33.91&categories=coffee`);
+  if (r.status() !== 200) throw new Error(`/api/places for visitors: ${r.status()}`);
+});
+
 await check('event page: save, calendar file', async () => {
   await page.goto(BASE + eventPath);
   await page.getByRole('button', { name: /^Save TEST event/ }).click();

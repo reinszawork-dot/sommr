@@ -1,14 +1,12 @@
 import { buildIcs } from '@/lib/ics';
-import { apiError, apiUser } from '@/server/api';
+import { apiError } from '@/server/api';
 import { env } from '@/server/env';
 import { getEvent } from '@/server/events/service';
 
-/** GET /api/events/:id/ics — download the event for any calendar app. */
+/** GET /api/events/:id/ics — download the event for any calendar app. Public. */
 export async function GET(_: Request, ctx: RouteContext<'/api/events/[id]/ics'>) {
-  const user = await apiUser();
-  if (user instanceof Response) return user;
   const { id } = await ctx.params;
-  const e = await getEvent(id, user.id);
+  const e = await getEvent(id, null);
   if (!e || !['published', 'cancelled', 'archived'].includes(e.status)) return apiError(404, 'Event not found.');
   const body = buildIcs({
     id: e.id,
