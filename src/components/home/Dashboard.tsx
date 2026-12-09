@@ -8,7 +8,6 @@ import { Counter } from '@/components/ui/Counter';
 import { Photo } from '@/components/ui/Photo';
 import { SummerArt, summerTone } from '@/components/ui/SummerArt';
 import { ProgressRing } from '@/components/ui/ProgressRing';
-import { cityPhoto } from '@/lib/photos';
 import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
 import { startTime } from '@/components/events/EventCard';
@@ -130,7 +129,8 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
           <SummerArt name="sun" size={42} stroke={1.5} />
         </span>
         <div className="relative h-full overflow-hidden rounded-[14px]">
-          <Photo name={cityPhoto(user.citySlug)} priority sizes="(min-width: 1024px) 40vw, 100vw" />
+          {/* Always a bright Cape Town summer scene, whatever the member's city. */}
+          <Photo name="camps-bay" priority sizes="(min-width: 1024px) 40vw, 100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/5" />
           <div className="absolute inset-x-0 bottom-0 p-6">
             {season.phase === 'before' ? (

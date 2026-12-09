@@ -32,14 +32,6 @@ export const PHOTOS = {
 
 export type PhotoKey = keyof typeof PHOTOS;
 
-/** A photo for a city where we have one; otherwise a summer scene. */
-export function cityPhoto(citySlug: string | null | undefined): PhotoKey {
-  if (citySlug === 'cape-town' || citySlug === 'stellenbosch' || citySlug === 'hermanus') return 'camps-bay';
-  if (citySlug === 'johannesburg' || citySlug === 'pretoria') return 'johannesburg';
-  if (citySlug === 'mbombela' || citySlug === 'polokwane') return 'blyde-canyon';
-  return 'beach-sunset';
-}
-
 /** Photo used for each Explore / What's On category in recommendation cards. */
 export const CATEGORY_PHOTOS: Record<string, PhotoKey> = {
   beaches: 'beach-sunset',
