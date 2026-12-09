@@ -8,6 +8,7 @@ First read `C:\Users\RENGE\Downloads\Budget App\SOMMR\agents\_common.md` and fol
 2. **Events:** check at most 40 per run, nearest dates first. Skip any you checked in the last 7 days: read your previous reports with `ArtifactData` action `query`, collection `reports`, where `agent` == `checker`, and use their `checked` lists. In this run's final report, add a field `"checked": [<every event and place id you checked>]`. For each, open its `source_url` (and `ticket_url` if it differs) and look for:
    - cancelled, postponed or sold out
    - a changed date, time or venue
+   - a multi-day event (festival, market, exhibition) with no `ends_at`, or the wrong one: send a fix with `changes.ends_at` set to the last day's closing time (23:59 if none is given)
    - a broken link (404 or "event not found")
    - a "Get tickets" link that isn't really a ticket page, or a real ticket page that's missing
    - no photos: if the organiser's page has official photos, re-POST the event exactly as it is listed, with `images`. SOMMR adds photos only to events that have none.

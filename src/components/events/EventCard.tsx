@@ -17,7 +17,13 @@ export function startTime(e: Pick<EventRow, 'starts_at' | 'all_day' | 'time_tbc'
 
 export function eventWhen(e: Pick<EventRow, 'starts_at' | 'all_day' | 'ends_at' | 'time_tbc'>): string {
   const day = relativeDay(e.starts_at);
-  if (e.all_day) return e.ends_at && relativeDay(e.ends_at) !== day ? `${day} – ${relativeDay(e.ends_at)}` : `${day} · All day`;
+  const lastDay = e.ends_at ? relativeDay(e.ends_at) : day;
+  // Multi-day events (festivals, week-long markets) stay listed until they end, so say so.
+  if (lastDay !== day) {
+    if (e.starts_at > new Date()) return `${day} – ${lastDay}`;
+    return lastDay === 'Today' ? 'On now · last day today' : `On now · until ${lastDay}`;
+  }
+  if (e.all_day) return `${day} · All day`;
   return `${day} · ${startTime(e)}`;
 }
 

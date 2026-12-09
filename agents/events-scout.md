@@ -75,6 +75,7 @@ $body = @{ kind='event'; title='...'; starts_at='2026-12-05T10:00:00+02:00'; ven
 Invoke-RestMethod https://sommr.vercel.app/api/agent -Method Post -Headers $h -ContentType 'application/json' -Body $body
 ```
 - Times are South African (+02:00). **If no start time is given, send the date at 12:00 with `time_tbc=$true`.** SOMMR then shows "Time TBC". Never invent a time.
+- **Events that run for several days or weeks** (festivals, markets, exhibitions, holiday programmes): always send `ends_at` as the last day's closing time from the page (or 23:59 on the last day if no closing time is given). SOMMR then keeps the event listed until it ends and shows "On now · until <date>". Without `ends_at` it disappears from SOMMR 6 hours after it starts.
 - Leave out optional fields you don't know.
 - **Tickets vs. price:** set `ticket_url` only to a page where people can actually buy or book (Quicket, Howler, Webtickets, Computicket, the organiser's booking page). If the event has no online tickets, leave `ticket_url` out and give the door price in `price_min` (or `is_free=$true`), and say "pay at the gate" or similar in the description if the page says so.
 - **Photos:** add `images` with up to 4 direct `https://` image links: the event's own promo photos or poster, taken from the organiser's or ticket page (its main/og:image, poster or gallery). The first one becomes the cover. Never use photos from private people's social accounts, stock-photo sites, or images with a watermark from another site. If there are no official photos, leave `images` out.
