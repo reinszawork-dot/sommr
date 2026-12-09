@@ -39,7 +39,7 @@ export function AdminNav({ pending }: { pending: number }) {
             {active ? <m.span layoutId="admin-nav" transition={SPRING.layout} className="absolute inset-0 -z-10 rounded-full bg-ink" aria-hidden="true" /> : null}
             {i.label}
             {i.href === '/admin/submissions' && pending > 0 ? (
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-sun px-1 text-[0.7rem] font-semibold text-white">{pending}</span>
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-coral px-1 text-[0.7rem] font-semibold text-white">{pending}</span>
             ) : null}
           </Link>
         );

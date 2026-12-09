@@ -32,7 +32,7 @@ export default async function ChallengesPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Challenges" title={<>One small adventure <em>a day</em>.</>}>
+      <PageHeader art="sun" eyebrow="Challenges" title={<>One small adventure <em>a day</em>.</>}>
         A new challenge every morning and a bigger one each week — mostly free, always doable. Swap any that don’t suit you.
       </PageHeader>
 
@@ -49,7 +49,7 @@ export default async function ChallengesPage() {
           { label: 'Best streak', value: streak.best },
           { label: 'Completed', value: stats.challengesDone },
         ].map((s, i) => (
-          <div key={s.label} className="card px-5 py-4" style={{ ['--i' as string]: i + 3 }}>
+          <div key={s.label} className={`rounded-[18px] px-5 py-4 ${['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-leaf-soft'][i % 4]}`} style={{ ['--i' as string]: i + 3 }}>
             <dt className="eyebrow">{s.label}</dt>
             <dd className="mt-1 flex items-center gap-2">
               <span className="display text-[2.6rem] leading-none">

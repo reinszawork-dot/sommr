@@ -4,6 +4,7 @@ import { Shield } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { WordReveal } from '@/components/motion/WordReveal';
 import { Logo } from '@/components/ui/Logo';
+import { SummerArt, type SummerArtName } from '@/components/ui/SummerArt';
 import { getCity } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import type { SessionUser } from '@/server/auth';
@@ -27,9 +28,10 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
         </Link>
         <SidebarNav />
         <div className="mt-auto space-y-3">
-          <div className="well px-4 py-3.5">
-            <p className="eyebrow">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
-            <p className="mt-1 text-sm text-ink-2">
+          <div className="relative overflow-hidden rounded-[18px] bg-sun-soft px-4 py-3.5">
+            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-[#a86f00]" />
+            <p className="eyebrow relative">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
+            <p className="relative mt-1 text-sm text-ink-2">
               {season.phase === 'before' ? (
                 <>
                   <span className="display text-2xl text-ink">{season.daysUntil}</span> days
@@ -41,7 +43,7 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
               )}
             </p>
             {season.phase === 'during' ? (
-              <div className="mt-2 h-1 overflow-hidden rounded-full bg-sand-2">
+              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white">
                 <div className="h-full rounded-full bg-sun" style={{ width: `${Math.round(season.progress * 100)}%` }} />
               </div>
             ) : null}
@@ -113,21 +115,25 @@ export function PageHeader({
   title,
   children,
   actions,
+  art,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
+  /** A single-line summer drawing shown above the title. */
+  art?: SummerArtName;
 }) {
   return (
     <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-10">
       <div className="min-w-0">
+        {art ? <SummerArt name={art} size={40} stroke={1.6} className="mb-3 text-coral" /> : null}
         {eyebrow ? (
           <p className="eyebrow fade-in" style={{ animationDuration: '700ms' }}>
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="display mt-2 text-[2.6rem] sm:text-5xl lg:text-[3.6rem]">
+        <h1 className="display wave-under mt-2 w-fit text-[2.6rem] sm:text-5xl lg:text-[3.6rem]">
           <WordReveal>{title}</WordReveal>
         </h1>
         {children ? (

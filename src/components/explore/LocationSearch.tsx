@@ -94,7 +94,7 @@ export function LocationSearch({ onPick, className = '' }: { onPick: (r: GeoResu
           aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
           aria-label="Search a town, suburb or landmark"
           placeholder="Search a town, suburb or landmark"
-          className="input !h-12 !rounded-full !pl-11 !pr-10 shadow-[var(--shadow-card)]"
+          className="input !h-12 !rounded-full !pl-11 !pr-10"
           autoComplete="off"
         />
         <span className="absolute right-3 top-1/2 -translate-y-1/2">

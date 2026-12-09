@@ -25,7 +25,7 @@ export default async function FeaturedPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="display text-5xl">Featured</h1>
+        <h1 className="display wave-under w-fit text-5xl">Featured</h1>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">Editor’s picks appear first on dashboards, lists and the map. Featured challenges are offered more often.</p>
       </div>
       <Section title="Events" empty={!events.length}>

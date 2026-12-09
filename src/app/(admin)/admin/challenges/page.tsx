@@ -13,7 +13,7 @@ export default async function AdminChallenges() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-5xl">Challenges</h1>
+          <h1 className="display wave-under w-fit text-5xl">Challenges</h1>
           <p className="mt-2 text-sm text-ink-3">Each person gets one daily and one weekly challenge, picked to suit their city, the month and their interests.</p>
         </div>
         <Link href="/admin/challenges/new" className="btn btn-primary">

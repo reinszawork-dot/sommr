@@ -80,7 +80,7 @@ function Dialog({ options, onClose }: { options: ConfirmOptions; onClose: (resul
         aria-modal="true"
         aria-labelledby={`${id}-t`}
         aria-describedby={options.body ? `${id}-b` : undefined}
-        className="relative w-full max-w-[400px] rounded-[26px] border border-line bg-paper p-6 shadow-[var(--shadow-float)]"
+        className="relative w-full max-w-[400px] rounded-[18px] border border-line bg-paper p-6 shadow-[var(--shadow-float)]"
         initial={{ opacity: 0, y: 28, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1, transition: SPRING.snappy }}
         exit={{ opacity: 0, y: 14, scale: 0.98, transition: { duration: 0.16 } }}

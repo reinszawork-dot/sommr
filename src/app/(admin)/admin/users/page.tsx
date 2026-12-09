@@ -20,7 +20,7 @@ export default async function UsersPage({ searchParams }: PageProps<'/admin/user
     order by u.created_at desc limit 200`);
   return (
     <div className="space-y-6">
-      <h1 className="display text-5xl">Users</h1>
+      <h1 className="display wave-under w-fit text-5xl">Users</h1>
       <form role="search">
         <input name="q" defaultValue={q} placeholder="Search name or email" className="input !h-10 max-w-sm !rounded-full" aria-label="Search users" />
       </form>

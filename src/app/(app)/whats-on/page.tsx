@@ -65,6 +65,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
   return (
     <Page>
       <PageHeader
+        art="umbrella"
         eyebrow="What’s On?"
         title={
           <>

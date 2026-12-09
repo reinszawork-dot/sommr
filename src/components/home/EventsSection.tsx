@@ -52,7 +52,7 @@ export function EventsSkeleton() {
     <div className="flex gap-4 overflow-hidden" aria-label="Loading events">
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="w-[280px] shrink-0">
-          <div className="skeleton aspect-[16/10] !rounded-[22px]" />
+          <div className="skeleton aspect-[16/10] !rounded-[18px]" />
           <div className="skeleton mt-3 h-4 w-24" />
           <div className="skeleton mt-2 h-5 w-52" />
         </div>

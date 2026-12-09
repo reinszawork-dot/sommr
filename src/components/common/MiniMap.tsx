@@ -34,7 +34,7 @@ export function MiniMap({ lat, lng, color = '#a44e27', label }: { lat: number; l
     };
   }, [lat, lng, color]);
   return (
-    <div className="relative h-64 overflow-hidden rounded-[22px] border border-line bg-[#f6f1e8] sm:h-80">
+    <div className="relative h-64 overflow-hidden rounded-[18px] border border-line bg-sand sm:h-80">
       <div ref={el} style={{ position: 'absolute', inset: 0 }} role="img" aria-label={`Map showing ${label}`} />
     </div>
   );

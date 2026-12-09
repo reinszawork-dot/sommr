@@ -51,14 +51,14 @@ export default async function MemoryPage({ params, searchParams }: PageProps<'/m
             {m.photo_ids.map((pid, i) => {
               const img = (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={pid} src={`/api/media/${pid}`} alt={`Photo ${i + 1} of ${m.title}`} className={`w-full rounded-[22px] object-cover ${m.photo_ids.length > 1 && i === 0 ? 'sm:col-span-2' : ''}`} />
+                <img key={pid} src={`/api/media/${pid}`} alt={`Photo ${i + 1} of ${m.title}`} className={`w-full rounded-[18px] object-cover ${m.photo_ids.length > 1 && i === 0 ? 'sm:col-span-2' : ''}`} />
               );
               return i === 0 ? (
                 <ViewTransition key={pid} name={`memory-photo-${m.id}`} share="morph" default="none">
                   {img}
                 </ViewTransition>
               ) : (
-                <div key={pid} data-reveal="image" style={{ ['--i' as string]: i }} className="overflow-hidden rounded-[22px]">
+                <div key={pid} data-reveal="image" style={{ ['--i' as string]: i }} className="overflow-hidden rounded-[18px]">
                   {img}
                 </div>
               );

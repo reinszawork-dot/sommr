@@ -145,7 +145,7 @@ export function Welcome() {
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
-          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[28px] bg-sea-deep px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[18px] bg-sea-deep px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <SummerArt name="shades" size={220} stroke={1.1} className="pointer-events-none absolute -bottom-12 -right-8 text-white/25" />
             <div className="relative">
               <SummerArt name="sun" className="mb-3 text-lemon" />
