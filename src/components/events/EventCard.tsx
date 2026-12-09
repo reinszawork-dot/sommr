@@ -59,7 +59,7 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
         ) : (
           <DatePanel event={event} category={category} tall />
         )}
-        <div className="absolute right-3 top-3">
+        <div className="absolute right-3 top-3 z-10">
           <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
         </div>
         {event.featured ? <span className="tag tag-sun absolute left-3 top-3 !bg-paper/95">Editor’s pick</span> : null}
