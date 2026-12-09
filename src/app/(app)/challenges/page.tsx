@@ -32,7 +32,7 @@ export default async function ChallengesPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Challenges" title={<>One small adventure <em className="text-sun-deep">a day</em>.</>}>
+      <PageHeader eyebrow="Challenges" title={<>One small adventure <em>a day</em>.</>}>
         A new challenge every morning and a bigger one each week — mostly free, always doable. Swap any that don’t suit you.
       </PageHeader>
 

@@ -13,7 +13,7 @@ export default async function RegisterPage({ searchParams }: PageProps<'/registe
       <p className="eyebrow">Join Somer</p>
       <h1 className="display mt-2 text-5xl">
         <WordReveal>
-          Make this summer <em className="text-sun-deep">count</em>.
+          Make this summer <em>count</em>.
         </WordReveal>
       </h1>
       <p className="mt-3 text-ink-3">Free, and it takes a minute. Next we’ll ask for your city and what you love.</p>

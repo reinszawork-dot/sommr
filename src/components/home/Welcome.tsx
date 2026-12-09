@@ -6,18 +6,28 @@ import { EventsSkeleton } from '@/components/home/EventsSection';
 import { Logo } from '@/components/ui/Logo';
 import { Photo } from '@/components/ui/Photo';
 import { WordReveal } from '@/components/motion/WordReveal';
-import type { PhotoKey } from '@/lib/photos';
+import { PHOTOS, type PhotoKey } from '@/lib/photos';
+import { SummerArt } from '@/components/ui/SummerArt';
 import { EVENT_CITIES } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import { eventCountsByCity, eventsForDashboard } from '@/server/events/service';
 import { getCategoryMap } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
 
-const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string }[] = [
-  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon' },
-  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria and Durban.', photo: 'festival' },
-  { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'beach-sunset' },
-  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends' },
+const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
+  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-sea-deep text-white' },
+  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria and Durban.', photo: 'durban-pier', sticker: 'bg-coral text-white' },
+  { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront', sticker: 'bg-sun text-black' },
+  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-leaf text-black' },
+];
+
+const CHIP_TINTS = ['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-leaf-soft'];
+
+/** Hero mosaic: real South African summer places, each named on a sticker. */
+const HERO: { photo: PhotoKey; sticker: string }[] = [
+  { photo: 'clifton-beach', sticker: 'bg-lemon text-black' },
+  { photo: 'muizenberg-huts', sticker: 'bg-coral text-white rotate-3' },
+  { photo: 'boulders-penguins', sticker: 'bg-sea-deep text-white -rotate-2' },
 ];
 
 export function Welcome() {
@@ -44,43 +54,47 @@ export function Welcome() {
 
       <main>
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
-          <div className="photo-settle relative h-[78vh] min-h-[520px] overflow-hidden rounded-[30px] text-cream">
-            <Photo name="camps-bay" priority sizes="100vw" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12">
-              <p className="eyebrow !text-cream/80 page-enter">
-                {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
-              </p>
-              <h1 className="display mt-4 max-w-3xl text-[3.4rem] sm:text-7xl lg:text-[6.2rem]">
-                <WordReveal delay={220}>
-                  Make this summer <em className="text-[#f7c79e]">count</em>.
-                </WordReveal>
-              </h1>
-              <p className="page-enter mt-5 max-w-xl text-lg text-cream/90" style={{ animationDelay: '520ms' }}>
-                Discover places and events near you, take on a daily summer challenge and keep the memories — all in one calm, beautiful place.
-              </p>
-              <div className="page-enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: '640ms' }}>
-                <Link href="/register" className="group btn btn-lg bg-cream text-ink hover:bg-white" data-magnetic="">
-                  <span>Start your summer</span>
-                  <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-                <Link href="/whats-on" className="btn btn-lg border border-white/40 text-cream hover:bg-white/10" data-magnetic="0.2">
-                  <span>See what’s on</span>
-                </Link>
-              </div>
-            </div>
-            <p className="float-body absolute right-5 top-5 rounded-full bg-black/25 px-3 py-1 text-xs text-cream/85 backdrop-blur" style={{ ['--float-dur' as string]: '7s' }}>
-              Camps Bay, Cape Town
+          <div className="relative grid h-[62vh] min-h-[420px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[70vh] sm:gap-3">
+            {HERO.map((h, i) => (
+              <figure key={h.photo} className={`relative m-0 overflow-hidden rounded-[14px] ${i === 0 ? 'row-span-2' : ''}`}>
+                <Photo name={h.photo} priority={i === 0} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
+                <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>{PHOTOS[h.photo].place}</figcaption>
+              </figure>
+            ))}
+            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-24 sm:w-24">
+              <SummerArt name="sun" size={46} stroke={1.5} />
+            </span>
+          </div>
+          <div className="px-2 pt-6 sm:px-2">
+            <p className="page-enter inline-block bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
+              {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
             </p>
+            <h1 className="display wave-under mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]">
+              Make this summer count.
+            </h1>
+            <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
+              Discover places and events near you, take on a daily summer challenge and keep the memories — all in one place.
+            </p>
+            <div className="page-enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: '640ms' }}>
+              <Link href="/register" className="group btn btn-lg btn-primary" data-magnetic="">
+                <span>Start your summer</span>
+                <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              <Link href="/whats-on" className="btn btn-lg btn-ghost" data-magnetic="0.2">
+                <span>See what’s on</span>
+              </Link>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="coming-up" className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 lg:pt-24">
+        <div className="wave-rule mx-5 mt-16 sm:mx-8" aria-hidden="true" />
+
+        <section aria-labelledby="coming-up" className="mx-auto max-w-[1240px] px-5 pt-10 sm:px-8 lg:pt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <p className="eyebrow">No account needed</p>
-              <h2 id="coming-up" className="display mt-3 text-4xl sm:text-5xl">
+              <SummerArt name="umbrella" className="mt-3 text-coral" />
+              <h2 id="coming-up" className="display mt-2 text-[2.6rem] sm:text-5xl">
                 Coming up around South Africa
               </h2>
             </div>
@@ -96,26 +110,29 @@ export function Welcome() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:py-28">
+        <div className="wave-rule mx-5 mt-16 sm:mx-8" aria-hidden="true" />
+
+        <section className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 lg:py-16">
           <div className="max-w-2xl">
             <p className="eyebrow" data-reveal="fade">
               What’s inside
             </p>
-            <h2 className="display mt-3 text-5xl lg:text-6xl">
+            <SummerArt name="lolly" className="mt-3 text-sun" />
+            <h2 className="display mt-2 text-[2.6rem] lg:text-6xl">
               <WordReveal trigger="scroll">Everything a South African summer needs.</WordReveal>
             </h2>
           </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2">
             {FEATURES.map((f, i) => (
               <div key={f.tag} data-reveal="image" style={{ ['--i' as string]: i % 2 }}>
-              <article data-tilt="3" data-tilt-glare="" className="card group relative h-full overflow-hidden">
-                <div className="relative aspect-[16/9] overflow-hidden">
+              <article className="group relative h-full">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-md">
                   <Photo name={f.photo} sizes="(min-width: 640px) 50vw, 100vw" className="transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105" />
                 </div>
-                <div className="p-6">
-                  <p className="eyebrow !text-sun-deep">{f.tag}</p>
-                  <h3 className="display mt-2 text-3xl">
-                    <Link href={f.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-sun-deep">
+                <div className="pt-4">
+                  <p className={`sticker ${f.sticker}`}>{f.tag}</p>
+                  <h3 className="display mt-3 text-[1.9rem]">
+                    <Link href={f.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-sea-deep">
                       {f.title}
                     </Link>
                   </h3>
@@ -128,15 +145,17 @@ export function Welcome() {
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
-          <div data-reveal="scale" className="grid gap-8 rounded-[30px] bg-ink px-6 py-12 text-cream sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <div>
-              <h2 className="display text-4xl sm:text-5xl">Real places. Real events. No filler.</h2>
-              <p className="mt-4 max-w-xl leading-relaxed text-cream/75">
+          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[28px] bg-sea-deep px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+            <SummerArt name="shades" size={220} stroke={1.1} className="pointer-events-none absolute -bottom-12 -right-8 text-white/25" />
+            <div className="relative">
+              <SummerArt name="sun" className="mb-3 text-lemon" />
+              <h2 className="display text-[2.6rem] sm:text-5xl">Real places. Real events. No filler.</h2>
+              <p className="mt-4 max-w-xl leading-relaxed text-white/85">
                 Places come from OpenStreetMap, events from ticketing partners and our own team. If we can’t verify it, we don’t list it — and past events disappear on their own.
               </p>
             </div>
-            <div className="lg:text-right">
-              <Link href="/register" className="btn btn-lg bg-sun-deep text-white hover:bg-[#8f431f]" data-magnetic="">
+            <div className="relative lg:text-right">
+              <Link href="/register" className="btn btn-lg bg-lemon text-black hover:bg-[#ffdc66]" data-magnetic="">
                 <span>Create your free account</span>
               </Link>
             </div>
@@ -144,7 +163,8 @@ export function Welcome() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <div className="wave-rule mx-5 sm:mx-8" aria-hidden="true" />
+      <footer>
         <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-8 text-xs text-ink-3 sm:flex-row sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} Somer · A NextWave Digital app · <Link href="/organisers" className="underline">Organisers: list your event</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link></p>
           <p>
@@ -194,8 +214,8 @@ async function ComingUp() {
         ))}
       </div>
       <nav aria-label="Events by city" className="mt-6 flex flex-wrap items-center gap-2">
-        {cities.map((c) => (
-          <Link key={c.slug} href={`/whats-on?city=${c.slug}`} className="chip">
+        {cities.map((c, i) => (
+          <Link key={c.slug} href={`/whats-on?city=${c.slug}`} className={`chip ${CHIP_TINTS[i % CHIP_TINTS.length]}`}>
             {c.name} <span className="text-ink-3">· {counts[c.slug]}</span>
           </Link>
         ))}

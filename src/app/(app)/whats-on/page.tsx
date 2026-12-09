@@ -68,7 +68,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
         eyebrow="What’s On?"
         title={
           <>
-            What’s on in <em className="text-sun-deep">{cityName}</em>
+            What’s on in <em>{cityName}</em>
           </>
         }
         actions={

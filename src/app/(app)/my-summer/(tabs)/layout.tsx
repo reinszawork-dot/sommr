@@ -17,7 +17,7 @@ export default async function MySummerLayout({ children }: { children: React.Rea
         eyebrow="My Summer"
         title={
           <>
-            Your summer, <em className="text-sun-deep">so far</em>.
+            Your summer, <em>so far</em>.
           </>
         }
         actions={

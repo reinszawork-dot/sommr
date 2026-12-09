@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Instrument_Serif } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 import { Suspense } from 'react';
 import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { MOTION_BOOT_SCRIPT, MotionEffects } from '@/components/motion/MotionEffects';
@@ -10,14 +10,8 @@ import { ToastProvider } from '@/components/ui/Toast';
 import { env } from '@/server/env';
 import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
-  display: 'swap',
-});
+// One variable font file for every weight: headings and body share Schibsted Grotesk.
+const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Somer — Make this summer count', template: '%s · Somer' },
@@ -39,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#faf6ef',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -48,7 +42,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The boot script adds data-motion before React hydrates, hence suppressHydrationWarning.
-    <html lang="en-ZA" className={`${geist.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en-ZA" className={schibsted.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
       </head>

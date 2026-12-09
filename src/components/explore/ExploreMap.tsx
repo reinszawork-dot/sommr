@@ -120,10 +120,10 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#1f1c18',
+            'circle-color': '#000000',
             'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 40, 24],
             'circle-stroke-width': 3,
-            'circle-stroke-color': '#faf6ef',
+            'circle-stroke-color': '#ffffff',
           },
         });
         map.addLayer({
@@ -132,7 +132,7 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 12 },
-          paint: { 'text-color': '#faf6ef' },
+          paint: { 'text-color': '#ffffff' },
         });
         map.addLayer({
           id: 'selected-halo',

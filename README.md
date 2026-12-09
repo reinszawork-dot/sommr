@@ -107,8 +107,9 @@ Photos stay in the database by default. To use Supabase Storage instead, create 
 - **Next.js 16** (App Router, React 19, Server Components and Server Actions) with **TypeScript** and **Tailwind CSS 4**; **Framer Motion** (`motion`) for layout animations.
 - **PostgreSQL** through `pg`, with a tiny injection-safe SQL builder (`src/server/sql.ts`) and plain SQL migrations (`migrations/`). PGlite for zero-setup development and tests.
 - **MapLibre GL** with **OpenFreeMap** vector tiles, restyled to SOMMR's cream and soft-blue palette.
-- **Fonts:** Instrument Serif (display) and Geist (text), self-hosted via `next/font`.
-- **Photography:** curated, verified photos from Unsplash under the Unsplash License, bundled in `public/photos` (see `src/lib/photos.ts`). Photos of Camps Bay, Cape Town, Johannesburg and Blyde River Canyon are labelled with their real locations; the rest are used as generic summer imagery.
+- **Look:** white page, black Schibsted Grotesk headings, five summer colours (sea, sun, lemon, coral, teal) used for stickers and date blocks, single-line summer drawings (`src/components/ui/SummerArt.tsx`) and the logo's wave as a divider. Yellow highlight (`.mark`) is kept for *when* something is on.
+- **Fonts:** Schibsted Grotesk (one variable file for every weight), self-hosted via `next/font`.
+- **Photography:** curated, verified photos from Unsplash under the Unsplash License, bundled in `public/photos` (see `src/lib/photos.ts`). Photos of Camps Bay, Clifton, Muizenberg, Boulders Beach, Durban, Cape Town, Johannesburg and Blyde River Canyon are labelled with their real locations; the rest are used as generic summer imagery.
 
 ### Motion
 
@@ -140,7 +141,7 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 - **Link previews** (WhatsApp, Facebook, X, iMessage): every event gets a 1200×630 card with its photo (or date), title, when, where and price in rand (`src/app/(app)/events/[id]/opengraph-image.tsx`, drawn by `src/server/og.tsx` and saved as a ~50 KB JPEG so WhatsApp shows it). Other pages use the Somer card (`src/app/opengraph-image.tsx`). Event photos are fetched through the SSRF guard; drafts and pending submissions never appear in a preview.
 - **Google:** event pages carry schema.org `Event` data (`src/server/seo.ts`) in South African time (+02:00) with ZAR prices, so they can appear in Google's event listings. `/sitemap.xml` lists upcoming and recent events, places with something to read, and the public pages; `/robots.txt` keeps accounts, admin and APIs out and blocks preview deployments entirely.
 - Previews and Google only see pages visitors can open without signing in. Links are built from `APP_URL` (Vercel's production URL by default): set it to your own domain once you have one. After deploying, add the sitemap in Google Search Console and test an event with the [Rich Results Test](https://search.google.com/test/rich-results).
-- Fonts for the cards are in `src/assets/fonts` (Instrument Serif and Geist, both SIL Open Font License).
+- Fonts for the cards are in `src/assets/fonts` (Instrument Serif and Geist, both SIL Open Font License). The cards still use the earlier cream look; moving them to the summer look is a follow-up.
 
 ### Visit statistics (Insights)
 
