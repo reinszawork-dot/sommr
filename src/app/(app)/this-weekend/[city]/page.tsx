@@ -8,8 +8,8 @@ import { EventDayList } from '@/components/events/EventDayList';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { EVENT_CITIES } from '@/lib/cities';
-import { timeAgo } from '@/lib/time';
-import { lastImportAt, listEvents } from '@/server/events/service';
+import { dateKey, timeAgo } from '@/lib/time';
+import { dateWindow, lastImportAt, listEvents } from '@/server/events/service';
 import { SITE_NAME, absoluteUrl, eventListJsonLd, jsonLdHtml, weekendDescription, weekendLabel } from '@/server/seo';
 import { getCategories } from '@/server/services/categories';
 
@@ -71,7 +71,7 @@ export default async function ThisWeekendPage({ params }: PageProps<'/this-weeke
       </nav>
 
       {events.length ? (
-        <EventDayList events={events} categories={categories} />
+        <EventDayList events={events} categories={categories} from={dateKey(dateWindow('weekend').from)} />
       ) : (
         <div className="card">
           <EmptyState

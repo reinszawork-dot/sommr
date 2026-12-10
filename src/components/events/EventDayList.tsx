@@ -5,11 +5,12 @@ import type { Category } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
 
 /** Events grouped by South African calendar day, with sticky day headings. */
-export function EventDayList({ events, categories, showDistance = false }: { events: EventRow[]; categories: Category[]; showDistance?: boolean }) {
+/** `from` is the first day shown: events already running are listed under it (default today). */
+export function EventDayList({ events, categories, showDistance = false, from = dateKey() }: { events: EventRow[]; categories: Category[]; showDistance?: boolean; from?: string }) {
   const catMap = new Map(categories.map((c) => [c.slug, c]));
   const groups = new Map<string, EventRow[]>();
   for (const e of events) {
-    const key = e.starts_at < new Date() ? dateKey() : dateKey(e.starts_at);
+    const key = dateKey(e.starts_at) < from ? from : dateKey(e.starts_at);
     groups.set(key, [...(groups.get(key) ?? []), e]);
   }
   return (
