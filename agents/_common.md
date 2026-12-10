@@ -1,6 +1,6 @@
 # Shared rules for every SOMMR agent
 
-SOMMR (https://sommr.vercel.app) is a South African summer lifestyle app. You work for its owner. Read this file, then your own instructions. Your agent id (used below as `<id>`) is given in your own file.
+SOMMR (https://mysomer.co.za) is a South African summer lifestyle app. You work for its owner. Read this file, then your own instructions. Your agent id (used below as `<id>`) is given in your own file.
 
 ## Ground rules
 - **Never invent anything.** Every fact you send must come from a page you opened. If you can't verify something, skip it and say why in your report.
@@ -26,17 +26,17 @@ The owner can leave you a note in Scout HQ. Read it with `ArtifactData` action `
 Read the secret from `C:\Users\RENGE\.sommr\agent-secret.txt`. Never print it, and never put it in a file, chat or URL.
 ```
 $h = @{ Authorization = "Bearer $((Get-Content "$env:USERPROFILE\.sommr\agent-secret.txt" -Raw).Trim())" }
-Invoke-RestMethod https://sommr.vercel.app/api/agent -Headers $h                 # categories + cities
-Invoke-RestMethod "https://sommr.vercel.app/api/agent?list=events" -Headers $h   # live events, next 60 days
-Invoke-RestMethod "https://sommr.vercel.app/api/agent?list=places" -Headers $h   # live non-map places
+Invoke-RestMethod https://mysomer.co.za/api/agent -Headers $h                 # categories + cities
+Invoke-RestMethod "https://mysomer.co.za/api/agent?list=events" -Headers $h   # live events, next 60 days
+Invoke-RestMethod "https://mysomer.co.za/api/agent?list=places" -Headers $h   # live non-map places
 ```
-**Before you start working**, read what the owner turned down in the last 60 days: `Invoke-RestMethod "https://sommr.vercel.app/api/agent?list=rejected" -Headers $h`. Each item gives a `reason`. Don't send anything like those again.
+**Before you start working**, read what the owner turned down in the last 60 days: `Invoke-RestMethod "https://mysomer.co.za/api/agent?list=rejected" -Headers $h`. Each item gives a `reason`. Don't send anything like those again.
 
 If you get a 401, report "AGENT_SECRET in Vercel doesn't match the secret file". If you get a 503, report "AGENT_SECRET isn't set in Vercel". In both cases, stop.
 
 **Cities:** use the `cities` list from the GET above (it grew on 2026-12-09: Franschhoek, Worcester, Langebaan, Hartbeespoort, Parys, Clarens, St Lucia, Port Alfred). File metro suburbs under their metro: Centurion → `pretoria`, Midrand → `johannesburg`, Umhlanga and Amanzimtoti → `durban`. For other towns, use the nearest listed city and say so in `check`.
 
-To file things, POST JSON with `Invoke-RestMethod https://sommr.vercel.app/api/agent -Method Post -Headers $h -ContentType 'application/json' -Body ($body | ConvertTo-Json -Depth 4)`:
+To file things, POST JSON with `Invoke-RestMethod https://mysomer.co.za/api/agent -Method Post -Headers $h -ContentType 'application/json' -Body ($body | ConvertTo-Json -Depth 4)`:
 - **Event:** `kind='event'`, `title`, `starts_at` (ISO with +02:00), `venue_name`, `city_slug`, `category_slug`, `source_url`. Optional: `address`, `ends_at` (required in practice for events that run over several days: the last day's closing time, or 23:59), `ticket_url` (only a real ticket or booking page), `description`, `is_free`, `price_min`, `images` (up to 4 https links to the organiser's own photos), and `time_tbc=$true` (no start time announced: send the date at 12:00 and SOMMR shows "Time TBC"; never invent a time).
 - **Fix** (freshness checker): `kind='fix'`, `target='event'|'place'`, `id`, `reason`, `source_url`, `changes`. `changes` can hold: `status` (`cancelled` for an event, `hidden` for a closed place), `sold_out`, `starts_at`, `ends_at`, `time_tbc`, `ticket_url` (or `$null` to remove a fake one), `venue_name`, and for places `website`. Use `-Depth 4` in ConvertTo-Json. Fixes wait for the owner's Apply.
 - **Place:** `kind='place'`, `name`, `category_slug`, `address`, `city_slug`, `source_url`. Optional: `lat`, `lng`, `website`, `description`.

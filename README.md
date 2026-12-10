@@ -89,7 +89,7 @@ Production deploys set up the database themselves: before each build, `scripts/p
    - `ADMIN_EMAILS` — your email, so your account becomes admin when you sign up
    - `CRON_SECRET` — any long random string (e.g. PowerShell: `[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')`)
    - optional: `QUICKET_API_KEY`, `TICKETMASTER_API_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, `NOMINATIM_EMAIL`
-   - `APP_URL` is optional — Vercel's production URL is used automatically.
+   - `APP_URL` — the public address, `https://mysomer.co.za`. It drives canonical links, the sitemap, link previews and email links, and turns on the permanent redirect from `sommr.vercel.app` (everything except `/api/*`, so agents and cron keep working on the old address).
 5. **Deploy** (or *Redeploy* after adding the database). The build log shows `predeploy: database ready`.
 6. Sign up with your admin email and check **Admin → Overview → Configuration**.
 
@@ -141,7 +141,7 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 
 - **Link previews** (WhatsApp, Facebook, X, iMessage): every event gets a 1200×630 card with its photo (or date), title, when, where and price in rand (`src/app/(app)/events/[id]/opengraph-image.tsx`, drawn by `src/server/og.tsx` and saved as a ~50 KB JPEG so WhatsApp shows it). Other pages use the Somer card (`src/app/opengraph-image.tsx`). Event photos are fetched through the SSRF guard; drafts and pending submissions never appear in a preview.
 - **Google:** event pages carry schema.org `Event` data (`src/server/seo.ts`) in South African time (+02:00) with ZAR prices, so they can appear in Google's event listings. `/sitemap.xml` lists upcoming and recent events, places with something to read, and the public pages; `/robots.txt` keeps accounts, admin and APIs out and blocks preview deployments entirely.
-- Previews and Google only see pages visitors can open without signing in. Links are built from `APP_URL` (Vercel's production URL by default): set it to your own domain once you have one. After deploying, add the sitemap in Google Search Console and test an event with the [Rich Results Test](https://search.google.com/test/rich-results).
+- Previews and Google only see pages visitors can open without signing in. Links are built from `APP_URL` (`https://mysomer.co.za`; Vercel's production URL if unset). After deploying, add the sitemap in Google Search Console and test an event with the [Rich Results Test](https://search.google.com/test/rich-results).
 - Fonts for the cards are in `src/assets/fonts` (Schibsted Grotesk regular and extra bold, SIL Open Font License). The cards use the summer look: white, black type, stickers, the wave and a line-drawn date block when an event has no photo. The site card uses the bundled Clifton photo.
 
 ### Visit statistics (Insights)

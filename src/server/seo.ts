@@ -14,7 +14,7 @@ import type { PlaceRow } from './places/service';
 
 export const SITE_NAME = 'Somer';
 
-/** The public origin, e.g. https://sommr.vercel.app (no trailing slash). */
+/** The public origin, e.g. https://mysomer.co.za (no trailing slash). */
 export const siteUrl = (): string => env.APP_URL.replace(/\/+$/, '');
 
 /** An absolute URL for a path or an already absolute URL. */

@@ -20,6 +20,20 @@ const csp = [
   "object-src 'none'",
 ].join('; ');
 
+// Once the site has its own domain (APP_URL set to e.g. https://mysomer.co.za), send visitors
+// who still use the old Vercel address there. /api/* is left alone so the owner's research
+// agents and cron keep working on either address. Preview deployments are not affected.
+const OLD_HOSTS = ['sommr.vercel.app'];
+const canonical = (() => {
+  try {
+    return process.env.APP_URL ? new URL(process.env.APP_URL) : null;
+  } catch {
+    return null;
+  }
+})();
+const redirectOldHosts =
+  canonical && canonical.protocol === 'https:' && !OLD_HOSTS.includes(canonical.host) ? canonical.origin : null;
+
 const nextConfig: NextConfig = {
   turbopack: { root },
   outputFileTracingRoot: root,
@@ -36,6 +50,15 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2592000, // 30 days, so each photo is resized once (saves the Vercel image allowance)
   },
   poweredByHeader: false,
+  async redirects() {
+    if (!redirectOldHosts) return [];
+    return OLD_HOSTS.map((host) => ({
+      source: '/:path((?!api/).*)',
+      has: [{ type: 'host' as const, value: host }],
+      destination: `${redirectOldHosts}/:path`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {
