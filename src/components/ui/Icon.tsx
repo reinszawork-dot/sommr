@@ -28,6 +28,7 @@ import {
   Users,
   Utensils,
   Waves,
+  Tent,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -62,6 +63,7 @@ const ICONS: Record<string, LucideIcon> = {
   'mountain-snow': MountainSnow,
   camera: Camera,
   compass: Compass,
+  tent: Tent,
 };
 
 export const ICON_NAMES = Object.keys(ICONS);

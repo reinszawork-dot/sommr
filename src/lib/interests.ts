@@ -57,7 +57,7 @@ export const INTERESTS: Interest[] = [
     label: 'Outdoor adventures',
     blurb: 'Hikes, waterfalls, camping and sunrise missions.',
     photo: 'camping',
-    placeCategories: ['outdoors', 'scenic', 'beaches'],
+    placeCategories: ['outdoors', 'scenic', 'beaches', 'camping', 'hiking'],
     eventCategories: ['outdoor', 'sport'],
   },
   {
