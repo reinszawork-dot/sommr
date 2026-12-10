@@ -44,7 +44,7 @@ export async function approveConfessionAction(id: string) {
 
 export async function rejectConfessionAction(id: string) {
   await requireAdmin();
-  await query(sql`update confessions set status = 'rejected', reviewed_at = now() where id = ${id}`);
+  await query(sql`update confessions set status = 'rejected', number = null, reviewed_at = now() where id = ${id}`);
   revalidatePath('/admin/confessions');
   return { message: 'Rejected' };
 }

@@ -30,9 +30,9 @@ export async function confessionCard({ body, city, number }: { body: string; cit
           ) : null}
         </div>
         <Wave width={920} color={C.sea} height={20} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 28 }}>
-          <div style={{ fontSize: 34, fontWeight: 800, color: C.ink, display: 'flex' }}>{oneLine('Confess yours, anonymously:')}</div>
-          <div style={{ fontSize: 34, fontWeight: 800, color: C.ink, background: C.mark, padding: '4px 12px', display: 'flex' }}>{oneLine('mysomer.co.za/confess')}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12, marginTop: 28 }}>
+          <div style={{ fontSize: 34, fontWeight: 400, color: C.ink2, display: 'flex' }}>{oneLine('Confess yours, anonymously')}</div>
+          <div style={{ fontSize: 40, fontWeight: 800, color: C.ink, background: C.mark, padding: '4px 14px', display: 'flex' }}>{oneLine('mysomer.co.za/confess')}</div>
         </div>
       </div>
     ),
