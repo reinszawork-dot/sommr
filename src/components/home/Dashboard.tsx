@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { Suspense } from 'react';
 import { ArrowUpRight, CalendarDays, Compass, Flame, Route, Sun, Sunset, Trophy } from 'lucide-react';
 import { CategoryIcon } from '@/components/ui/Icon';
@@ -250,6 +251,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
           </div>
         ))}
       </nav>
+      <ConfessBanner className="mt-3" />
 
       <div className="wave-rule mt-12" aria-hidden="true" />
 

@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Map } from 'lucide-react';
 import { EventCard } from '@/components/events/EventCard';
 import { EventsSkeleton } from '@/components/home/EventsSection';
 import { Logo } from '@/components/ui/Logo';
+import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { Photo } from '@/components/ui/Photo';
 import { WordReveal } from '@/components/motion/WordReveal';
 import { PHOTOS, type PhotoKey } from '@/lib/photos';
@@ -160,13 +161,14 @@ export function Welcome() {
               </Link>
             </div>
           </div>
+          <ConfessBanner className="mt-6" />
         </section>
       </main>
 
       <div className="wave-rule mx-5 sm:mx-8" aria-hidden="true" />
       <footer>
         <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-8 text-xs text-ink-3 sm:flex-row sm:justify-between sm:px-8">
-          <p>© {new Date().getFullYear()} Somer · A NextWave Digital app · <Link href="/organisers" className="underline">Organisers: list your event</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link></p>
+          <p>© {new Date().getFullYear()} Somer · A NextWave Digital app · <Link href="/organisers" className="underline">Organisers: list your event</Link> · <Link href="/confess" className="underline">Somer Confessions</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link></p>
           <p>
             Map data © <a className="underline" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Photography via{' '}
             <a className="underline" href="https://unsplash.com">Unsplash</a>

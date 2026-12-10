@@ -87,7 +87,7 @@ export const oneLine = (text: string) => text.replace(/ /g, '\u00a0');
 const fontDir = join(process.cwd(), 'src/assets/fonts');
 let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 800; style: 'normal' }[]> | null = null;
 
-function loadFonts() {
+export function loadFonts() {
   fonts ??= Promise.all([
     readFile(join(fontDir, 'SchibstedGrotesk-Regular.ttf')).then((data) => ({ name: 'Schibsted Grotesk', data, weight: 400 as const, style: 'normal' as const })),
     readFile(join(fontDir, 'SchibstedGrotesk-ExtraBold.ttf')).then((data) => ({ name: 'Schibsted Grotesk', data, weight: 800 as const, style: 'normal' as const })),
