@@ -30,23 +30,25 @@ Only ever add documents, never edit or delete them. If a write fails, carry on w
 
 ## 2. Search
 Use web search (Google-style queries) for events in the next 8 weeks. Priority: the thin cities from step 1c, then Pretoria, Johannesburg, Cape Town and Durban, then the other the What's On cities (`whatsOn: true` in the GET's `cities`) (December holiday crowds go there), then the rest of the list.
+- **Search in Afrikaans too** (Pretoria, Bloemfontein and many small towns post mainly in Afrikaans): "<city> fees", "liggiefees", "kersfees <city>", "kersmark", "mark <city> Desember", "konsert <city>", "vir die hele gesin". Afrikaans listing sites: opdieplanke.co.za, feeste.net, showme.co.za.
 - Good queries: "<city> events this weekend", "<city> markets December", "<city> festival 2026", "<city> live music", "things to do <city> this week", "<city> what's on", "site:quicket.co.za <city>", "site:howler.co.za", "site:webtickets.co.za", "site:computicket.com".
 - Also use public Facebook event pages and Instagram posts that show up in search results, and venue and tourism sites (city tourism boards, market websites, What's On style listings).
 - Never log in to anything. Facebook and Instagram are used through the owner's already signed-in Chrome (step 2b), which is required every run.
 - Prefer official sources: ticket sites, organiser pages and venue pages.
 
 ## 2a. Ticketing sites round (every run)
-Go through South Africa's four big ticketing sites. These are the best sources: real dates, venues, prices, ticket links and official photos.
+Go through South Africa's big ticketing sites. These are the best sources: real dates, venues, prices, ticket links and official photos.
 - **Quicket:** https://www.quicket.co.za/events/. Browse the listing (it has several pages) and filter or search by city.
 - **Webtickets:** https://www.webtickets.co.za/
 - **Computicket:** https://computicket.com/. Browse the categories (music, theatre, festivals, family).
 - **Ticketpro:** https://www.ticketpro.co.za/
+- **TIXSA:** https://tickets.tixsa.co.za/ (many Afrikaans shows, Christmas lights festivals and church-hall concerts sell here; Jakaranda Kinderhuis Liggiefees was missed because no scout looked here).
 
 How:
 - Open each site's listings for this run's priority cities (step 1c), plus whatever else looks good for summer: music, festivals, markets, comedy, theatre, family days, outdoor and sport events.
 - Open the event page itself for each event you file. Use it as both `source_url` and `ticket_url`, take the details from it, and take up to 4 of its own photos for `images`. A known start time plus photos lets it go live at once.
 - **Skip** business seminars, conferences, church services, courses, webinars and private functions. They aren't what SOMMR is for.
-- Keep it light: open at most about 40 pages across the four sites per run, with a pause between pages. If a site blocks you or shows a CAPTCHA, skip that site for this run and say so in the report.
+- Keep it light: open at most about 40 pages across these sites per run, with a pause between pages. If a site blocks you or shows a CAPTCHA, skip that site for this run and say so in the report.
 - **Do Computicket first.** It was missed in every run up to 8 Dec, so start the round there, then Webtickets, Ticketpro and Quicket.
 
 ## 2c. Deals, kids and outdoor round (every run)
@@ -72,7 +74,7 @@ The owner allows you to look through Facebook and Instagram in their Chrome, whe
 - **First read and follow "Confirm it's real and bookable" in the ground rules of `_common.md`.** Every event needs an official second source and a working way in (tickets selling, or free or pay at the door).
 - File an event only if you opened a page that states its name, start date (and time, if given), venue and city.
 - Never guess a date, venue or price.
-- Skip events that have finished, are cancelled, or are more than 8 weeks away.
+- Skip events that have finished, are cancelled, or are more than 8 weeks away. **An event that already started but is still running** (a lights festival, market season or exhibition) is NOT finished: file it with its real `starts_at` and its `ends_at`.
 - Skip anything you can't verify.
 
 ## 4. File it

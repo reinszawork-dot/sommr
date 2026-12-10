@@ -167,7 +167,8 @@ export async function POST(req: Request) {
 
   if (v.kind === 'event') {
     const startsAt = new Date(v.starts_at);
-    if (startsAt < new Date()) return apiError(400, 'starts_at: event is in the past');
+    // A festival that already opened but is still running (ends_at in the future) is fine.
+    if (new Date(v.ends_at ?? v.starts_at) < new Date()) return apiError(400, 'starts_at: event is in the past');
     // Same title on the same SA day = already known (from any source, any status).
     const images = v.images ?? [];
     // Same SA day and (same title anywhere, or a near-identical title in the same town) = already known.
