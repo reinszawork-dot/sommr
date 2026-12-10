@@ -332,5 +332,17 @@ describe('agent inbox', () => {
     expect((await call('POST', place)).status).toBe(201);
     expect((await call('POST', { ...place, name: 'Other', lat: 51.5 })).status).toBe(400);
     expect((await call('POST', { ...place, name: 'Other', category_slug: 'nope' })).status).toBe(400);
+    expect((await call('POST', { ...place, name: 'Other', lat: undefined })).status).toBe(400);
+  });
+
+  it('gives a pending find on its town centre its real pin when re-filed', async () => {
+    const { getCity } = await import('@/lib/cities');
+    const pta = getCity('pretoria')!;
+    await db.query(db.sql`insert into places (source, name, category_slug, lat, lng, address, city, status, review_note)
+      values ('community', 'Parked trail', 'hiking', ${pta.lat}, ${pta.lng}, 'Somewhere', 'Pretoria', 'pending', 'Found by agent. Source: x')`);
+    const refile = { kind: 'place', name: 'Parked trail', category_slug: 'hiking', address: 'Hennops, Pretoria', city_slug: 'pretoria', lat: -25.83, lng: 27.98, source_url: 'https://example.com/t' };
+    expect((await call('POST', refile)).body.status).toBe('duplicate');
+    const row = await db.one<{ lat: number; lng: number }>(db.sql`select lat, lng from places where name = 'Parked trail'`);
+    expect(row).toEqual({ lat: -25.83, lng: 27.98 });
   });
 });

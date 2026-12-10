@@ -82,8 +82,9 @@ The owner allows you to look through Facebook and Instagram in their Chrome, whe
 - File a place only if a page you opened, or a search result, shows its name and its street address or a precise landmark.
 - It must also be open and operating now: look for reviews or posts from the last 12 months.
 - Never guess an address.
-- Include coordinates if a reliable page gives them, for example a Google Maps link with @lat,lng, or the venue's own site. They must be in South Africa.
-- If you can't find reliable coordinates, leave lat and lng out. The owner pins the place on approval.
+- **Coordinates are required** (the inbox refuses a place without `lat` and `lng`). Take them from the venue's own site, a Google Maps link with @lat,lng, or OpenStreetMap (`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=za&q=<name, town>`). Check they land in the right town, within about 60 km of the city you file it under, or approval can't pin it.
+- If you can't find reliable coordinates, skip the place and list it in `skipped`.
+- Re-filing a place that is already waiting without a pin (same name and city, now with `lat`/`lng`) moves its pin, so the owner can approve it.
 
 ## 4. File it
 POST JSON. The description is 1-2 sentences in your own words about why the place is special. Never copy reviews, photos or captions.
