@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { EVENT_CITIES } from '@/lib/cities';
 import { MOODS } from '@/lib/moods';
 import { absoluteUrl, sitemapEvents, sitemapPlaces } from '@/server/seo';
 
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absoluteUrl('/whats-on'), changeFrequency: 'daily', priority: 0.9 },
+    ...EVENT_CITIES.map((c) => ({ url: absoluteUrl(`/this-weekend/${c.slug}`), changeFrequency: 'daily' as const, priority: 0.9 })),
     ...MOODS.map((m) => ({ url: absoluteUrl(`/moods/${m.slug}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: absoluteUrl('/organisers'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },

@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { ArrowLeft, Check, Clock, ExternalLink, Globe, Heart, ListPlus, Navigation, Phone, Star } from 'lucide-react';
 import { CategoryPill, type CategoryLite } from '@/components/common/CategoryGlyph';
 import { Spinner } from '@/components/ui/Spinner';
+import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 import { useToast } from '@/components/ui/Toast';
 import { prettyOpeningHours } from '@/lib/opening-hours';
@@ -121,6 +122,12 @@ export function PlaceDetail({
         <a href={dir.google} target="_blank" rel="noreferrer" className="btn btn-primary col-span-2">
           <Navigation size={17} aria-hidden="true" /> Directions
         </a>
+        <WhatsAppButton
+          text={`${place.name}${place.suburb || place.city ? ` · ${[place.suburb, place.city].filter(Boolean).join(', ')}` : ''}
+Found this on Somer. Let’s go?`}
+          url={`/places/${place.id}`}
+          className="btn col-span-2 border-[1.5px] border-ink bg-[#25d366] font-bold text-ink hover:bg-[#1fc15c]"
+        />
       </div>
       <div className="mt-2 flex items-center justify-center gap-4 text-xs text-ink-3">
         <span>Open in</span>

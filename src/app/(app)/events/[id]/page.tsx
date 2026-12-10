@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PUBLIC_EVENT_STATUSES, SITE_NAME, eventDescription, eventJsonLd, jsonLdHtml } from '@/server/seo';
+import { PUBLIC_EVENT_STATUSES, SITE_NAME, absoluteUrl, eventDateLine, eventDescription, eventJsonLd, eventWhere, jsonLdHtml } from '@/server/seo';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { WordReveal } from '@/components/motion/WordReveal';
@@ -10,6 +10,7 @@ import { CategoryPill } from '@/components/common/CategoryGlyph';
 import { MiniMap } from '@/components/common/MiniMap';
 import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
+import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
 import { DatePanel } from '@/components/events/EventCard';
 import { EventGallery } from '@/components/events/EventGallery';
@@ -180,6 +181,19 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
                   {ticketLink ? <Ticket size={17} aria-hidden="true" /> : <ExternalLink size={17} aria-hidden="true" />} {linkLabel}
                 </TrackedLink>
                 <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null, e.id)} label={e.title} />
+              </div>
+            ) : null}
+            {!ended && e.status === 'published' ? (
+              <div className="rounded-2xl bg-sun-soft p-4">
+                <p className="mb-3 text-sm font-medium text-ink-2">Going with friends? Send it to the group chat.</p>
+                <WhatsAppButton
+                  text={`${e.title}
+${eventDateLine(e)}${eventWhere(e) ? ` · ${eventWhere(e)}` : ''}
+Who’s keen?`}
+                  url={absoluteUrl(`/events/${e.id}`)}
+                  eventId={e.id}
+                  className="btn w-full border-[1.5px] border-ink bg-[#25d366] font-bold text-ink hover:bg-[#1fc15c]"
+                />
               </div>
             ) : null}
             <div className="flex flex-wrap items-center gap-2">
