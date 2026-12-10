@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { MapPin } from 'lucide-react';
 import { SummerArt, summerTone } from '@/components/ui/SummerArt';
 import { SaveButton } from '@/components/common/SaveButton';
+import { FallbackImage } from '@/components/common/FallbackImage';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
 import { getCity } from '@/lib/cities';
 import { formatDayNumber, formatMonthShort, formatTime, formatWeekday, relativeDay } from '@/lib/time';
@@ -53,7 +53,7 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
       <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-sand">
         {event.image_url ? (
           // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
-          <Image src={event.image_url} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} tall />} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         ) : (
           <DatePanel event={event} category={category} tall />
         )}
@@ -117,7 +117,7 @@ export function EventRowItem({ event, category, showDistance }: { event: EventRo
         </div>
       </div>
       {event.image_url ? (
-        <Image src={event.image_url} alt="" width={288} height={216} sizes="144px" className="hidden h-auto w-36 shrink-0 rounded-2xl object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03] sm:block" />
+        <FallbackImage src={event.image_url} alt="" width={288} height={216} sizes="144px" className="hidden h-auto w-36 shrink-0 rounded-2xl object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03] sm:block" />
       ) : null}
       <div className="relative z-10 self-start">
         <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />

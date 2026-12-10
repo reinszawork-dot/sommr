@@ -32,6 +32,23 @@ export async function pinAddress(text: string): Promise<Pin | null> {
 }
 
 /**
+ * Where a place should sit on the map. A place parked on its town centre (filed without a pin)
+ * gets a real pin from its address. Null when it can't be pinned in South Africa within ~60 km
+ * of its town, so it is never shown in the wrong spot.
+ */
+export async function mapSpot(
+  p: { name: string; address: string | null; city: string | null; lat: number; lng: number },
+  pin: (text: string) => Promise<Pin | null> = pinAddress,
+): Promise<Pin | null> {
+  const town = CITIES.find((c) => c.name === p.city);
+  const onTownCentre = town && Math.abs(p.lat - town.lat) < 1e-6 && Math.abs(p.lng - town.lng) < 1e-6;
+  const spot = onTownCentre ? ((await pin(`${p.name}, ${p.address ?? ''}`)) ?? (p.address ? await pin(p.address) : null)) : { lat: p.lat, lng: p.lng };
+  const ok = spot && spot.lat >= -35.5 && spot.lat <= -21.5 && spot.lng >= 16 && spot.lng <= 33.5
+    && (!town || Math.hypot(spot.lat - town.lat, spot.lng - town.lng) < 0.6);
+  return ok ? spot : null;
+}
+
+/**
  * Publish everything the owner's research agents filed (pending, review note "Found by agent").
  * Places parked on their town centre get a real pin from their address first; any that can't
  * be pinned near their town stay pending, so no place is shown in the wrong spot.
@@ -45,18 +62,12 @@ export async function publishAgentFinds(pin: (text: string) => Promise<Pin | nul
   let published = 0;
   let unpinned = 0;
   for (const p of places) {
-    const town = CITIES.find((c) => c.name === p.city);
-    const onTownCentre = town && Math.abs(p.lat - town.lat) < 1e-6 && Math.abs(p.lng - town.lng) < 1e-6;
-    let spot: Pin | null = { lat: p.lat, lng: p.lng };
-    if (onTownCentre) spot = (await pin(`${p.name}, ${p.address ?? ''}`)) ?? (p.address ? await pin(p.address) : null);
-    // Must be in South Africa and within ~60 km of its town.
-    const ok = spot && spot.lat >= -35.5 && spot.lat <= -21.5 && spot.lng >= 16 && spot.lng <= 33.5
-      && (!town || Math.hypot(spot.lat - town.lat, spot.lng - town.lng) < 0.6);
-    if (!ok) {
+    const spot = await mapSpot(p, pin);
+    if (!spot) {
       unpinned++;
       continue;
     }
-    await query(sql`update places set lat = ${spot!.lat}, lng = ${spot!.lng}, status = 'published', updated_at = now() where id = ${p.id}`);
+    await query(sql`update places set lat = ${spot.lat}, lng = ${spot.lng}, status = 'published', updated_at = now() where id = ${p.id}`);
     published++;
   }
   return { events: events.length, places: published, unpinned };

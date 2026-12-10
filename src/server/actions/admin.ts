@@ -9,7 +9,7 @@ import { parseSaDateTime, toSaLocalInput } from '@/lib/time';
 import { requireAdmin } from '../auth';
 import { maybeOne, query, sql } from '../db';
 import { importWikivoyage } from '../places/wikivoyage';
-import { applyFix, findDuplicateGroups, mergeDuplicates, publishAgentFinds, rejectWithReason } from '../services/agent-finds';
+import { applyFix, findDuplicateGroups, mapSpot, mergeDuplicates, publishAgentFinds, rejectWithReason } from '../services/agent-finds';
 import { assignCity, runAllImports, runSource, type EventSource, LOCKABLE_FIELDS } from '../events/importer';
 import { parseJsonLdEvents } from '../events/providers/jsonld';
 import { geocodeOne } from '../geocode';
@@ -372,6 +372,14 @@ export async function savePlaceAction(_: AdminFormState, form: FormData): Promis
 
 export async function setPlaceStatusAction(id: string, status: 'published' | 'rejected' | 'hidden', note?: string) {
   await requireAdmin();
+  if (status === 'published') {
+    // Same pin check as "approve all": never publish a place parked on its town centre.
+    const p = await maybeOne<{ name: string; address: string | null; city: string | null; lat: number; lng: number }>(sql`
+      select name, address, city, lat, lng from places where id = ${id}`);
+    const spot = p && (await mapSpot(p));
+    if (!spot) return { status: 'error', message: 'Couldn’t find this place on the map. Edit it to set its pin, then approve.' };
+    await query(sql`update places set lat = ${spot.lat}, lng = ${spot.lng} where id = ${id}`);
+  }
   await query(sql`update places set status = ${status}, review_note = ${note ?? null}, updated_at = now() where id = ${id}`);
   revalidatePath('/', 'layout');
 }
