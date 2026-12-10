@@ -41,7 +41,7 @@ New place categories you can use: `museums`, `animals` (zoos and aquariums), `sw
 Read what the owner turned down in the last 60 days: `Invoke-RestMethod "https://mysomer.co.za/api/agent?list=rejected" -Headers $h`. Each item has a `reason`. Don't file anything like those again.
 
 ## 2. Search
-Use web search (Google-style queries). Priority: Pretoria, then Johannesburg, Cape Town and Durban, then the other cities in the list. Rotate categories each run.
+Use web search (Google-style queries). Priority: Pretoria, then Johannesburg, Cape Town and Durban, then the other the What's On cities (`whatsOn: true` in the GET's `cities`), then the rest of the list. Rotate categories each run.
 - Good queries: "best hidden coffee shops Pretoria", "new coffee shop Pretoria east 2026", "braai spots Pretoria public", "picnic spots near Johannesburg", "hidden gems Cape Town locals", "padstal near <city>", "waterfall hike near <city>", "best markets <city>".
 - Also use local blogs, tourism sites, Google Maps place listings that show in search results, and public Facebook or Instagram pages that show up in results.
 - Never log in to anything. Facebook and Instagram are used through the owner's already signed-in Chrome (step 2b), which is required every run.
@@ -53,7 +53,7 @@ The owner allows you to look through Facebook and Instagram in their Chrome, whe
 - **Never sign in.** If Facebook or Instagram shows a login page, a CAPTCHA, a "suspicious activity" check or an "automated behaviour" warning, stop using that site for this run and say so in your report. Never type a password and never solve a CAPTCHA.
 - **How many pages:** 50 to 100 Facebook and Instagram pages per run (the owner's choice), with 3 to 5 seconds between pages. Meta's rules don't allow automated collection, so slow down and stop at the first warning to protect the owner's account.
 - **Where to look:**
-  - Instagram: hashtags and location pages (#pretoriacoffee, #pretoriaeats, #hiddengemspretoria, #joburgcoffee, #capetowncoffee, #braaispot, #padstal), and the public business accounts of cafés, markets and venues they lead to.
+  - Instagram: hashtags and location pages (#pretoriacoffee, #pretoriaeats, #hiddengemspretoria, #joburgcoffee, #capetowncoffee, #braaispot, #padstal, plus #stellenboschwinelands, #hermanus, #gardenroute, #plett, #ballito, #gqeberha for the summer towns), and the public business accounts of cafés, markets and venues they lead to.
   - Facebook: public business pages and local "things to do" pages.
 - **Use only public business pages,** never private people's profiles or personal posts. Take only facts (name, address, what it is, website), never photos, reviews or captions.
 - A social post or page counts only if it shows the name and an address or precise landmark, and has activity in the last 12 months. Use the page URL as `source_url`.
