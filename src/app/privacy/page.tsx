@@ -37,6 +37,7 @@ export default function PrivacyPage() {
           <li><strong>What you do in Somer:</strong> saved events and places, bucket-list items, challenge progress and points, badges.</li>
           <li><strong>Memories:</strong> the photos and notes you choose to upload.</li>
           <li><strong>Events and places you submit:</strong> the details you send, so we can check and list them.</li>
+          <li><strong>Somer Confessions:</strong> the text you send and, if you pick one, the town. It isn’t linked to your account, name, email or IP address; to stop spam we briefly keep a one-way code of your IP address for an hour. Confessions we approve may be posted on Somer’s Instagram.</li>
           <li><strong>Sign-in records:</strong> your active sessions and the type of device and browser, so you stay signed in and we can stop misuse. We briefly count sign-in attempts to block password guessing.</li>
           <li><strong>Visit statistics:</strong> which pages are opened and which buttons (tickets, save, share, calendar, directions) are used, with the referring website, the type of device and, if you’re signed in, your account. We don’t store your IP address. Visitors who aren’t signed in are counted with a one-way code made from a random key that changes every day, so nobody can be recognised from one day to the next. If your browser sends “Do Not Track” or Global Privacy Control, we don’t count your visits.</li>
         </ul>
