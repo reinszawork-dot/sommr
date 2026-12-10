@@ -36,20 +36,33 @@ Use web search (Google-style queries) for events in the next 8 weeks. Priority: 
 - Never log in to anything. Facebook and Instagram are used through the owner's already signed-in Chrome (step 2b), which is required every run.
 - Prefer official sources: ticket sites, organiser pages and venue pages.
 
-## 2a. Ticketing sites round (every run)
-Go through South Africa's big ticketing sites. These are the best sources: real dates, venues, prices, ticket links and official photos.
-- **Quicket:** https://www.quicket.co.za/events/. Browse the listing (it has several pages) and filter or search by city.
+## 2a. Ticket and event sites round (every run, ALL of them)
+The owner wants every site below checked every run, not just a few. These are the best sources: real dates, venues, prices, ticket links and official photos. Events that already started but are still running (lights festivals, market seasons, exhibitions) count: file them with their real `starts_at` and `ends_at`.
+
+**Ticketing sites** (a link here is a real ticket link):
+- **Computicket:** https://computicket.com/ (music, theatre, festivals, family). Do it first; it was missed in every run up to 8 Dec.
+- **Quicket:** https://www.quicket.co.za/events/ (several pages; filter by city)
 - **Webtickets:** https://www.webtickets.co.za/
-- **Computicket:** https://computicket.com/. Browse the categories (music, theatre, festivals, family).
 - **Ticketpro:** https://www.ticketpro.co.za/
-- **TIXSA:** https://tickets.tixsa.co.za/ (many Afrikaans shows, Christmas lights festivals and church-hall concerts sell here; Jakaranda Kinderhuis Liggiefees was missed because no scout looked here).
+- **TIXSA:** https://tickets.tixsa.co.za/ (Afrikaans shows, Christmas lights festivals, church-hall concerts; the Jakaranda Kinderhuis Liggiefees was missed because no scout looked here)
+- **Howler:** https://www.howler.co.za/ (festivals, club nights, student events)
+- **Ticketmaster SA:** https://www.ticketmaster.co.za/
+- **Plankton:** https://www.plankton.mobi/
+- **iTickets:** https://www.itickets.co.za/
+- **Nutickets:** https://www.nutickets.co.za/
+- **Eventbrite SA:** https://www.eventbrite.com/d/south-africa/events/ (skip the business and online ones)
+- **Sport you can join:** https://www.entrytickets.net/ and https://www.raceentries.co.za/
+
+**Listing and Afrikaans sites** (use them to find events, then confirm on the ticket or organiser page):
+- https://www.opdieplanke.co.za/, https://feeste.net/, https://maroelamedia.co.za/ (Vermaak / Kalender), https://showme.co.za/ (per city), https://www.pretoria.co.za/, https://www.whatsonincapetown.com/, https://www.joburg.co.za/, https://www.durbanevents.co.za/
+- Tourism and municipal calendars: Cape Town (capetown.travel), Durban Tourism, Tshwane Tourism, Joburg Tourism, Garden Route and Knysna tourism, Stellenbosch Wine Routes, Hermanus Tourism.
+- Big venues' own "what's on" pages: SunBet Arena / Time Square, Montecasino, GrandWest, Emperors Palace, Suncoast, Durban ICC, Kirstenbosch concerts, State Theatre, Artscape, the Baxter, Joburg Theatre, Voortrekker Monument, Irene Farm, Zoo Lake, Botanical gardens (SANBI).
 
 How:
-- Open each site's listings for this run's priority cities (step 1c), plus whatever else looks good for summer: music, festivals, markets, comedy, theatre, family days, outdoor and sport events.
-- Open the event page itself for each event you file. Use it as both `source_url` and `ticket_url`, take the details from it, and take up to 4 of its own photos for `images`. A known start time plus photos lets it go live at once.
+- Open each site's listings for this run's priority cities (step 1c) first, then the rest of the What's On cities: music, festivals, markets, comedy, theatre, family days, outdoor and sport events.
+- Open the event page itself for each event you file. Use the ticket page as `source_url` and `ticket_url`, take the details from it, and take up to 4 of its own photos for `images`. A known start time plus photos lets it go live at once.
 - **Skip** business seminars, conferences, church services, courses, webinars and private functions. They aren't what SOMMR is for.
-- Keep it light: open at most about 40 pages across these sites per run, with a pause between pages. If a site blocks you or shows a CAPTCHA, skip that site for this run and say so in the report.
-- **Do Computicket first.** It was missed in every run up to 8 Dec, so start the round there, then Webtickets, Ticketpro and Quicket.
+- Budget: about 120 pages across these sites per run, with a short pause between pages. Spread them so every site above gets at least a look. If a site blocks you or shows a CAPTCHA, skip it for this run and say so in the report.
 
 ## 2c. Deals, kids and outdoor round (every run)
 The deals scout is now part of your job. Spend about a quarter of the run here.
@@ -94,7 +107,7 @@ Invoke-RestMethod https://mysomer.co.za/api/agent -Method Post -Headers $h -Cont
 ## 4b. Photo round (every run, before the report)
 Get `?list=events` and pick up to 15 events with no `image_url`, nearest dates first. For each, find the organiser's own photos (their event page, ticket page, or official social post), then re-POST the event with the same title, date, city and venue as listed, plus `images`. The inbox replies `duplicate` and adds the photos, because the event has none yet. Skip any event without official photos.
 - A 400 response says which field is wrong. Fix it once, or skip the event.
-- File at most 50 events per run (deals included).
+- File at most 100 events per run (deals included).
 
 ## 5. Report
 **Feedback report in Scout HQ (required).** At the end of every run, even one that found nothing or stopped early, add ONE document with `ArtifactData`: `action: "set"`, url https://claude.ai/artifact/9Kwj38zLyZzg246KJ8F7cA, `collection: "reports"`, `doc_id: "events-<UTC time like 20261205T183012Z>"`, and `data`:
