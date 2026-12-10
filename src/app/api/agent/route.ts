@@ -78,8 +78,9 @@ const placeSchema = z.object({
   category_slug: z.string(),
   address: z.string().trim().min(5).max(300),
   city_slug: city,
-  lat: lat.optional(),
-  lng: lng.optional(),
+  // Required: unpinned places sat on their town centre and couldn't be approved.
+  lat,
+  lng,
   source_url: link,
   website: link.optional(),
   description: z.string().trim().max(1000).optional(),
@@ -198,11 +199,16 @@ export async function POST(req: Request) {
   }
 
   // Same name in the same town = already known (OSM, admin or an earlier suggestion).
-  const dup = await maybeOne(sql`select id from places where lower(name) = lower(${v.name}) and lower(coalesce(city, '')) = lower(${c.name})`);
-  if (dup) return json({ status: 'duplicate' });
+  const dup = await maybeOne<{ id: string }>(sql`select id from places where lower(name) = lower(${v.name}) and lower(coalesce(city, '')) = lower(${c.name})`);
+  if (dup) {
+    // A pending find still parked on its town centre gets the real pin, so it can be approved.
+    await query(sql`update places set lat = ${v.lat}, lng = ${v.lng}, updated_at = now()
+      where id = ${dup.id} and status = 'pending' and lat = ${c.lat} and lng = ${c.lng}`);
+    return json({ status: 'duplicate', id: dup.id });
+  }
   await query(sql`
     insert into places (source, name, category_slug, lat, lng, address, city, website, description, status, review_note)
-    values ('community', ${v.name}, ${v.category_slug}, ${v.lat ?? c.lat}, ${v.lng ?? c.lng}, ${v.address}, ${c.name},
+    values ('community', ${v.name}, ${v.category_slug}, ${v.lat}, ${v.lng}, ${v.address}, ${c.name},
       ${v.website ?? null}, ${v.description ?? null}, 'pending', ${note})`);
   return json({ status: 'pending' }, { status: 201 });
 }
