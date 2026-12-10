@@ -225,6 +225,14 @@ describe('agent inbox', () => {
     ]);
   });
 
+  it('accepts a festival that already opened but is still running, refuses one that ended', async () => {
+    const { body: meta } = await call('GET');
+    const base = { kind: 'event', venue_name: 'Kinderhuis', city_slug: 'pretoria', category_slug: meta.eventCategories[0].slug, source_url: 'https://example.com/lights' };
+    const ago = new Date(Date.now() - 5 * 86_400_000).toISOString();
+    expect((await call('POST', { ...base, title: 'Running lights fest', starts_at: ago, ends_at: future(10).toISOString() })).status).toBe(201);
+    expect((await call('POST', { ...base, title: 'Ended lights fest', starts_at: ago })).status).toBe(400);
+  });
+
   it('stores event photos, and fills photos into a known event that has none', async () => {
     const { body: meta } = await call('GET');
     const base = { kind: 'event', venue_name: 'Irene Farm', city_slug: 'pretoria', category_slug: meta.eventCategories[0].slug, source_url: 'https://example.com/m' };
