@@ -16,7 +16,7 @@ import { categoryLite } from '@/server/services/context';
 
 const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
   { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-sea-deep text-white' },
-  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria and Durban.', photo: 'durban-pier', sticker: 'bg-coral text-white' },
+  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns from Stellenbosch to Ballito.', photo: 'durban-pier', sticker: 'bg-coral text-white' },
   { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront', sticker: 'bg-sun text-black' },
   { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-leaf text-black' },
 ];

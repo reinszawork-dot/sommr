@@ -29,7 +29,7 @@ Only ever add documents, never edit or delete them. If a write fails, carry on w
 - **Where SOMMR is thin:** read the Weekend planner's latest report: `ArtifactData` action `query`, that url, collection `reports`, where `agent` == `planner`, order by `at` desc, limit 1. Its `next` names the cities with too few events; search those cities **first** this run. Also read your own latest report's `next`.
 
 ## 2. Search
-Use web search (Google-style queries) for events in the next 8 weeks. Priority: the thin cities from step 1c, then Pretoria, Johannesburg, Cape Town and Durban, then the other cities in the list.
+Use web search (Google-style queries) for events in the next 8 weeks. Priority: the thin cities from step 1c, then Pretoria, Johannesburg, Cape Town and Durban, then the other the What's On cities (`whatsOn: true` in the GET's `cities`) (December holiday crowds go there), then the rest of the list.
 - Good queries: "<city> events this weekend", "<city> markets December", "<city> festival 2026", "<city> live music", "things to do <city> this week", "<city> what's on", "site:quicket.co.za <city>", "site:howler.co.za", "site:webtickets.co.za", "site:computicket.com".
 - Also use public Facebook event pages and Instagram posts that show up in search results, and venue and tourism sites (city tourism boards, market websites, What's On style listings).
 - Never log in to anything. Facebook and Instagram are used through the owner's already signed-in Chrome (step 2b), which is required every run.
@@ -63,7 +63,7 @@ The owner allows you to look through Facebook and Instagram in their Chrome, whe
 - **How many pages:** 50 to 100 Facebook and Instagram pages per run (the owner's choice), with 3 to 5 seconds between pages. Meta's rules don't allow automated collection, so slow down and stop at the first warning to protect the owner's account.
 - **Where to look:**
   - Facebook: Events search ("events in Pretoria this weekend"), and the public event pages of venues, markets and organisers.
-  - Instagram: public business accounts of venues, markets, festivals and event promoters (bio links, pinned posts, event announcement posts), and hashtags such as #pretoriaevents, #joburgevents, #capetownevents, #durbanevents.
+  - Instagram: public business accounts of venues, markets, festivals and event promoters (bio links, pinned posts, event announcement posts), and hashtags such as #pretoriaevents, #joburgevents, #capetownevents, #durbanevents, and for the summer towns #stellenbosch, #hermanus, #gqeberha, #gardenroute, #knysna, #plettenbergbay, #ballito (and Facebook Events searches for those towns).
 - **Use only public business, venue and event pages,** never private people's profiles or personal posts. Take only facts (name, date, time, venue, price, link), never photos or captions.
 - An Instagram or Facebook post counts as a source only if it states the name, date and venue. Use the post or event URL as `source_url`, and prefer an official ticket link as `ticket_url` when one exists.
 - **This step is required every run, including scheduled, unattended runs.** Being signed in already is not logging in. Only if Chrome isn't connected or the tools aren't available, skip it, post an `error` activity step "Chrome not connected: Facebook/Instagram skipped", and say so in the report.
