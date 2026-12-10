@@ -130,7 +130,7 @@ export async function GET(req: Request) {
   return json({
     eventCategories: cats.filter((c) => c.kind === 'event' && c.active).map((c) => ({ slug: c.slug, label: c.label })),
     placeCategories: cats.filter((c) => c.kind === 'place' && c.active).map((c) => ({ slug: c.slug, label: c.label })),
-    cities: CITIES.map((c) => ({ slug: c.slug, name: c.name, province: c.province })),
+    cities: CITIES.map((c) => ({ slug: c.slug, name: c.name, province: c.province, whatsOn: c.events })),
   });
 }
 

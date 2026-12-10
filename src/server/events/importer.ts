@@ -37,7 +37,7 @@ const CITY_RADIUS_KM = 60;
 
 export function assignCity(ev: Pick<ImportedEvent, 'lat' | 'lng' | 'cityHint' | 'address'>, fallback: string | null): string | null {
   if (ev.lat != null && ev.lng != null) {
-    // Prefer the nearest launch city (Joburg, Cape Town, Pretoria, Durban), then any listed town.
+    // Prefer the nearest What's On city (events: true), then any listed town.
     const near = CITIES.map((c) => ({ c, km: haversineKm(ev.lat!, ev.lng!, c.lat, c.lng) }))
       .filter((x) => x.km <= CITY_RADIUS_KM)
       .sort((a, b) => a.km - b.km);
@@ -46,9 +46,9 @@ export function assignCity(ev: Pick<ImportedEvent, 'lat' | 'lng' | 'cityHint' | 
   const text = `${ev.cityHint ?? ''} ${ev.address ?? ''}`.toLowerCase();
   const aliases: Record<string, string[]> = {
     johannesburg: ['johannesburg', 'joburg', 'jozi', 'sandton', 'soweto', 'randburg', 'rosebank', 'braamfontein', 'midrand', 'fourways'],
-    'cape-town': ['cape town', 'kaapstad', 'sea point', 'woodstock', 'observatory', 'stellenbosch', 'muizenberg', 'camps bay', 'bellville'],
+    'cape-town': ['cape town', 'kaapstad', 'sea point', 'woodstock', 'observatory', 'muizenberg', 'camps bay', 'bellville'],
     pretoria: ['pretoria', 'tshwane', 'centurion', 'hatfield', 'menlyn'],
-    durban: ['durban', 'ethekwini', 'umhlanga', 'ballito', 'morningside', 'berea', 'pinetown'],
+    durban: ['durban', 'ethekwini', 'umhlanga', 'morningside', 'berea', 'pinetown'],
   };
   for (const [slug, words] of Object.entries(aliases)) if (words.some((w) => text.includes(w))) return slug;
   for (const c of CITIES) if (text.includes(c.name.toLowerCase())) return c.slug;

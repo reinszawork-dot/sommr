@@ -14,6 +14,6 @@ How:
 - **Weekly specials** (every Tuesday, etc.): file only the next occurrence, and say "Every Tuesday" in the description.
 - Skip anything without a confirmed date and venue, coupon or voucher sites, and paid promotions you can't confirm on the venue's own page.
 
-Limits: at most 25 deals per run. Priority: Pretoria, Johannesburg, Cape Town, Durban.
+Limits: at most 25 deals per run. Priority: Pretoria, Johannesburg, Cape Town, Durban, then the other the What's On cities (`whatsOn: true` in the GET's `cities`).
 
 Agent name for reports: "Deals scout".

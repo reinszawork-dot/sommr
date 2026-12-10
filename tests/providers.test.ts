@@ -212,7 +212,11 @@ describe('classification and cities', () => {
     expect(c('Something unusual')).toBe('other');
   });
   it('assigns events to the nearest launch city', () => {
-    expect(assignCity({ lat: -33.93, lng: 18.86 }, null)).toBe('cape-town'); // Stellenbosch is within Cape Town's radius
+    expect(assignCity({ lat: -33.93, lng: 18.86 }, null)).toBe('stellenbosch');
+    expect(assignCity({ lat: -33.92, lng: 18.45 }, null)).toBe('cape-town');
+    expect(assignCity({ lat: -33.96, lng: 22.46 }, null)).toBe('george'); // not pulled to Knysna
+    expect(assignCity({ cityHint: 'Ballito', address: null }, null)).toBe('ballito');
+    expect(assignCity({ cityHint: 'Umhlanga Rocks', address: null }, null)).toBe('durban');
     expect(assignCity({ lat: -25.75, lng: 28.19 }, null)).toBe('pretoria');
     expect(assignCity({ lat: -34.42, lng: 19.23 }, null)).toBe('hermanus');
     expect(assignCity({ cityHint: 'Sandton', address: null }, null)).toBe('johannesburg');
