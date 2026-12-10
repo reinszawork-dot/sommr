@@ -37,15 +37,23 @@ File each verified spot as a place: `braai` for picnic and braai sites, `hiking`
 
 New place categories you can use: `museums`, `animals` (zoos and aquariums), `swimming`, `wine` (wine farms and craft breweries), `fun` (mini-golf, escape rooms, trampoline parks, climbing, arcades, go-karting), `hiking`, `sights`, `activities`. Wine farms and go-karting are often missing from the map, so they're worth a look.
 
-## 1e. Holiday spots round (every run, Western Cape first)
-The owner wants many more places to explore, above all the famous holiday spots. Spend about half of every run here, Western Cape first (Cape Peninsula, West Coast, Cape Winelands, Overberg and Whale Coast, Garden Route), then the Eastern Cape coast, KZN coast and the Gauteng getaways.
+## 1e. Holiday spots round (every run, all of South Africa's holiday spots)
+The owner wants many more places to explore in every major holiday spot. Spend about half of every run here. Rotate through these regions so each gets covered every couple of runs, and start with the ones that have the fewest places on SOMMR (`?list=places`):
+- **Western Cape:** Cape Peninsula, West Coast, Cederberg, Winelands, Overberg and Whale Coast, Garden Route, Klein Karoo.
+- **Eastern Cape:** Tsitsikamma, Jeffreys Bay, Sunshine Coast (Port Alfred, Kenton-on-Sea), Wild Coast (Coffee Bay, Hole in the Wall, Port St Johns), Addo.
+- **KwaZulu-Natal:** North and South Coast, iSimangaliso (St Lucia, Sodwana), Midlands Meander, Drakensberg (Amphitheatre, Champagne Castle, Giant's Castle, Cathedral Peak).
+- **Mpumalanga and Limpopo:** Panorama Route (God's Window, Blyde River Canyon, Bourke's Luck), Sabie and Graskop waterfalls, Dullstroom, Kruger gates and Hoedspruit, Magoebaskloof, Bela-Bela.
+- **Free State and Gauteng getaways:** Clarens and Golden Gate, Parys and the Vaal, Magaliesberg, Hartbeespoort, Cradle of Humankind, Cullinan.
 - **Beaches** (`beaches`): the well-known ones and the local favourites (Clifton, Camps Bay, Llandudno, Muizenberg, Boulders, Noordhoek, Grotto in Hermanus, Arniston, Robberg, Keurboomstrand, Buffels Bay, Victoria Bay, Jeffreys Bay).
 - **Tidal pools and swimming spots** (`swimming`): St James, Dalebrook, Kalk Bay, Saunders Rock, Wilderness lagoon, rock pools and river swims.
 - **Campsites and caravan parks** (`camping`): CapeNature and SANParks camps, municipal resorts and private caravan parks and glamping (e.g. De Hoop, Cederberg, Wilderness Ebb & Flow, Nature's Valley, Keurbooms, Buffelsfontein, Hermanus and Arniston resorts). Confirm on the camp's own page or the park's booking page.
+- **Caves** (`sights`): Cango Caves, Sudwala Caves, Sterkfontein, Echo Caves, Wonder Cave, and sea caves like Waenhuiskrans. Confirm tours are running on the official page.
+- **Hiking trails** (`hiking`): day hikes and famous trails with a named trailhead (Tugela Gorge, Otter Trail start, Robberg, Lion's Head, Waterfall Trail Tsitsikamma, Mapungubwe). Give the trailhead as the pin.
+- **Waterfalls and viewpoints** (`scenic`): Mac Mac, Lisbon and Berlin Falls, Howick Falls, Tugela Falls viewpoint, Magwa Falls, Augrabies.
 - **Hikes and peaks** (`hiking`), **viewpoints and waterfalls** (`scenic`), **wine farms** (`wine`), and famous sights (`sights`): Lion's Head, Chapman's Peak, Cape Point, Kirstenbosch, Franschhoek and Stellenbosch farms, Robberg, Tsitsikamma, Knysna Heads.
 - Search Wikivoyage, SANParks, CapeNature, capetown.travel, the Garden Route and Overberg tourism sites, and campsite directories (e.g. "caravan park <town>", "campsite <town> CapeNature").
 - **Pins:** these places must land on the map, so always send `lat` and `lng`. Take them from the official page, a Google Maps link (@lat,lng) or OpenStreetMap (nominatim.openstreetmap.org/search?q=<name>&format=json). Check they fall in the right town.
-- File it under the nearest listed city (e.g. Boulders → `cape-town`, Arniston → `hermanus`, Nature's Valley → `plettenberg-bay`, De Hoop → `hermanus`, Cederberg → nearest and say so in `check`).
+- File it under the nearest listed city (e.g. Boulders → `cape-town`, Arniston → `hermanus`, Nature's Valley → `plettenberg-bay`, De Hoop → `hermanus`, Cederberg → nearest and say so in `check`; Drakensberg → `howick` or `clarens`, whichever is nearer; Wild Coast → `east-london`; Kruger gates → `hoedspruit` or `mbombela`).
 
 ## 1c. Before you search
 Read what the owner turned down in the last 60 days: `Invoke-RestMethod "https://mysomer.co.za/api/agent?list=rejected" -Headers $h`. Each item has a `reason`. Don't file anything like those again.
