@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { WhatsAppButton } from '@/components/common/WhatsAppButton';
+import { absoluteUrl } from '@/server/seo';
 import { LogOut, Shield, Trophy } from 'lucide-react';
 import { Page } from '@/components/shell/AppShell';
 import { PreferencesForm } from '@/components/onboarding/PreferencesForm';
@@ -58,6 +60,18 @@ export default async function ProfilePage() {
           <span className="block text-sm text-ink-3">See your badges and challenge history</span>
         </span>
       </Link>
+
+      <section className="card mt-8 flex flex-col gap-4 bg-sun-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="invite">
+        <div>
+          <h2 id="invite" className="display text-[1.8rem]">Summer’s better with your people</h2>
+          <p className="mt-1 text-ink-2">Invite friends to Somer and plan days out together.</p>
+        </div>
+        <WhatsAppButton
+          text={`I’m using Somer to find things to do this summer: events, beaches and day plans${city ? ` around ${city.name}` : ''}. Join me 👇`}
+          url={absoluteUrl('/')}
+          label="Invite friends"
+        />
+      </section>
 
       <section className="card mt-8 p-6 sm:p-8" aria-labelledby="prefs">
         <h2 id="prefs" className="sr-only">

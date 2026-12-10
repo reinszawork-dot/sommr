@@ -1,9 +1,9 @@
 import 'server-only';
 import { getCity } from '@/lib/cities';
-import { dateKey, formatLongDate, formatTime, toSaIso } from '@/lib/time';
+import { dateKey, formatDayNumber, formatLongDate, formatMonthShort, formatTime, toSaIso } from '@/lib/time';
 import { query, sql } from './db';
 import { env } from './env';
-import { priceLabel, type EventRow } from './events/service';
+import { dateWindow, priceLabel, type EventRow } from './events/service';
 import type { PlaceRow } from './places/service';
 
 /**
@@ -126,6 +126,35 @@ export function eventJsonLd(e: EventRow): Record<string, unknown> {
     ...(offers ? { offers } : {}),
     ...(e.organiser ? { organizer: { '@type': 'Organization', name: e.organiser } } : {}),
     inLanguage: 'en-ZA',
+  };
+}
+
+/** This (or the coming) weekend, Friday to Sunday in South African time: "11–13 Dec" or "30 Jan – 1 Feb". */
+export function weekendLabel(now = new Date()): string {
+  const sun = new Date(dateWindow('weekend', now).to.getTime() - 12 * 3_600_000);
+  const fri = new Date(sun.getTime() - 2 * 86_400_000);
+  const month = (d: Date) => formatMonthShort(d).charAt(0) + formatMonthShort(d).slice(1).toLowerCase();
+  return month(fri) === month(sun)
+    ? `${formatDayNumber(fri)}–${formatDayNumber(sun)} ${month(sun)}`
+    : `${formatDayNumber(fri)} ${month(fri)} – ${formatDayNumber(sun)} ${month(sun)}`;
+}
+
+/** Search and preview summary for a city's weekend page, naming real events only. */
+export function weekendDescription(cityName: string, events: Pick<EventRow, 'title'>[], now = new Date()): string {
+  const when = `this weekend (${weekendLabel(now)})`;
+  if (!events.length) return `Events in ${cityName} ${when}: gigs, markets, festivals and free things to do, updated daily on Somer.`;
+  const names = events.slice(0, 3).map((e) => e.title);
+  const count = events.length === 1 ? '1 thing' : `${events.length} things`;
+  return clip(`${count} to do in ${cityName} ${when}, including ${names.join(', ')}. Gigs, markets and free events, updated daily.`, 200);
+}
+
+/** schema.org ItemList pointing at each event page (which carries the full Event markup), for summary pages. */
+export function eventListJsonLd(name: string, events: Pick<EventRow, 'id'>[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: events.slice(0, 50).map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/events/${e.id}`) })),
   };
 }
 

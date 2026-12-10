@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { toSaIso } from '@/lib/time';
 import type { EventRow } from '@/server/events/service';
-import { eventDescription, eventJsonLd, jsonLdHtml } from '@/server/seo';
+import { eventDescription, eventJsonLd, eventListJsonLd, jsonLdHtml, weekendDescription, weekendLabel } from '@/server/seo';
 
 // 20 Dec 2026 16:30 UTC = 18:30 in South Africa.
 const base: EventRow = {
@@ -69,4 +69,18 @@ describe('eventJsonLd', () => {
 describe('eventDescription', () => {
   it('leads with when, where and price', () => expect(eventDescription(base)).toMatch(/December · 18:30 · Kirstenbosch, Cape Town · R250–R450$/));
   it('stays short', () => expect(eventDescription({ ...base, description: 'word '.repeat(200) }).length).toBeLessThanOrEqual(200));
+});
+
+describe('weekend pages', () => {
+  // Wednesday 10 Dec 2026, 10:00 in South Africa.
+  const wed = new Date('2026-12-10T08:00:00Z');
+  it('labels Friday to Sunday', () => expect(weekendLabel(wed)).toBe('11–13 Dec'));
+  it('keeps the weekend on Sunday', () => expect(weekendLabel(new Date('2026-12-13T08:00:00Z'))).toBe('11–13 Dec'));
+  it('spans months', () => expect(weekendLabel(new Date('2027-01-28T08:00:00Z'))).toBe('29–31 Jan'));
+  it('spans months across a boundary', () => expect(weekendLabel(new Date('2027-07-29T08:00:00Z'))).toBe('30 Jul – 1 Aug'));
+  it('names real events only', () => {
+    expect(weekendDescription('Cape Town', [base, { title: 'Night Market' }], wed)).toMatch(/^2 things to do in Cape Town this weekend \(11–13 Dec\), including Sunset Jazz, Night Market\./);
+    expect(weekendDescription('Durban', [], wed)).not.toMatch(/including/);
+  });
+  it('lists event page URLs', () => expect((eventListJsonLd('x', [base]) as any).itemListElement[0].url).toMatch(/\/events\/4fe6cd46/));
 });
