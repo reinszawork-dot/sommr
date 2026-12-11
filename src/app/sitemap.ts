@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { EVENT_CITIES } from '@/lib/cities';
 import { MOODS } from '@/lib/moods';
-import { absoluteUrl, sitemapEvents, sitemapPlaces } from '@/server/seo';
+import { absoluteUrl, sitemapEvents, sitemapPlaces, xmlEscape } from '@/server/seo';
 
 // Built from the database on request (and cached briefly), never at build time.
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 /** /sitemap.xml — the public pages Google should know about, events first. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [events, places] = await Promise.all([sitemapEvents(), sitemapPlaces()]);
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absoluteUrl('/whats-on'), changeFrequency: 'daily', priority: 0.9 },
     ...EVENT_CITIES.map((c) => ({ url: absoluteUrl(`/this-weekend/${c.slug}`), changeFrequency: 'daily' as const, priority: 0.9 })),
@@ -32,4 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     })),
   ];
+  // Next writes these URLs into the XML unescaped; escape them so one "&" can't break the file.
+  return entries.map((e) => ({ ...e, url: xmlEscape(e.url), ...(e.images ? { images: e.images.map(xmlEscape) } : {}) }));
 }

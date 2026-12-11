@@ -158,6 +158,14 @@ export function eventListJsonLd(name: string, events: Pick<EventRow, 'id'>[]): R
   };
 }
 
+/**
+ * Escapes a URL for the sitemap. Next writes sitemap URLs into the XML as they are,
+ * so a raw "&" (common in photo links like ?width=1200&format=jpeg) makes the whole
+ * file unreadable to Google.
+ */
+export const xmlEscape = (text: string): string =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
 /** Serialises JSON-LD for a <script> tag without letting any text close the tag. */
 export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
