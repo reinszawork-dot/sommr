@@ -34,7 +34,7 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
           </div>
         </aside>
 
-        <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line/70 bg-cream/[0.97] px-4 lg:hidden">
+        <header className="sticky top-0 z-40 flex h-14 items-center justify-between glass border-b border-line/70 px-4 lg:hidden">
           <Link href="/" aria-label="Somer home">
             <Logo />
           </Link>

@@ -1,10 +1,12 @@
 import { Page } from '@/components/shell/AppShell';
+import { BrandLoader } from '@/components/ui/BrandLoader';
 
 /** Shown the instant a tab is tapped, while the server builds the page. */
 export default function Loading() {
   return (
     <Page>
-      <div aria-busy="true" aria-label="Loading">
+      <BrandLoader />
+      <div aria-busy="true">
         <div className="skeleton h-4 w-28" />
         <div className="skeleton mt-3 h-10 w-64 max-w-full" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -82,7 +82,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
   const [path, setPending] = useOptimisticPath();
   const items: NavItem[] = guest ? [...GUEST_NAV, GUEST_JOIN] : NAV.filter((n) => n.href !== '/profile');
   return (
-    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-cream/[0.97] lg:hidden">
+    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 glass border-t border-line/80 lg:hidden">
       <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-1">
         {items.map((item) => {
           const { href, label, icon: Icon } = item;

@@ -35,7 +35,8 @@ export function Welcome() {
   const season = seasonState();
   return (
     <div className="min-h-dvh">
-      <header className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 sm:px-8">
+      <div className="glass-on-scroll sticky top-0 z-40">
+      <header className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
         <Logo />
         <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main">
           <Link href="/whats-on" className="btn btn-sm hidden text-ink-2 hover:bg-sand sm:inline-flex">
@@ -52,6 +53,7 @@ export function Welcome() {
           </Link>
         </nav>
       </header>
+      </div>
 
       <main>
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
@@ -62,7 +64,9 @@ export function Welcome() {
                 <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${8 + i * 3}%` }}>
                   <Photo name={h.photo} priority={i === 0} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
                 </div>
-                <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>{PHOTOS[h.photo].place}</figcaption>
+                <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>
+                  {PHOTOS[h.photo].place}
+                </figcaption>
               </figure>
             ))}
             <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-24 sm:w-24">
@@ -99,7 +103,7 @@ export function Welcome() {
               <p className="eyebrow">No account needed</p>
               <SummerArt name="umbrella" className="mt-3 text-coral" />
               <h2 id="coming-up" className="display mt-2 text-[2.6rem] sm:text-5xl">
-                Coming up around South Africa
+                <WordReveal trigger="scroll">Coming up around South Africa</WordReveal>
               </h2>
             </div>
             <Link href="/whats-on" className="btn btn-ghost">
@@ -155,7 +159,7 @@ export function Welcome() {
             <SummerArt name="shades" size={220} stroke={1.1} className="pointer-events-none absolute -bottom-12 -right-8 text-white/25" />
             <div className="relative">
               <SummerArt name="sun" className="mb-3 text-lemon" />
-              <h2 className="display text-[2.6rem] sm:text-5xl">Real places. Real events. No filler.</h2>
+              <h2 className="display text-[2.6rem] sm:text-5xl"><WordReveal trigger="scroll">Real places. Real events. No filler.</WordReveal></h2>
               <p className="mt-4 max-w-xl leading-relaxed text-white/85">
                 Places come from OpenStreetMap, events from ticketing partners and our own team. If we can’t verify it, we don’t list it — and past events disappear on their own.
               </p>

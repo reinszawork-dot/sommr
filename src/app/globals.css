@@ -1377,3 +1377,76 @@ textarea,
     transform: translate3d(4px, -14px, 0);
   }
 }
+
+
+/* ── Glass bars: frosted white over whatever scrolls beneath ── */
+.glass {
+  background: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+/* The landing header starts clear over the page and frosts as you scroll. */
+.glass-on-scroll {
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  background: rgb(255 255 255 / 0.78);
+  box-shadow: 0 1px 0 rgb(31 28 24 / 0.08);
+}
+@supports (animation-timeline: scroll()) {
+  .glass-on-scroll {
+    animation: glass-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+}
+@keyframes glass-in {
+  from {
+    background: rgb(255 255 255 / 0);
+    box-shadow: 0 1px 0 rgb(31 28 24 / 0);
+  }
+}
+
+/* ── Brand loader (see <BrandLoader>): appears only if loading takes a moment ── */
+.brand-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: fade 400ms ease 450ms both;
+}
+.bl-wave {
+  animation: bl-roll 1.6s linear infinite;
+}
+.bl-wave-2 {
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+.bl-sun {
+  animation: bl-rise 2.4s var(--ease-in-out) infinite alternate;
+}
+@keyframes bl-roll {
+  to {
+    transform: translate3d(7.6px, 0, 0);
+  }
+}
+@keyframes bl-rise {
+  from {
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* ── Touch: cards press in slightly, so a tap feels answered ── */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] {
+    transition: transform 380ms var(--ease-spring);
+  }
+  [data-tilt]:active {
+    transform: scale(0.985);
+    transition-duration: 120ms;
+  }
+}
