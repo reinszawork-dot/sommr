@@ -27,6 +27,7 @@ import { NearbySection } from './NearbySection';
 import { Recommendations } from './Recommendations';
 import { BucketPreview } from './BucketPreview';
 import { SummerCountdown } from './SummerCountdown';
+import { COUNTDOWN_SCENES } from '@/lib/photos';
 
 export async function Dashboard({ user, welcome }: { user: SessionUser; welcome: boolean }) {
   const loc = userLocation(user);
@@ -60,7 +61,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
   return (
     <Page>
       {/* ── Greeting & countdown ── */}
-      <section className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
         <div className="flex flex-col justify-center py-2">
           <p className="page-enter w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
             {welcome ? `Welcome to Somer, ${firstName} · ` : ''}{weekday} · {loc.precise ? 'Near you' : loc.city.name}
@@ -127,12 +128,13 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
           </div>
         </div>
 
-        <Float duration={9} shadow={false} className="page-enter h-full">
+        <Float duration={9} shadow={false} className="page-enter order-first h-full lg:order-none">
         <div className="relative h-full min-h-[260px] text-white lg:min-h-[300px]">
         <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-20 sm:w-20">
           <SummerArt name="sun" size={42} stroke={1.5} />
         </span>
         <SummerCountdown
+          scene={COUNTDOWN_SCENES[Math.floor(Math.random() * COUNTDOWN_SCENES.length)]}
           target={(season.phase === 'before' ? saMidnight(season.start) : saMidnight(addDays(season.end, 1))).getTime()}
           initialDays={season.phase === 'before' ? Math.max(0, season.daysUntil - 1) : season.daysLeft}
           label={season.phase === 'before' ? 'Summer starts 1 December' : `Day ${season.day} of summer`}

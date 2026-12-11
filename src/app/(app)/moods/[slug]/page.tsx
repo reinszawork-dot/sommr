@@ -57,7 +57,7 @@ export default async function MoodPage({ params }: PageProps<'/moods/[slug]'>) {
         <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> Explore
       </Link>
 
-      <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         <div>
           <div className="relative aspect-[16/10] overflow-visible">
             <div className="relative h-full w-full overflow-hidden rounded-[22px]">

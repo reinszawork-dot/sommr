@@ -1,7 +1,8 @@
 /**
- * Bundled summer photography, served from /public/photos. All images are from
+ * Bundled summer photography, served from /public/photos. Most images are from
  * Unsplash (https://unsplash.com) under the Unsplash License, which allows free
- * commercial use. `place` is set only where the photo verifiably shows that place.
+ * commercial use; the rest are Wikimedia Commons / rawpixel, credited in PHOTO_CREDITS.
+ * `place` is set only where the photo verifiably shows that place.
  */
 export const PHOTOS = {
   'camps-bay': { src: '/photos/camps-bay.jpg', alt: 'Camps Bay and the Twelve Apostles at golden hour', place: 'Camps Bay, Cape Town', w: 1600, h: 1067, unsplash: '1576485290814-1c72aa4bbb8e' },
@@ -28,9 +29,28 @@ export const PHOTOS = {
   surf: { src: '/photos/surf.jpg', alt: 'A surfer riding inside a turquoise wave', place: null, w: 1600, h: 1067, unsplash: '1502680390469-be75c86b636f' },
   'waves-aerial': { src: '/photos/waves-aerial.jpg', alt: 'Waves washing onto white sand, seen from above', place: null, w: 1600, h: 899, unsplash: '1505228395891-9a51e7e86bf6' },
   'park-friends': { src: '/photos/park-friends.jpg', alt: 'Friends laughing together on the grass in a park', place: null, w: 1600, h: 1067, unsplash: '1526976668912-1a811878dd37' },
+  'chapmans-peak': { src: '/photos/chapmans-peak.jpg', alt: 'Chapman’s Peak Drive above the ocean, looking towards Hout Bay', place: 'Chapman’s Peak, Cape Town', w: 1280, h: 960, unsplash: null },
+  'blouberg-table-mountain': { src: '/photos/blouberg-table-mountain.jpg', alt: 'Table Mountain across the bay from the beach at Bloubergstrand', place: 'Bloubergstrand, Cape Town', w: 1600, h: 1047, unsplash: null },
+  'storms-river': { src: '/photos/storms-river.jpg', alt: 'The forested gorge at Storms River Mouth', place: 'Tsitsikamma, Garden Route', w: 1280, h: 853, unsplash: null },
+  'mac-mac-falls': { src: '/photos/mac-mac-falls.jpg', alt: 'Mac Mac Falls dropping into a green forested gorge', place: 'Mac Mac Falls, Mpumalanga', w: 1280, h: 853, unsplash: null },
+  'bush-elephants': { src: '/photos/bush-elephants.jpg', alt: 'A family of elephants at a waterhole in the bush', place: null, w: 1024, h: 703, unsplash: null },
+  drakensberg: { src: '/photos/drakensberg.jpg', alt: 'Green hills, a dam and red canoes below the mountains', place: null, w: 1024, h: 683, unsplash: null },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
+
+/** Attribution for photos whose licence asks for it. */
+export const PHOTO_CREDITS: Partial<Record<PhotoKey, string>> = {
+  'blouberg-table-mountain': 'Danie van der Merwe, CC BY 2.0',
+  'storms-river': 'Anagoria, CC BY 3.0',
+  'mac-mac-falls': 'Malcolmkjohn, CC BY 4.0',
+};
+
+/** South African scenes for the home countdown card: a different one on each visit. */
+export const COUNTDOWN_SCENES: PhotoKey[] = [
+  'camps-bay', 'cape-town', 'chapmans-peak', 'blouberg-table-mountain', 'boulders-penguins',
+  'storms-river', 'mac-mac-falls', 'blyde-canyon', 'bush-elephants', 'drakensberg',
+];
 
 /** Photo used for each Explore / What's On category in recommendation cards. */
 export const CATEGORY_PHOTOS: Record<string, PhotoKey> = {

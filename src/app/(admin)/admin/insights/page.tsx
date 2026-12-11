@@ -134,7 +134,7 @@ export default async function InsightsPage({ searchParams }: PageProps<'/admin/i
         />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="card p-6">
           <h2 className="display mb-5 text-3xl">From visitor to member</h2>
           <ol className="space-y-4">
@@ -209,7 +209,7 @@ export default async function InsightsPage({ searchParams }: PageProps<'/admin/i
         )}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className="card p-6">
           <h2 className="display mb-4 text-2xl">Where visitors come from</h2>
           <Share rows={ins.referrers.map((r) => ({ label: r.host, value: r.visitors }))} />

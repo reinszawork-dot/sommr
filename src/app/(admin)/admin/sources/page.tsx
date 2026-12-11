@@ -94,7 +94,7 @@ export default async function SourcesPage() {
         ))}
       </ul>
 
-      <section className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 className="display mb-2 text-3xl">Add a source</h2>
           <p className="mb-5 text-sm text-ink-3">

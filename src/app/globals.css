@@ -1400,9 +1400,12 @@ textarea,
   }
 }
 @keyframes glass-in {
+  /* No blur at the very top, so the first screen paints without a backdrop layer. */
   from {
     background: rgb(255 255 255 / 0);
     box-shadow: 0 1px 0 rgb(31 28 24 / 0);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

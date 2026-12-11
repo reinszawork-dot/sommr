@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Photo } from '@/components/ui/Photo';
 import { saParts } from '@/lib/time';
+import { PHOTO_CREDITS, PHOTOS, type PhotoKey } from '@/lib/photos';
 
 /**
  * The home summer countdown: a live Camps Bay scene whose light follows the
@@ -54,6 +55,7 @@ const MOTES = [
 
 export function SummerCountdown({
   target,
+  scene,
   initialDays,
   label,
   unit,
@@ -62,6 +64,8 @@ export function SummerCountdown({
 }: {
   /** Epoch ms the countdown runs to (SAST midnight). */
   target: number;
+  /** South African photo behind the countdown, picked per visit by the server. */
+  scene: PhotoKey;
   /** Server-computed days, shown before the browser takes over. */
   initialDays: number;
   label: string;
@@ -113,9 +117,8 @@ export function SummerCountdown({
       data-phase={now === null ? undefined : light.phase}
       style={{ ['--sun-x' as string]: light.x, ['--sun-y' as string]: light.y, ['--glow' as string]: light.glow }}
     >
-      {/* Always a bright Cape Town summer scene, whatever the member's city. */}
       <div className="cd-scene absolute inset-0">
-        <Photo name="camps-bay" priority sizes="(min-width: 1024px) 40vw, 100vw" />
+        <Photo name={scene} priority sizes="(min-width: 1024px) 40vw, 100vw" />
       </div>
       <div className="cd-glow absolute inset-0" aria-hidden="true" />
       <div className="cd-motes absolute inset-0" aria-hidden="true">
@@ -165,6 +168,11 @@ export function SummerCountdown({
         ) : null}
         {footer}
       </div>
+      {PHOTOS[scene].place || PHOTO_CREDITS[scene] ? (
+        <p className="absolute left-3 top-3 max-w-[70%] truncate text-[0.65rem] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]">
+          {[PHOTOS[scene].place, PHOTO_CREDITS[scene] && `Photo: ${PHOTO_CREDITS[scene]}`].filter(Boolean).join(' · ')}
+        </p>
+      ) : null}
     </div>
   );
 }
