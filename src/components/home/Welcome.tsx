@@ -57,12 +57,15 @@ export function Welcome() {
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
           <div className="relative grid h-[62vh] min-h-[420px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[70vh] sm:gap-3">
             {HERO.map((h, i) => (
-              <figure key={h.photo} className={`relative m-0 overflow-hidden rounded-[14px] ${i === 0 ? 'row-span-2' : ''}`}>
-                <Photo name={h.photo} priority={i === 0} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
+              <figure key={h.photo} className={`hero-tile photo-settle relative m-0 overflow-hidden rounded-[14px] ${i === 0 ? 'row-span-2' : ''}`} style={{ ['--i' as string]: i }}>
+                {/* Each tile drifts at its own depth as the page scrolls. */}
+                <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${8 + i * 3}%` }}>
+                  <Photo name={h.photo} priority={i === 0} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
+                </div>
                 <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>{PHOTOS[h.photo].place}</figcaption>
               </figure>
             ))}
-            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-24 sm:w-24">
+            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-24 sm:w-24">
               <SummerArt name="sun" size={46} stroke={1.5} />
             </span>
           </div>
@@ -71,7 +74,7 @@ export function Welcome() {
               {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
             </p>
             <h1 className="display wave-under mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]">
-              Make this summer count.
+              <WordReveal delay={380}>Make this summer count.</WordReveal>
             </h1>
             <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
               Discover places and events near you, take on a daily summer challenge and keep the memories — all in one place.
@@ -128,7 +131,9 @@ export function Welcome() {
               <div key={f.tag} data-reveal="image" style={{ ['--i' as string]: i % 2 }}>
               <article className="group relative h-full">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-md">
+                  <div className="parallax absolute inset-x-0 -inset-y-[8%]">
                   <Photo name={f.photo} sizes="(min-width: 640px) 50vw, 100vw" className="transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105" />
+                  </div>
                 </div>
                 <div className="pt-4">
                   <p className={`sticker ${f.sticker}`}>{f.tag}</p>
@@ -209,8 +214,8 @@ async function ComingUp() {
   return (
     <>
       <div className="scroller -mx-5 px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-        {events.map((e) => (
-          <div key={e.id} className="w-[78vw] max-w-[300px] sm:w-[280px]">
+        {events.map((e, i) => (
+          <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 4) }} className="w-[78vw] max-w-[300px] sm:w-[280px]">
             <EventCard event={e} category={categoryLite(categories.get(e.category_slug))} className="h-full" />
           </div>
         ))}

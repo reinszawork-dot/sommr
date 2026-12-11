@@ -48,7 +48,7 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
   const price = priceLabel(event);
   const city = getCity(event.city_slug);
   return (
-    <article className={`group relative flex flex-col ${className}`}>
+    <article data-tilt="3" data-tilt-glare="" className={`group relative flex flex-col rounded-md ${className}`}>
       <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
       <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-sand">
         {event.image_url ? (

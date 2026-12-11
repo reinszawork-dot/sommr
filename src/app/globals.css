@@ -660,6 +660,77 @@ body {
   animation: settle 1800ms var(--ease-soft) both;
 }
 
+/* ── Cinematic layer: hero opens like a title sequence, photos drift with the
+   scroll at different depths, wave dividers draw in as each section arrives.
+   Scroll effects use native scroll-driven animations (no JS, off the main
+   thread); browsers without them simply show the still layout. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-tile {
+    animation: unmask 1300ms var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 140ms);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+    .parallax-hero {
+      animation: parallax-hero linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .sun-scroll {
+      animation: sun-turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120vh;
+    }
+    .wave-rule {
+      animation: wave-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes unmask {
+  from {
+    clip-path: inset(16% 0 0 0 round 14px);
+  }
+  to {
+    clip-path: inset(0 round 14px);
+  }
+}
+@keyframes parallax {
+  from {
+    translate: 0 calc(var(--depth, 6%) * -1);
+  }
+  to {
+    translate: 0 var(--depth, 6%);
+  }
+}
+@keyframes parallax-hero {
+  to {
+    translate: 0 var(--depth, 8%);
+  }
+}
+@keyframes sun-turn {
+  from {
+    rotate: 12deg;
+  }
+  to {
+    rotate: 120deg;
+  }
+}
+@keyframes wave-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* ── Headlines revealed word by word (see <WordReveal>) ── */
 .words .w {
   display: inline-block;

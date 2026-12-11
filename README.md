@@ -123,6 +123,7 @@ Motion follows one vocabulary (tokens in `src/app/globals.css`): entrances ease 
 | Scroll reveals | Add `data-reveal` (or `="fade"`, `"scale"`, `"image"`) and stagger with `style={{ '--i': n }}`. Handled by one IntersectionObserver in `MotionEffects`. Put it on a wrapper, not on an element that also lifts on hover. |
 | Headlines | `<WordReveal>` (word-by-word, on load) or `<WordReveal trigger="scroll">`. |
 | Floating | `<Float>` — gentle drift with a breathing shadow. Use one or two per screen. |
+| Cinematic scroll | `.parallax` (photo drifts as it crosses the screen; `--depth`, default 6%; wrap the photo in an oversized box), `.parallax-hero` (drifts with the first screen of scroll), `.hero-tile` (unmasks on load, stagger with `--i`), `.wave-rule` dividers draw in on their own. Native scroll-driven animations: no JS, still layout where unsupported or reduced motion. |
 | Hover | `data-tilt` (+ `data-tilt-glare`) for photo cards, `data-magnetic` for primary buttons, `icon-wiggle` / `icon-spin` / `icon-nudge` on icons inside a `.group`. Fine pointers only. |
 | Layout & presence | Framer Motion (`motion`, lazily loaded `m` components) for sliding indicators (`Segmented`, navigation), toasts, the confirm dialog (`useConfirm()`), dropdowns and the bucket list. |
 
