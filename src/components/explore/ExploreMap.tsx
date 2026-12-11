@@ -82,6 +82,8 @@ export function ExploreMap({
   const sheetOpen = sheet !== 'peek';
   const openSheet = () => setSheet((s) => (s === 'peek' ? 'half' : s));
   const touchY = useRef<number | null>(null);
+  // Laptop sidebar: scrolling the list folds away the title, search and filters; back at the top they return.
+  const [listScrolled, setListScrolled] = useState(false);
   const swiped = useRef(false);
   const [filter, setFilter] = useState('');
   const [viewCenter, setViewCenter] = useState({ lat: center.lat, lng: center.lng });
@@ -566,11 +568,28 @@ export function ExploreMap({
   return (
     <div id="main" className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-14 flex lg:inset-y-0 lg:left-[var(--sidebar-w)] lg:right-0">
       {desktop ? (
-        <aside className="relative z-10 flex w-[400px] shrink-0 flex-col border-r border-line bg-cream" aria-label="Places">
+        <aside
+          className="relative z-10 flex w-[400px] shrink-0 flex-col border-r border-line bg-cream"
+          aria-label="Places"
+          onScrollCapture={(e) => setListScrolled((e.target as HTMLElement).scrollTop > 24)}
+          // The filters can fill most of a laptop screen, so a wheel down anywhere in the sidebar folds them first.
+          onWheel={(e) => {
+            const list = e.currentTarget.querySelector('.overflow-y-auto');
+            if (e.deltaY > 0) setListScrolled(true);
+            else if (e.deltaY < 0 && (!list || list.scrollTop <= 0)) setListScrolled(false);
+          }}
+        >
           <div className="space-y-3 px-5 pb-3 pt-7">
-            <h1 className="display text-5xl">Explore</h1>
-            <LocationSearch onPick={flyTo} />
-            {chips}
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-soft)] ${listScrolled ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr]'}`}
+              inert={listScrolled}
+            >
+              <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
+                <h1 className="display text-5xl">Explore</h1>
+                <LocationSearch onPick={flyTo} />
+                {chips}
+              </div>
+            </div>
             <p className="flex items-center gap-2 text-xs text-ink-3" role="status" aria-live="polite">
               {loading ? <Spinner size={13} /> : null}
               {status}
