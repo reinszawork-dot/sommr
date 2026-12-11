@@ -77,7 +77,12 @@ export function ExploreMap({
   const [selection, setSelection] = useState<Selection>(initialPlaceId ? { kind: 'place', id: initialPlaceId } : null);
   const [detail, setDetail] = useState<PlaceDetailData | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(!!initialPlaceId);
+  // Phone list sheet: peek (just the title), half (map and list), full (the list takes the screen).
+  const [sheet, setSheet] = useState<'peek' | 'half' | 'full'>(initialPlaceId ? 'half' : 'peek');
+  const sheetOpen = sheet !== 'peek';
+  const openSheet = () => setSheet((s) => (s === 'peek' ? 'half' : s));
+  const touchY = useRef<number | null>(null);
+  const swiped = useRef(false);
   const [filter, setFilter] = useState('');
   const [viewCenter, setViewCenter] = useState({ lat: center.lat, lng: center.lng });
   const [locating, setLocating] = useState(false);
@@ -224,7 +229,7 @@ export function ExploreMap({
             const id = e.features?.[0]?.properties?.id as string | undefined;
             if (id) {
               setSelection({ kind: 'place', id });
-              setSheetOpen(true);
+              openSheet();
             }
           });
         }
@@ -232,7 +237,7 @@ export function ExploreMap({
           const id = e.features?.[0]?.properties?.id as string | undefined;
           if (id) {
             setSelection({ kind: 'event', id });
-            setSheetOpen(true);
+            openSheet();
           }
         });
         setReady(true);
@@ -702,13 +707,29 @@ export function ExploreMap({
       {desktop === false ? (
         <section
           className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-[18px] border-t border-line bg-cream shadow-[0_-12px_40px_-20px_rgba(31,28,24,0.35)] transition-[height] duration-500 ease-[var(--ease-soft)]"
-          style={{ height: sheetOpen ? '62%' : '116px' }}
+          style={{ height: sheet === 'full' ? 'calc(100% - 8px)' : sheet === 'half' ? '62%' : '116px' }}
           aria-label="Places list"
         >
           <button
             type="button"
-            onClick={() => setSheetOpen((o) => !o)}
-            className="flex w-full flex-col items-center px-5 pb-3 pt-2.5"
+            onClick={() => {
+              if (swiped.current) return void (swiped.current = false);
+              setSheet((s) => (s === 'peek' ? 'half' : 'peek'));
+            }}
+            // Swipe the handle up or down to move the sheet one step.
+            onTouchStart={(e) => {
+              touchY.current = e.touches[0].clientY;
+              swiped.current = false;
+            }}
+            onTouchEnd={(e) => {
+              if (touchY.current === null) return;
+              const dy = e.changedTouches[0].clientY - touchY.current;
+              touchY.current = null;
+              if (Math.abs(dy) < 30) return;
+              swiped.current = true;
+              setSheet((s) => (dy < 0 ? (s === 'peek' ? 'half' : 'full') : s === 'full' ? 'half' : 'peek'));
+            }}
+            className="flex w-full touch-none flex-col items-center px-5 pb-3 pt-2.5"
             aria-expanded={sheetOpen}
           >
             <span className="h-1.5 w-10 rounded-full bg-line-strong" aria-hidden="true" />
@@ -724,7 +745,31 @@ export function ExploreMap({
               <ChevronUp size={20} className={`text-ink-3 transition-transform duration-300 ${sheetOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </span>
           </button>
-          {sheetOpen ? panel : null}
+          {sheetOpen ? (
+            <div
+              className="flex min-h-0 flex-1 flex-col"
+              // Swiping up (or scrolling) the list grows the sheet to full screen; pulling down at the top brings the map back.
+              onScrollCapture={(e) => {
+                if (sheet === 'half' && (e.target as HTMLElement).scrollTop > 24) setSheet('full');
+              }}
+              onTouchStart={(e) => (touchY.current = e.touches[0].clientY)}
+              onTouchMove={(e) => {
+                if (touchY.current === null) return;
+                if (sheet === 'half' && e.touches[0].clientY - touchY.current < -40) {
+                  touchY.current = null;
+                  return setSheet('full');
+                }
+                if (sheet !== 'full') return;
+                const list = (e.target as HTMLElement).closest('.overflow-y-auto');
+                if (list && list.scrollTop <= 0 && e.touches[0].clientY - touchY.current > 50) {
+                  touchY.current = null;
+                  setSheet('half');
+                }
+              }}
+            >
+              {panel}
+            </div>
+          ) : null}
         </section>
       ) : null}
     </div>
