@@ -93,7 +93,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
         <div className="mb-6 rounded-2xl bg-sun-soft px-5 py-4 text-sm text-sun-deep">Admin preview — status: {e.status}</div>
       ) : null}
 
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <ViewTransition name={`event-media-${e.id}`} share="morph" default="none">
           <div className="relative overflow-hidden rounded-md">

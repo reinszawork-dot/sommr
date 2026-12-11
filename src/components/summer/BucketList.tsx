@@ -71,7 +71,7 @@ export function BucketList({ items, interests }: { items: BucketItemView[]; inte
     });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.35fr]">
       <div className="space-y-6">
         <div className="card relative overflow-hidden px-6 pb-6 pt-8 text-center">
           <Celebrate show={!!celebrate} label={celebrate ?? undefined} />

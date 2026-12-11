@@ -130,7 +130,7 @@ export default async function MySummerPage() {
             <h2 id={`m-${month}`} className="display mb-5 text-[2.2rem]">
               <WordReveal trigger="scroll">{month}</WordReveal>
             </h2>
-            <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
               <div className="columns-1 gap-4 sm:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
                 {memories.map((it, i) => (
                   <div key={i} data-reveal="image" style={{ ['--i' as string]: Math.min(i, 4) }}>
