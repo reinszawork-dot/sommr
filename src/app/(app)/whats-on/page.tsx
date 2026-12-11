@@ -13,8 +13,20 @@ import { optionalUser } from '@/server/auth';
 import { eventCountsByCity, lastImportAt, listEvents, type DateFilter, type PriceFilter } from '@/server/events/service';
 import { getCategories } from '@/server/services/categories';
 import { categoryLite, userLocation } from '@/server/services/context';
+import { SITE_CARD, SITE_NAME } from '@/server/seo';
 
-export const metadata: Metadata = { title: 'What’s On?' };
+const WHATS_ON_TITLE = 'What’s on in South Africa this summer';
+const WHATS_ON_DESCRIPTION =
+  'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns, with dates, venues and prices. Updated daily.';
+
+// Filters live in the query string; every filtered view points search engines at the one What’s On page.
+export const metadata: Metadata = {
+  title: 'What’s On?',
+  description: WHATS_ON_DESCRIPTION,
+  alternates: { canonical: '/whats-on' },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url: '/whats-on', title: WHATS_ON_TITLE, description: WHATS_ON_DESCRIPTION, images: [SITE_CARD] },
+  twitter: { card: 'summary_large_image', title: WHATS_ON_TITLE, description: WHATS_ON_DESCRIPTION, images: [SITE_CARD] },
+};
 
 const PRICES: PriceFilter[] = ['any', 'free', 'under-200', '200-500', 'over-500'];
 const WHENS = ['today', 'weekend', 'week', 'month', 'all'];

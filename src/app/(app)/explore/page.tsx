@@ -6,8 +6,20 @@ import { optionalUser } from '@/server/auth';
 import { getPlace } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
 import { userLocation } from '@/server/services/context';
+import { SITE_CARD, SITE_NAME } from '@/server/seo';
 
-export const metadata: Metadata = { title: 'Explore' };
+const EXPLORE_TITLE = 'Explore summer places in South Africa';
+const EXPLORE_DESCRIPTION =
+  'Beaches, braai spots, markets, viewpoints and coffee on a map of real places across South Africa, with directions to each one.';
+
+// ?place= and ?category= only move the map; search engines get the one Explore page.
+export const metadata: Metadata = {
+  title: 'Explore',
+  description: EXPLORE_DESCRIPTION,
+  alternates: { canonical: '/explore' },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url: '/explore', title: EXPLORE_TITLE, description: EXPLORE_DESCRIPTION, images: [SITE_CARD] },
+  twitter: { card: 'summary_large_image', title: EXPLORE_TITLE, description: EXPLORE_DESCRIPTION, images: [SITE_CARD] },
+};
 
 export default async function ExplorePage({ searchParams }: PageProps<'/explore'>) {
   const user = await optionalUser();
