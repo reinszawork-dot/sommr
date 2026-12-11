@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { toSaIso } from '@/lib/time';
 import type { EventRow } from '@/server/events/service';
-import { eventDescription, eventJsonLd, eventListJsonLd, jsonLdHtml, weekendDescription, weekendLabel } from '@/server/seo';
+import { eventDescription, eventJsonLd, eventListJsonLd, jsonLdHtml, weekendDescription, weekendLabel, xmlEscape } from '@/server/seo';
 
 // 20 Dec 2026 16:30 UTC = 18:30 in South Africa.
 const base: EventRow = {
@@ -83,4 +83,13 @@ describe('weekend pages', () => {
     expect(weekendDescription('Durban', [], wed)).not.toMatch(/including/);
   });
   it('lists event page URLs', () => expect((eventListJsonLd('x', [base]) as any).itemListElement[0].url).toMatch(/\/events\/4fe6cd46/));
+});
+
+describe('xmlEscape', () => {
+  it('escapes ampersands in photo links so the sitemap stays valid XML', () => {
+    expect(xmlEscape('https://cdn.example.com/a.jpg?width=1200&format=jpeg')).toBe('https://cdn.example.com/a.jpg?width=1200&amp;format=jpeg');
+  });
+  it('leaves plain URLs alone', () => {
+    expect(xmlEscape('https://mysomer.co.za/events/abc')).toBe('https://mysomer.co.za/events/abc');
+  });
 });
