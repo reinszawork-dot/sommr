@@ -1253,3 +1253,127 @@ textarea,
   outline: 3px solid var(--color-sea);
   outline-offset: 3px;
 }
+
+/* ── Summer countdown (see <SummerCountdown>): light that follows the SA time
+   of day, a slow drift over Camps Bay, two wave lines and a few sun motes.
+   Ambient loops run only while the card is on screen ([data-live]). ── */
+.cd-digits {
+  display: inline-flex;
+  overflow: hidden;
+  /* Room for the roll without clipping descenders. */
+  padding-block: 0.04em;
+  margin-block: -0.04em;
+}
+.cd-digit {
+  display: inline-block;
+}
+.cd-glow {
+  opacity: 0;
+  transition: opacity 1600ms var(--ease-soft);
+  background: radial-gradient(circle at var(--sun-x) var(--sun-y), rgb(var(--glow) / 0.75), rgb(var(--glow) / 0.18) 40%, transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.cd[data-phase] .cd-glow {
+  opacity: 1;
+}
+.cd-scene {
+  transition: filter 1600ms var(--ease-soft);
+}
+.cd[data-phase='dawn'] .cd-scene {
+  filter: saturate(0.95) brightness(1.04) hue-rotate(-6deg);
+}
+.cd[data-phase='golden'] .cd-scene {
+  filter: saturate(1.15) sepia(0.18) brightness(1.02);
+}
+.cd[data-phase='night'] .cd-scene {
+  filter: saturate(0.6) brightness(0.58) hue-rotate(12deg);
+}
+.cd-waves path {
+  fill: rgb(255 255 255 / 0.1);
+}
+.cd-wave-front path {
+  fill: rgb(255 255 255 / 0.14);
+}
+.cd-wave {
+  transform-box: fill-box;
+}
+.cd-motes span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(255 244 210 / 0.85);
+  box-shadow: 0 0 6px 1px rgb(255 220 150 / 0.6);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cd-digit {
+    animation: digit-roll 520ms var(--ease-soft) both;
+  }
+  .cd-scene {
+    animation: cd-drift 38s var(--ease-in-out) infinite alternate;
+  }
+  .cd-glow {
+    animation: cd-sun 24s var(--ease-in-out) infinite alternate;
+  }
+  .cd-wave-back {
+    animation: cd-wave 14s linear infinite;
+  }
+  .cd-wave-front {
+    animation: cd-wave 9s linear infinite reverse;
+  }
+  .cd-motes span {
+    animation: cd-mote 9s var(--ease-in-out) infinite;
+  }
+  .cd:not([data-live]) :is(.cd-scene, .cd-glow, .cd-wave, .cd-motes span) {
+    animation-play-state: paused;
+  }
+}
+@keyframes digit-roll {
+  from {
+    transform: translate3d(0, 70%, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes cd-drift {
+  from {
+    transform: scale(1.08) translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(1.5%, -1%, 0);
+  }
+}
+/* The sun's light slips slowly toward the horizon and back. */
+@keyframes cd-sun {
+  from {
+    transform: translate3d(0, -3%, 0);
+  }
+  to {
+    transform: translate3d(-4%, 5%, 0);
+  }
+}
+@keyframes cd-wave {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes cd-mote {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  40%,
+  60% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(4px, -14px, 0);
+  }
+}
