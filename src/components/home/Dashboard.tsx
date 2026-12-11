@@ -9,13 +9,12 @@ import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
-import { Photo } from '@/components/ui/Photo';
 import { SummerArt, summerTone } from '@/components/ui/SummerArt';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
 import { startTime } from '@/components/events/EventCard';
-import { dateKey, daysLeftInWeek, formatDayNumber, formatLongDate, formatTime, formatWeekday } from '@/lib/time';
+import { addDays, saMidnight, dateKey, daysLeftInWeek, formatDayNumber, formatLongDate, formatTime, formatWeekday } from '@/lib/time';
 import { listEvents } from '@/server/events/service';
 import type { SessionUser } from '@/server/auth';
 import { bucketProgress, listBucket } from '@/server/services/bucket';
@@ -27,6 +26,7 @@ import { EventsSection, EventsSkeleton } from './EventsSection';
 import { NearbySection } from './NearbySection';
 import { Recommendations } from './Recommendations';
 import { BucketPreview } from './BucketPreview';
+import { SummerCountdown } from './SummerCountdown';
 
 export async function Dashboard({ user, welcome }: { user: SessionUser; welcome: boolean }) {
   const loc = userLocation(user);
@@ -132,38 +132,20 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-20 sm:w-20">
           <SummerArt name="sun" size={42} stroke={1.5} />
         </span>
-        <div className="relative h-full overflow-hidden rounded-[14px]">
-          {/* Always a bright Cape Town summer scene, whatever the member's city. */}
-          <Photo name="camps-bay" priority sizes="(min-width: 1024px) 40vw, 100vw" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/5" />
-          <div className="absolute inset-x-0 bottom-0 p-6">
-            {season.phase === 'before' ? (
-              <>
-                <p className="sticker bg-lemon text-black">Summer starts 1 December</p>
-                <p className="mt-2 flex items-baseline gap-3">
-                  <Counter value={season.daysUntil} className="display text-[4.5rem] leading-none" />
-                  <span className="text-lg">days to go</span>
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="sticker bg-lemon text-black">Day {season.day} of summer</p>
-                <p className="mt-2 flex items-baseline gap-3">
-                  <Counter value={season.daysLeft} className="display text-[4.5rem] leading-none" />
-                  <span className="text-lg">sunny days left</span>
-                </p>
-                <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/25">
-                  <div className="h-full rounded-full bg-lemon" style={{ width: `${Math.round(season.progress * 100)}%` }} />
-                </div>
-              </>
-            )}
-            {milestone && milestone.label !== 'Summer starts' ? (
+        <SummerCountdown
+          target={(season.phase === 'before' ? saMidnight(season.start) : saMidnight(addDays(season.end, 1))).getTime()}
+          initialDays={season.phase === 'before' ? Math.max(0, season.daysUntil - 1) : season.daysLeft}
+          label={season.phase === 'before' ? 'Summer starts 1 December' : `Day ${season.day} of summer`}
+          unit={season.phase === 'before' ? 'days to go' : 'sunny days left'}
+          progress={season.phase === 'before' ? undefined : season.progress}
+          footer={
+            milestone && milestone.label !== 'Summer starts' ? (
               <p className="mt-3 text-sm text-white/90">
                 {milestone.days === 0 ? `Today: ${milestone.label} 🎉` : `${milestone.label} in ${milestone.days} day${milestone.days === 1 ? '' : 's'}`}
               </p>
-            ) : null}
-          </div>
-        </div>
+            ) : null
+          }
+        />
         </div>
         </Float>
       </section>
