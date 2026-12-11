@@ -129,6 +129,75 @@ export function eventJsonLd(e: EventRow): Record<string, unknown> {
   };
 }
 
+/**
+ * The site-wide link-preview card (src/app/opengraph-image.tsx). A page that sets its own
+ * openGraph or twitter fields replaces the inherited card, so those pages name it again.
+ */
+export const SITE_CARD = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'Somer: make this summer count. Events, places and summer challenges across South Africa.',
+};
+
+/** Somer's own Instagram account, linked from the Confess page. */
+export const SITE_INSTAGRAM = 'https://www.instagram.com/mysomer';
+
+/**
+ * schema.org WebSite + Organization for the homepage, so Google can show "Somer"
+ * as the site name and tell it apart from other "Somer"s.
+ * https://developers.google.com/search/docs/appearance/site-names
+ */
+export function siteJsonLd(): Record<string, unknown> {
+  const url = siteUrl() + '/';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${url}#website`,
+        name: SITE_NAME,
+        alternateName: ['mysomer', 'mysomer.co.za'],
+        url,
+        inLanguage: 'en-ZA',
+        publisher: { '@id': `${url}#organization` },
+      },
+      {
+        '@type': 'Organization',
+        '@id': `${url}#organization`,
+        name: SITE_NAME,
+        url,
+        logo: absoluteUrl('/apple-icon.png'),
+        sameAs: [SITE_INSTAGRAM],
+      },
+    ],
+  };
+}
+
+/** schema.org Place for a place page, from the fields we actually hold. */
+export function placeJsonLd(
+  p: Pick<PlaceRow, 'id' | 'name' | 'description' | 'address' | 'suburb' | 'city' | 'lat' | 'lng' | 'website' | 'phone' | 'image_url'>,
+): Record<string, unknown> {
+  const address = {
+    '@type': 'PostalAddress',
+    ...(p.address ? { streetAddress: p.address } : {}),
+    ...(p.city || p.suburb ? { addressLocality: p.city ?? p.suburb } : {}),
+    addressCountry: 'ZA',
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    name: p.name,
+    url: absoluteUrl(`/places/${p.id}`),
+    ...(p.description ? { description: clip(p.description, 5000) } : {}),
+    address,
+    geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+    ...(p.image_url ? { image: absoluteUrl(p.image_url) } : {}),
+    ...(p.phone ? { telephone: p.phone } : {}),
+    ...(p.website ? { sameAs: p.website } : {}),
+  };
+}
+
 /** This (or the coming) weekend, Friday to Sunday in South African time: "11–13 Dec" or "30 Jan – 1 Feb". */
 export function weekendLabel(now = new Date()): string {
   const sun = new Date(dateWindow('weekend', now).to.getTime() - 12 * 3_600_000);

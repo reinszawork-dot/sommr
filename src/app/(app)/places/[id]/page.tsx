@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SITE_NAME, placeDescription } from '@/server/seo';
+import { SITE_CARD, SITE_NAME, jsonLdHtml, placeDescription, placeJsonLd } from '@/server/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Map as MapIcon } from 'lucide-react';
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps<'/places/[id]'>): P
     title: place.name,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url, title: place.name, description },
-    twitter: { card: 'summary_large_image', title: place.name, description },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_ZA', url, title: place.name, description, images: [SITE_CARD] },
+    twitter: { card: 'summary_large_image', title: place.name, description, images: [SITE_CARD] },
   };
 }
 
@@ -35,12 +35,16 @@ export default async function PlacePage({ params }: PageProps<'/places/[id]'>) {
   const cat = categoryLite(categories.get(place.category_slug));
   return (
     <Page>
+      {place.status === 'published' ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(placeJsonLd(place)) }} />
+      ) : null}
       <Link href="/explore" transitionTypes={['nav-back']} className="group mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
         <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> Explore
       </Link>
       <div className="stagger grid gap-8 lg:grid-cols-[1fr_1.1fr]" style={{ ['--stagger' as string]: '120ms' }}>
         <div className="card p-6 sm:p-8">
           <PlaceDetail
+            headingLevel="h1"
             category={cat}
             place={{
               id: place.id,

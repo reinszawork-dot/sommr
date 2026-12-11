@@ -52,12 +52,16 @@ export function PlaceDetail({
   category,
   onBack,
   onChange,
+  headingLevel = 'h2',
 }: {
   place: PlaceDetailData;
   category?: CategoryLite;
   onBack?: () => void;
   onChange?: (patch: Partial<PlaceDetailData>) => void;
+  /** h1 on the place's own page (its main heading); h2 inside the Explore map panel. */
+  headingLevel?: 'h1' | 'h2';
 }) {
+  const Heading = headingLevel;
   const toast = useToast();
   const askToJoin = useSignUpPrompt();
   const [saved, setSaved] = useState(place.saved);
@@ -105,7 +109,7 @@ export function PlaceDetail({
           </span>
         ) : null}
       </div>
-      <h2 className="display mt-3 text-[2.1rem]">{place.name}</h2>
+      <Heading className="display mt-3 text-[2.1rem]">{place.name}</Heading>
       {place.address || place.suburb ? <p className="mt-1 text-sm text-ink-3">{place.address ?? place.suburb}</p> : null}
       {place.featuredNote ? <p className="mt-3 rounded-2xl bg-sun-soft/70 px-4 py-3 text-sm text-ink-2">{place.featuredNote}</p> : null}
       {place.description ? <p className="prose-sommr mt-3 text-[0.95rem]">{place.description}</p> : null}
