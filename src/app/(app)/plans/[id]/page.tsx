@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
-import { Page } from '@/components/shell/AppShell';
 import { PlanView } from '@/components/plans/PlanView';
-import { nearestCity } from '@/lib/cities';
 import { planSummary, planSun } from '@/lib/plans';
-import { dateKey, formatDayNumber, formatMonthShort, formatWeekday, saMidnight } from '@/lib/time';
+import { SA_TZ, saMidnight } from '@/lib/time';
 import { optionalUser } from '@/server/auth';
 import { SITE_NAME, absoluteUrl } from '@/server/seo';
 import { getCategories } from '@/server/services/categories';
@@ -28,52 +24,40 @@ export async function generateMetadata({ params }: PageProps<'/plans/[id]'>): Pr
   };
 }
 
-export default async function PlanPage({ params }: PageProps<'/plans/[id]'>) {
-  const { id } = await params;
-  const [plan, user, categories] = await Promise.all([getPlan(id), optionalUser(), getCategories('place')]);
+export default async function PlanPage({ params, searchParams }: PageProps<'/plans/[id]'>) {
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
+  const [plan, user, categories] = await Promise.all([getPlan(id), optionalUser(), getCategories()]);
   if (!plan) notFound();
   const isOwner = user?.id === plan.user_id;
   const isMember = !!user && plan.members.some((m) => m.user_id === user.id);
   const first = plan.stops.find((s) => s.lat != null && s.lng != null);
   const loc = userLocation(user);
-  const anchor = first ? { lat: first.lat!, lng: first.lng! } : { lat: loc.lat, lng: loc.lng };
-  const anchorLabel = first ? nearestCity(anchor.lat, anchor.lng).city.name : user ? 'you' : loc.city.name;
-  const day = plan.plan_date ?? dateKey();
-  const d = plan.plan_date ? saMidnight(plan.plan_date) : null;
+  // A new empty plan opens on the part of the map it was started from.
+  const from = { lat: Number(sp.lat), lng: Number(sp.lng) };
+  const started = from.lat < -20 && from.lat > -36 && from.lng > 15 && from.lng < 34;
+  const anchor = first ? { lat: first.lat!, lng: first.lng! } : started ? from : { lat: loc.lat, lng: loc.lng };
+  const noon = plan.plan_date ? new Date(saMidnight(plan.plan_date).getTime() + 12 * 3_600_000) : null;
+  const lite = (c: (typeof categories)[number]) => ({ slug: c.slug, label: c.label, icon: c.icon, color: c.color });
 
   return (
-    <Page>
-      {user ? (
-        <Link href="/plans" transitionTypes={['nav-back']} className="group mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
-          <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> Day plans
-        </Link>
-      ) : null}
-      <PlanView
-        plan={{
-          id: plan.id,
-          title: plan.title,
-          date: plan.plan_date,
-          dateParts: d ? { weekday: formatWeekday(new Date(d.getTime() + 12 * 3_600_000)), day: formatDayNumber(new Date(d.getTime() + 12 * 3_600_000)), month: formatMonthShort(new Date(d.getTime() + 12 * 3_600_000)) } : null,
-          ownerName: plan.owner_name,
-          stops: plan.stops.map((s) => ({
-            id: s.id,
-            start_time: s.start_time,
-            kind: s.kind,
-            title: s.title,
-            place_id: s.place_id,
-            place_name: s.place_name,
-            lat: s.lat,
-            lng: s.lng,
-          })),
-          members: plan.members,
-        }}
-        viewer={{ signedIn: !!user, isOwner, isMember }}
-        categories={categories.filter((c) => c.event_categories.length === 0).map((c) => ({ slug: c.slug, label: c.label, icon: c.icon, color: c.color }))}
-        sun={planSun(day, anchor.lat, anchor.lng)}
-        shareUrl={absoluteUrl(`/plans/${plan.id}`)}
-        anchor={anchor}
-        anchorLabel={anchorLabel}
-      />
-    </Page>
+    <PlanView
+      key={plan.id}
+      plan={{
+        id: plan.id,
+        title: plan.title,
+        date: plan.plan_date,
+        dayLabel: noon ? new Intl.DateTimeFormat('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', timeZone: SA_TZ }).format(noon).replace(',', '') : null,
+        ownerName: plan.owner_name,
+        maxLeg: plan.max_leg_minutes,
+        stops: plan.stops,
+        members: plan.members,
+      }}
+      viewer={{ signedIn: !!user, isOwner, isMember }}
+      categories={categories.map(lite)}
+      kinds={categories.filter((c) => c.kind === 'place' && c.event_categories.length === 0).map(lite)}
+      sun={plan.plan_date ? planSun(plan.plan_date, anchor.lat, anchor.lng) : null}
+      shareUrl={absoluteUrl(`/plans/${plan.id}`)}
+      anchor={anchor}
+    />
   );
 }

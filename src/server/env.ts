@@ -42,6 +42,8 @@ export const env = {
   NOMINATIM_URL: str('NOMINATIM_URL') || 'https://nominatim.openstreetmap.org',
   /** Optional contact address for the OSM Nominatim usage policy. */
   NOMINATIM_EMAIL: str('NOMINATIM_EMAIL'),
+  /** Road routes between plan stops when there's no Geoapify key (OpenStreetMap's public OSRM server). */
+  ROUTING_URL: str('ROUTING_URL') || 'https://routing.openstreetmap.de',
   WEATHER_URL: str('WEATHER_URL') || 'https://api.open-meteo.com/v1/forecast',
 
   // Photo storage: 'database' (default, zero config) or 'supabase'

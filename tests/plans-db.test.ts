@@ -55,6 +55,21 @@ beforeAll(async () => {
   }
 });
 
+const input = (s: Partial<import('@/server/services/plans').StopInput>) => ({
+  id: crypto.randomUUID(),
+  time: null,
+  kind: null,
+  title: 'Stop',
+  placeId: null,
+  eventId: null,
+  lat: null,
+  lng: null,
+  locked: false,
+  stay: null,
+  note: null,
+  ...s,
+});
+
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('map colours migration', () => {
@@ -71,9 +86,11 @@ describe('day plans', () => {
 
   it('builds a plan with timed stops, in time order', async () => {
     planId = await plans.createPlan(owner, { title: 'Saturday in Muizenberg', planDate: '2026-12-12' });
-    await plans.addStop(planId, owner, { time: '16:00', kind: 'bars', title: 'A cold one', placeId: place.bars });
-    await plans.addStop(planId, owner, { time: '08:30', kind: 'coffee', title: 'Coffee', placeId: place.coffee });
-    await plans.addStop(planId, owner, { time: null, kind: null, title: 'Braai at Thandi’s', placeId: null });
+    await plans.saveStops(planId, owner, [
+      input({ time: '16:00', title: 'A cold one', placeId: place.bars }),
+      input({ time: '08:30', title: 'Coffee', placeId: place.coffee, locked: true, stay: 45, note: 'Bring cash' }),
+      input({ title: 'Braai at Thandi’s' }),
+    ]);
     const p = (await plans.getPlan(planId))!;
     expect(p.stops.map((s) => s.title)).toEqual(['Coffee', 'A cold one', 'Braai at Thandi’s']);
     expect(p.stops[0].place_name).toBe('Test Café');
@@ -81,8 +98,57 @@ describe('day plans', () => {
   });
 
   it('only lets the owner change it', async () => {
-    await expect(plans.addStop(planId, friend, { time: null, kind: null, title: 'x', placeId: null })).rejects.toThrow(/Only the person/);
-    await expect(plans.addStop(planId, owner, { time: '25:00', kind: null, title: 'x', placeId: null })).rejects.toThrow(/time/);
+    await expect(plans.saveStops(planId, friend, [])).rejects.toThrow(/Only the person/);
+    await expect(plans.reshufflePlan(planId, friend, { lat: -34.1, lng: 18.4 })).rejects.toThrow(/Only the person/);
+    await expect(plans.addToPlan(planId, friend, { placeId: place.scenic }, 0)).rejects.toThrow(/Only the person/);
+    await expect(plans.saveStops(planId, owner, [input({ time: '25:00' })])).rejects.toThrow(/time/);
+    expect((await plans.getPlan(planId))!.stops).toHaveLength(3);
+  });
+
+  it('can’t change a stop in someone else’s plan by using its id', async () => {
+    const mine = await plans.createPlan(friend, { title: 'Mine', planDate: null });
+    const stolen = (await plans.getPlan(planId))!.stops[0].id;
+    await expect(plans.saveStops(mine, friend, [input({ id: stolen, title: 'Hacked' })])).rejects.toThrow(/didn’t save/);
+    expect((await plans.getPlan(planId))!.stops[0].title).toBe('Coffee');
+    await plans.deletePlan(mine, friend);
+  });
+
+  it('reads places from our own data and keeps dropped pins in South Africa', async () => {
+    const id = await plans.createPlan(owner, { title: 'Pins', planDate: null });
+    await plans.saveStops(id, owner, [input({ title: 'Our spot', lat: -34.1, lng: 18.45 }), input({ title: 'Café', placeId: place.coffee, lat: 0, lng: 0 })]);
+    const [pin, cafe] = (await plans.getPlan(id))!.stops;
+    expect([pin.lat, pin.lng, pin.place_name]).toEqual([-34.1, 18.45, null]);
+    expect([cafe.lat, cafe.lng, cafe.kind]).toEqual([-34.105, 18.47, 'coffee']);
+    await expect(plans.saveStops(id, owner, [input({ lat: 51.5, lng: -0.1 })])).rejects.toThrow(/South Africa/);
+    await expect(plans.saveStops(id, owner, [input({ placeId: crypto.randomUUID() })])).rejects.toThrow(/isn’t available/);
+    await plans.deletePlan(id, owner);
+  });
+
+  it('keeps a stop whose place was taken down since', async () => {
+    const gone = await db.one<{ id: string }>(db.sql`
+      insert into places (source, name, category_slug, lat, lng, status) values ('admin', 'Closing Soon', 'wine', -34.1, 18.46, 'published') returning id`);
+    const id = await plans.createPlan(owner, { title: 'Old favourite', planDate: null });
+    const s = input({ title: 'Wine', placeId: gone.id });
+    await plans.saveStops(id, owner, [s]);
+    await db.query(db.sql`update places set status = 'hidden' where id = ${gone.id}`);
+    await plans.saveStops(id, owner, [{ ...s, time: '11:00' }]);
+    expect((await plans.getPlan(id))!.stops[0]).toMatchObject({ place_name: 'Closing Soon', start_time: '11:00' });
+    await plans.deletePlan(id, owner);
+  });
+
+  it('adds a place where it was asked for and an event at its own time', async () => {
+    const id = await plans.createPlan(owner, { title: 'Add to me', planDate: '2099-12-12' });
+    await plans.saveStops(id, owner, [input({ time: '08:30', title: 'Coffee', placeId: place.coffee }), input({ time: '17:00', title: 'Beer', placeId: place.bars })]);
+    await plans.addToPlan(id, owner, { placeId: place.scenic }, 1);
+    const e = await db.one<{ id: string }>(db.sql`
+      insert into events (source, title, category_slug, starts_at, venue_name, city_slug, lat, lng, status)
+      values ('admin', 'Test gig', 'music', '2099-12-12T14:00:00+02:00', 'Test Hall', 'cape-town', -34.1, 18.45, 'published') returning id`);
+    await plans.addToPlan(id, owner, { eventId: e.id }, 0);
+    const stops = (await plans.getPlan(id))!.stops;
+    expect(stops.map((s) => s.title)).toEqual(['Coffee', 'Test Lookout', 'Test gig', 'Beer']);
+    expect(stops[2]).toMatchObject({ start_time: '14:00', locked: true, place_name: 'Test Hall' });
+    await expect(plans.addToPlan(id, owner, { placeId: place.scenic }, 0)).rejects.toThrow(/already/);
+    await plans.deletePlan(id, owner);
   });
 
   it('lets friends say they’re in and copy it', async () => {
@@ -91,7 +157,9 @@ describe('day plans', () => {
     const listed = await plans.listPlans(friend);
     expect(listed.map((l) => [l.title, l.role])).toEqual([['Saturday in Muizenberg', 'member']]);
     const copy = await plans.copyPlan(planId, friend);
-    expect((await plans.getPlan(copy))!.stops).toHaveLength(3);
+    const copied = (await plans.getPlan(copy))!.stops;
+    expect(copied).toHaveLength(3);
+    expect(copied[0]).toMatchObject({ locked: true, stay_minutes: 45, note: 'Bring cash' });
     await plans.joinPlan(planId, friend, false);
     expect((await plans.getPlan(planId))!.members).toHaveLength(0);
   });
@@ -102,6 +170,30 @@ describe('day plans', () => {
     expect(p.title).toBe('Beach, braai, beer, sunset');
     expect(p.stops.map((s) => s.place_name)).toEqual(['Test Café', 'Test Picnic Site', 'Test Pub', 'Test Lookout']);
     expect(p.stops[3].start_time).toMatch(/^19:/);
+  });
+
+  it('reshuffles only the unlocked stops', async () => {
+    await db.query(db.sql`
+      insert into places (source, name, category_slug, lat, lng, status) values
+        ('admin', 'Other Café', 'coffee', -34.106, 18.471, 'published'), ('admin', 'Other Pub', 'bars', -34.127, 18.448, 'published')`);
+    const id = await plans.createPlan(owner, { title: 'Shuffle', planDate: null });
+    await plans.saveStops(id, owner, [
+      input({ time: '08:30', title: 'Test Café', placeId: place.coffee }),
+      input({ time: '16:00', title: 'A cold one', placeId: place.bars, locked: true }),
+      input({ time: '18:00', title: 'Our spot', lat: -34.12, lng: 18.45 }),
+    ]);
+    await plans.reshufflePlan(id, owner, { lat: -34.1, lng: 18.4 });
+    const stops = (await plans.getPlan(id))!.stops;
+    expect(stops.map((s) => s.place_name)).toEqual(['Other Café', 'Test Pub', null]);
+    expect(stops.map((s) => s.title)).toEqual(['Other Café', 'A cold one', 'Our spot']);
+  });
+
+  it('starts when asked and shifts the rest to fit', async () => {
+    const id = await plans.createPlanFromMood(owner, { mood: 'beach-day', planDate: '2026-12-12', near: { lat: -34.105, lng: 18.47 }, start: '11:30', maxLeg: 15 });
+    const p = (await plans.getPlan(id))!;
+    expect(p.max_leg_minutes).toBe(15);
+    expect(p.stops[0].start_time).toBe('11:30');
+    expect(p.stops[1].start_time! >= '12:15').toBe(true);
   });
 
   it('deletes with its stops', async () => {
