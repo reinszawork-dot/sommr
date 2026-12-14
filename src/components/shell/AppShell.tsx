@@ -4,7 +4,8 @@ import { Shield } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { WordReveal } from '@/components/motion/WordReveal';
 import { Logo } from '@/components/ui/Logo';
-import { SummerArt, type SummerArtName } from '@/components/ui/SummerArt';
+import { SummerArt } from '@/components/ui/SummerArt';
+import { SunsetScene } from '@/components/ui/SunsetScene';
 import { getCity } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import type { SessionUser } from '@/server/auth';
@@ -28,8 +29,8 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
         </Link>
         <SidebarNav />
         <div className="mt-auto space-y-3">
-          <div className="relative overflow-hidden rounded-[18px] bg-sun-soft px-4 py-3.5">
-            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-[#a86f00]" />
+          <div className="relative overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,var(--color-pink-soft),var(--color-sun-soft))] px-4 py-3.5">
+            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-pink-deep" />
             <p className="eyebrow relative">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
             <p className="relative mt-1 text-sm text-ink-2">
               {season.phase === 'before' ? (
@@ -43,8 +44,8 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
               )}
             </p>
             {season.phase === 'during' ? (
-              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white">
-                <div className="h-full rounded-full bg-sun" style={{ width: `${Math.round(season.progress * 100)}%` }} />
+              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
+                <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-pink),var(--color-sun))]" style={{ width: `${Math.round(season.progress * 100)}%` }} />
               </div>
             ) : null}
           </div>
@@ -115,38 +116,35 @@ export function PageHeader({
   title,
   children,
   actions,
-  art,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
-  /** A single-line summer drawing shown above the title. */
-  art?: SummerArtName;
 }) {
   return (
-    <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-10">
-      <div className="min-w-0">
-        {art ? <SummerArt name={art} size={40} stroke={1.6} className="mb-3 text-coral" /> : null}
+    <header className="sunset mb-8 px-5 pb-[132px] pt-7 sm:px-8 sm:pb-[150px] sm:pt-9 lg:mb-10 lg:px-10">
+      <SunsetScene />
+      <div className="min-w-0 sm:max-w-[64%]">
         {eyebrow ? (
-          <p className="eyebrow fade-in" style={{ animationDuration: '700ms' }}>
+          <p className="script fade-in text-[1.35rem] leading-tight text-ink sm:text-2xl" style={{ animationDuration: '700ms' }}>
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="display wave-under mt-2 w-fit text-[2.6rem] sm:text-5xl lg:text-[3.6rem]">
+        <h1 className="display display-sunset mt-2 text-[2.6rem] leading-[0.98] sm:text-5xl lg:text-[3.6rem]">
           <WordReveal>{title}</WordReveal>
         </h1>
         {children ? (
-          <div className="page-enter mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-3" style={{ animationDelay: '260ms' }}>
+          <div className="page-enter mt-4 max-w-2xl text-[1.02rem] font-medium leading-relaxed text-ink" style={{ animationDelay: '260ms' }}>
             {children}
           </div>
         ) : null}
+        {actions ? (
+          <div className="page-enter mt-5 flex flex-wrap gap-2" style={{ animationDelay: '340ms' }}>
+            {actions}
+          </div>
+        ) : null}
       </div>
-      {actions ? (
-        <div className="page-enter flex shrink-0 flex-wrap gap-2" style={{ animationDelay: '340ms' }}>
-          {actions}
-        </div>
-      ) : null}
     </header>
   );
 }
@@ -165,7 +163,7 @@ export function SectionHeader({ title, href, linkLabel = 'See all', children }: 
         ) : null}
       </div>
       {href ? (
-        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-sea-deep">
+        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-berry">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[var(--ease-soft)] group-hover:bg-[length:100%_1px]">
             {linkLabel}
           </span>

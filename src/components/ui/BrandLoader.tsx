@@ -16,16 +16,16 @@ export function BrandLoader({ label = 'Loading' }: { label?: string }) {
           </clipPath>
         </defs>
         <g clipPath="url(#bl-sea)">
-          <path className="bl-sun" d="M7.5 18.5a8.5 8.5 0 0 1 17 0Z" fill="#d9733b" />
+          <path className="bl-sun" d="M7.5 18.5a8.5 8.5 0 0 1 17 0Z" fill="#ff7a1a" />
         </g>
         <g clipPath="url(#bl-w1)">
         <g className="bl-wave">
-          <path d="M-10.7 22.6c1.9 0 1.9-1.3 3.8-1.3s1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3" stroke="#7aa3c8" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M-10.7 22.6c1.9 0 1.9-1.3 3.8-1.3s1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3" stroke="#6d1d55" strokeWidth="1.9" strokeLinecap="round" />
         </g>
         </g>
         <g clipPath="url(#bl-w2)">
         <g className="bl-wave bl-wave-2">
-          <path d="M-6.9 26.6c1.9 0 1.9-1.2 3.8-1.2s1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2" stroke="#7aa3c8" strokeOpacity=".55" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M-6.9 26.6c1.9 0 1.9-1.2 3.8-1.2s1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2" stroke="#ff4f8f" strokeOpacity="1" strokeWidth="1.9" strokeLinecap="round" />
         </g>
         </g>
       </svg>

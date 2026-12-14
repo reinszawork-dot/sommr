@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Schibsted_Grotesk } from 'next/font/google';
+import { Pacifico, Schibsted_Grotesk } from 'next/font/google';
 import { Suspense } from 'react';
 import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { MOTION_BOOT_SCRIPT, MotionEffects } from '@/components/motion/MotionEffects';
@@ -12,6 +12,8 @@ import './globals.css';
 
 // One variable font file for every weight: headings and body share Schibsted Grotesk.
 const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
+// Script for a few accent words on the sunset (the .script class); never body text.
+const pacifico = Pacifico({ subsets: ['latin'], weight: '400', variable: '--font-pacifico', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Somer — Make this summer count', template: '%s · Somer' },
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#fff6ec',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -42,7 +44,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The boot script adds data-motion before React hydrates, hence suppressHydrationWarning.
-    <html lang="en-ZA" className={schibsted.variable} suppressHydrationWarning>
+    <html lang="en-ZA" className={`${schibsted.variable} ${pacifico.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
       </head>

@@ -50,7 +50,7 @@ export function EventDateBlock({ event, size = 'md' }: { event: EventRow; size?:
   const label = small ? 'text-[0.68rem]' : 'text-[0.72rem]';
   const big = small ? 'text-[1.5rem]' : 'text-[2rem]';
   return (
-    <span className={`flex shrink-0 flex-col items-center justify-center text-center ${box}`} style={{ background: summerTone(event.id).bg }}>
+    <span className={`flex shrink-0 flex-col items-center justify-center bg-lemon text-center text-ink ${box}`}>
       {!b.multi ? (
         <>
           <span className={`${label} font-semibold text-ink-2`}>{b.weekday}</span>
@@ -121,9 +121,9 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
   const price = priceLabel(event);
   const city = getCity(event.city_slug);
   return (
-    <article data-tilt="3" data-tilt-glare="" className={`group relative flex flex-col rounded-md ${className}`}>
+    <article data-tilt="3" data-tilt-glare="" className={`card card-hover group relative flex flex-col p-2.5 ${className}`}>
       <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-sand">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-sand">
         {event.image_url ? (
           // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
           <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} tall />} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -133,10 +133,10 @@ export function EventCard({ event, category, className = '' }: { event: EventRow
         <div className="absolute right-3 top-3 z-10">
           <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
         </div>
-        {event.featured ? <span className="sticker absolute left-3 top-3 border-2 border-coral bg-white text-coral">Editor’s pick</span> : null}
+        {event.featured ? <span className="sticker absolute left-3 top-3 bg-pink text-ink">Editor’s pick</span> : null}
       </div>
       </ViewTransition>
-      <div className="flex flex-1 flex-col pt-3">
+      <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-3">
         <p className="mark text-[0.8rem]">{eventWhen(event)}</p>
         <h3 className="mt-1.5 line-clamp-2 text-[1.05rem] font-semibold leading-snug">
           <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">

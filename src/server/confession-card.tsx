@@ -17,7 +17,7 @@ export async function confessionCard({ body, city, number }: { body: string; cit
         </div>
         <Wordmark size={46} />
         <div style={{ display: 'flex', gap: 18, marginTop: 56, alignItems: 'center' }}>
-          <Sticker bg={C.coral} color={C.white} rotate={-4} size={34}>#SomerConfessions</Sticker>
+          <Sticker bg={C.pink} color={C.ink} rotate={-4} size={34}>#SomerConfessions</Sticker>
           {number ? <Sticker bg={C.seaDeep} color={C.white} rotate={3} size={34}>{`No. ${number}`}</Sticker> : null}
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -25,7 +25,7 @@ export async function confessionCard({ body, city, number }: { body: string; cit
           <div style={{ fontSize: size, fontWeight: 800, lineHeight: 1.15, letterSpacing: -size * 0.02, color: C.ink, display: 'flex', whiteSpace: 'pre-wrap' }}>{body}</div>
           {city ? (
             <div style={{ display: 'flex', marginTop: 40 }}>
-              <Sticker bg={C.leaf} color={C.white} rotate={-3} size={30}>{`Somewhere in ${city}`}</Sticker>
+              <Sticker bg={C.lemon} color={C.ink} rotate={-3} size={30}>{`Somewhere in ${city}`}</Sticker>
             </div>
           ) : null}
         </div>

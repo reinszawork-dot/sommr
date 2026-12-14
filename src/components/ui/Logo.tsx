@@ -1,29 +1,25 @@
-export function SunMark({ size = 28, className }: { size?: number; className?: string }) {
+import { RAYS, RAY_WIDTH, SUN_BANDS, WAVES, markColours } from '@/lib/brand';
+
+/** Somer's sunset mark (see src/lib/brand.ts), no background. Use tone="dark" on plum or on the sunset. */
+export function SunMark({ size = 28, className, tone = 'light' }: { size?: number; className?: string; tone?: 'light' | 'dark' }) {
+  const c = markColours(tone);
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <path d="M7.5 18.5a8.5 8.5 0 0 1 17 0Z" fill="#d9733b" />
-      <path
-        d="M4.5 22.6c1.9 0 1.9-1.3 3.8-1.3s1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3"
-        stroke="#7aa3c8"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8.3 26.6c1.9 0 1.9-1.2 3.8-1.2s1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2"
-        stroke="#7aa3c8"
-        strokeOpacity=".55"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
+      <path d={RAYS.join('')} stroke={c.rays} strokeWidth={RAY_WIDTH} strokeLinecap="round" />
+      {SUN_BANDS.map((b) => (
+        <path key={b.d} d={b.d} fill={b.fill} />
+      ))}
+      <path d={WAVES.front} stroke={c.front} strokeWidth="1.9" strokeLinecap="round" />
+      <path d={WAVES.back} stroke={c.back} strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function Logo({ className = '' }: { className?: string }) {
+export function Logo({ className = '', tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <SunMark />
-      <span className="text-[15px] font-semibold tracking-[0.22em] text-ink">SOMER</span>
+      <SunMark size={34} tone={tone} />
+      <span className={`text-[15px] font-extrabold tracking-[0.24em] ${tone === 'light' ? 'text-plum' : 'text-cream'}`}>SOMER</span>
     </span>
   );
 }

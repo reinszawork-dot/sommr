@@ -51,10 +51,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl bg-ink px-4 py-3 text-cream shadow-[var(--shadow-float)]"
             >
               {t.tone === 'error' ? (
-                <CircleAlert size={18} className="mt-0.5 shrink-0 text-[#f2a58b]" aria-hidden="true" />
+                <CircleAlert size={18} className="mt-0.5 shrink-0 text-[#ff9bbd]" aria-hidden="true" />
               ) : (
                 <m.span initial={{ scale: 0.4, rotate: -30 }} animate={{ scale: 1, rotate: 0, transition: { ...SPRING.snappy, delay: 0.08 } }} className="mt-0.5 shrink-0">
-                  <CircleCheck size={18} className="text-[#f2b98b]" aria-hidden="true" />
+                  <CircleCheck size={18} className="text-lemon" aria-hidden="true" />
                 </m.span>
               )}
               <div className="min-w-0 flex-1">

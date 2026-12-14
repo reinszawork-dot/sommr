@@ -137,7 +137,7 @@ export function SummerCountdown({
       </svg>
 
       <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-        <p className="sticker bg-lemon text-black">{label}</p>
+        <p className="sticker bg-lemon text-ink">{label}</p>
         <p className="mt-2 flex items-baseline gap-3">
           <span className="display text-[4.5rem] leading-none tabular-nums">
             <Digits value={days} pad={1} />
