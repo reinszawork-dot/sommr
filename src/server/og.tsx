@@ -30,14 +30,14 @@ export const C = {
   pinkSoft: '#ffe1ec',
   sun: '#ff7a1a',
   sunDeep: '#b23f08',
-  sunSoft: '#fff0c7',
-  sea: '#ff4f8f',
-  seaDeep: '#a8286e',
-  seaSoft: '#ffe1ec',
+  sunSoft: '#ffe7b8',
+  sea: '#2f7de1',
+  seaDeep: '#1f5fb8',
+  seaSoft: '#dcebff',
   leaf: '#ffd23f',
   leafSoft: '#ffeadb',
   coral: '#ff6b6b',
-  coralSoft: '#ffe2da',
+  coralSoft: '#ffe0cc',
   lemon: '#ffd23f',
   mark: '#ffd23f',
 };
@@ -46,7 +46,7 @@ export const C = {
 export const TONES = [
   { bg: C.pinkSoft, ink: C.pinkDeep, art: 'sun' },
   { bg: C.sunSoft, ink: C.sunDeep, art: 'umbrella' },
-  { bg: C.coralSoft, ink: C.berry, art: 'lolly' },
+  { bg: C.coralSoft, ink: C.seaDeep, art: 'lolly' },
   { bg: C.sand, ink: C.plum, art: 'palm' },
 ] as const;
 export function toneFor(key: string) {
@@ -204,7 +204,7 @@ const SUN = (() => {
   return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104">${paths}</svg>`);
 })();
 
-/** Water at the foot of the sunset: two cream wave lines over a pink-to-berry sea. */
+/** Water at the foot of the sunset: two cream wave lines over a blue sea. */
 const WATER = (() => {
   const wave = (y: number, x0: number, op: number) => {
     let d = `M${x0} ${y}`;
@@ -212,7 +212,7 @@ const WATER = (() => {
     return `<path d="${d}" stroke="${C.white}" stroke-opacity="${op}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   };
   return svgUrl(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" preserveAspectRatio="none"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2407f"/><stop offset="1" stop-color="${C.berry}"/></linearGradient></defs><rect width="1200" height="90" fill="url(#w)"/>${wave(26, -10, 0.55)}${wave(58, -30, 0.35)}</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" preserveAspectRatio="none"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sea}"/><stop offset="1" stop-color="#1a55a6"/></linearGradient></defs><rect width="1200" height="90" fill="url(#w)"/>${wave(26, -10, 0.55)}${wave(58, -30, 0.35)}</svg>`,
   );
 })();
 
@@ -229,7 +229,7 @@ function loadPalms() {
 export async function SunsetBackdrop({ sunX = 860, palmsAt = 'right' as 'right' | 'none' } = {}) {
   const palmSrc = palmsAt === 'none' ? null : await loadPalms();
   return (
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex', backgroundImage: 'linear-gradient(180deg, #ff4f8f 0%, #ff5a86 34%, #ff6b6b 58%, #ff8a3d 80%, #ffb547 100%)' }}>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex', backgroundImage: 'linear-gradient(180deg, #ff4f8f 0%, #ff6585 34%, #ff8560 58%, #ffa043 80%, #ffc65c 100%)' }}>
       <div style={{ position: 'absolute', left: sunX - 230, top: 210, width: 460, height: 460, borderRadius: 999, backgroundImage: 'radial-gradient(circle, rgba(255,210,63,0.55), rgba(255,210,63,0) 62%)', display: 'flex' }} />
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
       <img src={SUN} width={300} height={260} alt="" style={{ position: 'absolute', left: sunX - 150, top: 630 - 82 - 260 }} />

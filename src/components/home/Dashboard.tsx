@@ -167,7 +167,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
             <h2 className="display flex items-center gap-2 text-[1.9rem]">
               Your summer <SummerArt name="palm" size={30} stroke={1.6} className="text-pink-deep" />
             </h2>
-            <Link href="/challenges" className="text-sm font-medium text-berry hover:underline">
+            <Link href="/challenges" className="text-sm font-medium text-sea-deep hover:underline">
               Badges
             </Link>
           </div>

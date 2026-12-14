@@ -23,16 +23,15 @@
   --color-pink-soft: #ffe1ec;
   --color-sun: #ff7a1a;
   --color-sun-deep: #b23f08;
-  --color-sun-soft: #fff0c7;
-  /* The old "sea" names now carry berry and pink (links, focus, tints); real water is --color-water. */
-  --color-sea: #ff4f8f;
-  --color-sea-deep: #a8286e;
-  --color-sea-soft: #ffe1ec;
-  --color-water: #7aa3c8;
+  --color-sun-soft: #ffe7b8;
+  /* The blue sea: links, focus rings and cool tints. Pink stays the main colour. */
+  --color-sea: #2f7de1;
+  --color-sea-deep: #1f5fb8;
+  --color-sea-soft: #dcebff;
   --color-leaf: #12a594;
   --color-leaf-soft: #dcf3ee;
   --color-coral: #ff6b6b;
-  --color-coral-soft: #ffe2da;
+  --color-coral-soft: #ffe0cc;
   --color-lemon: #ffd23f;
   --color-mark: #ffd23f;
   --color-danger: #b4432f;
@@ -75,7 +74,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-berry);
+  outline: 2px solid var(--color-sea-deep);
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -98,12 +97,13 @@ body {
     text-shadow: 0.05em 0.06em 0 var(--color-plum);
     letter-spacing: -0.03em;
   }
-  /* Landing headline only: the retro script in deep pink, over the orange wave. */
+  /* Landing headline only: the retro script in deep pink with an orange and a blue shadow, over the blue wave. */
   .display.retro {
     color: var(--color-pink-deep);
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.02;
+    text-shadow: 0.035em 0.04em 0 #ffb02e, 0.07em 0.08em 0 var(--color-sea);
   }
   /* Script accent for a few words at most (eyebrows, stickers). Body text stays plain. */
   .script {
@@ -126,7 +126,7 @@ body {
     overflow: hidden;
     border-radius: 28px;
     color: var(--color-ink);
-    background: linear-gradient(180deg, #ff4f8f 0%, #ff5a86 34%, #ff6b6b 58%, #ff8a3d 80%, #ffb547 100%);
+    background: linear-gradient(180deg, #ff4f8f 0%, #ff6585 34%, #ff8560 58%, #ffa043 80%, #ffc65c 100%);
   }
   .sunset-water {
     position: absolute;
@@ -138,7 +138,7 @@ body {
         repeat-x 0 14px / 40px 14px,
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23fff6ec' stroke-opacity='.35' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
         repeat-x 20px 36px / 40px 14px,
-      linear-gradient(180deg, #e2407f, #a8286e);
+      linear-gradient(180deg, #2f7de1, #1a55a6);
   }
   /* Headlines are one colour and one style: no single highlighted word. */
   .display em {
@@ -186,15 +186,17 @@ body {
     rotate: -4deg;
   }
 
-  /* The wave from the logo, drawn as a divider. */
+  /* The waves from the logo, drawn as a divider: pink, orange and blue. */
   .wave-rule {
-    height: 14px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff4f8f' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-      repeat-x left center / 40px 14px;
+    height: 34px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff4f8f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 14px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff8a1f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 10px 10px / 40px 14px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 20px 20px / 40px 14px;
   }
   .wave-under {
     padding-bottom: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff7a1a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
       repeat-x left bottom / 34px 12px;
   }
 
@@ -208,6 +210,17 @@ body {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
     border-color: var(--color-line-strong);
+  }
+
+  /* Sign-up panel on the landing page: a pink sunset over the sea. The padding keeps words off the drawing. */
+  .sunset-sea {
+    background: #b3145a url('/art/sunset-sea.svg') right bottom / max(100%, 694px) auto no-repeat;
+    padding-bottom: 146px;
+  }
+  @media (min-width: 1280px) {
+    .sunset-sea {
+      padding-bottom: 104px;
+    }
   }
 
   .well {
@@ -426,8 +439,8 @@ body {
   .select:focus,
   .textarea:focus {
     outline: none;
-    border-color: var(--color-berry);
-    box-shadow: 0 0 0 4px rgb(255 79 143 / 0.2);
+    border-color: var(--color-sea-deep);
+    box-shadow: 0 0 0 4px rgb(47 125 225 / 0.2);
   }
   .input[aria-invalid='true'],
   .textarea[aria-invalid='true'] {
@@ -523,9 +536,9 @@ body {
   }
 
   .link {
-    color: var(--color-berry);
+    color: var(--color-sea-deep);
     text-decoration: underline;
-    text-decoration-color: rgb(168 40 110 / 0.35);
+    text-decoration-color: rgb(31 95 184 / 0.35);
     text-underline-offset: 3px;
     transition: text-decoration-color 160ms ease;
   }

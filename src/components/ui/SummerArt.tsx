@@ -73,7 +73,7 @@ export function SummerArt({
 export const SUMMER_TONES = [
   { bg: 'var(--color-pink-soft)', ink: 'var(--color-pink-deep)', art: 'sun' },
   { bg: 'var(--color-sun-soft)', ink: 'var(--color-sun-deep)', art: 'umbrella' },
-  { bg: 'var(--color-coral-soft)', ink: 'var(--color-berry)', art: 'lolly' },
+  { bg: 'var(--color-coral-soft)', ink: 'var(--color-sea-deep)', art: 'lolly' },
   { bg: 'var(--color-sand)', ink: 'var(--color-plum)', art: 'palm' },
 ] as const satisfies readonly { bg: string; ink: string; art: SummerArtName }[];
 

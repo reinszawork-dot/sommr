@@ -45,7 +45,7 @@ export function Recommendations({ interests, existing }: { interests: string[]; 
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
               <div>
-                <p className={`sticker ${["bg-lemon text-ink","bg-pink text-ink","bg-berry text-cream","bg-sun text-ink"][i % 4]}`}>{interest.label}</p>
+                <p className={`sticker ${["bg-lemon text-ink","bg-pink text-ink","bg-sea-deep text-cream","bg-sun text-ink"][i % 4]}`}>{interest.label}</p>
                 <h3 className="display mt-2 text-[1.55rem] leading-[1.05]">{s.title}</h3>
               </div>
               <button

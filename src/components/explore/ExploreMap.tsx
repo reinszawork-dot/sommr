@@ -384,7 +384,7 @@ export function ExploreMap({
         if (!map) return;
         const ml = await import('maplibre-gl');
         const el = document.createElement('div');
-        el.className = 'h-4 w-4 rounded-full border-[3px] border-cream bg-berry shadow-[0_0_0_6px_rgba(168,40,110,0.25)]';
+        el.className = 'h-4 w-4 rounded-full border-[3px] border-cream bg-sea-deep shadow-[0_0_0_6px_rgba(31,95,184,0.25)]';
         el.setAttribute('aria-label', 'You are here');
         userMarker.current?.remove();
         userMarker.current = new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);

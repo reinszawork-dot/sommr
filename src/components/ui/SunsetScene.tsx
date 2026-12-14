@@ -2,7 +2,7 @@ import { BRAND } from '@/lib/brand';
 
 /**
  * The sunset behind a .sunset panel: a soft glow, a striped retro sun setting into the
- * water, and two palm silhouettes. Decorative only. Place it as the first child of an
+ * water, Table Mountain on the horizon, and two palm silhouettes. Decorative only. Place it as the first child of an
  * element with the .sunset class; the panel's own content sits above it.
  */
 
@@ -27,7 +27,7 @@ function sunSlice(y1: number, y2: number): string {
 
 const SUN_PATHS = BANDS.map(([y1, y2, fill]) => ({ d: sunSlice(y1, y2), fill }));
 
-export function SunsetScene({ palms = true }: { palms?: boolean }) {
+export function SunsetScene({ mountain = true }: { mountain?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div className="breathe absolute bottom-6 right-[4%] h-[min(78vw,420px)] w-[min(78vw,420px)] translate-x-[8%] translate-y-[30%] rounded-full bg-[radial-gradient(circle,rgb(255_210_63/0.55),rgb(255_210_63/0)_62%)] sm:right-[10%]" />
@@ -36,10 +36,12 @@ export function SunsetScene({ palms = true }: { palms?: boolean }) {
           <path key={p.d} d={p.d} fill={p.fill} />
         ))}
       </svg>
-      {palms ? (
+      {mountain ? (
         // eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here
-        <img src="/art/palms.svg" alt="" width={470} height={520} className="absolute -right-6 bottom-[60px] h-[clamp(150px,34vw,330px)] w-auto sm:-right-2" />
+        <img src="/art/table-mountain.svg" alt="" width={590} height={96} className="absolute bottom-[62px] right-0 h-auto w-[min(62%,640px)]" />
       ) : null}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
+      <img src="/art/palms.svg" alt="" width={470} height={520} className="absolute -right-6 bottom-[60px] h-[clamp(150px,34vw,330px)] w-auto sm:-right-2" />
       <div className="sunset-water" />
     </div>
   );

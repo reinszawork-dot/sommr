@@ -13,7 +13,6 @@ export const BRAND = {
   coral: '#ff6b6b',
   sun: '#ff7a1a',
   lemon: '#ffd23f',
-  water: '#7aa3c8',
 } as const;
 
 /** The badge's colours stay the same on every background. */

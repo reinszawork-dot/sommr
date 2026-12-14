@@ -20,13 +20,13 @@ import { categoryLite } from '@/server/services/context';
 const shrikhand = Shrikhand({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
-  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-berry text-cream' },
+  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-sea-deep text-cream' },
   { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns from Stellenbosch to Ballito.', photo: 'durban-pier', sticker: 'bg-pink text-ink' },
   { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront', sticker: 'bg-sun text-ink' },
   { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-lemon text-ink' },
 ];
 
-const CHIP_TINTS = ['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sand'];
+const CHIP_TINTS = ['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sea-soft'];
 
 /** Hero mosaic, beside the Table Mountain drawing: real South African summer places, each named on a sticker. */
 const HERO: { photo: PhotoKey; place: string; sticker: string }[] = [
@@ -65,7 +65,7 @@ export function Welcome() {
               <picture>
                 <source media="(max-width: 639px)" srcSet="/art/cape-town-phone.svg" />
                 {/* eslint-disable-next-line @next/next/no-img-element -- an SVG, nothing for the image optimiser to do */}
-                <img src="/art/cape-town.svg" alt="Drawing of Table Mountain at a pink sunset, with a sailing boat and king proteas" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-bottom" />
+                <img src="/art/cape-town.svg" alt="Drawing of Table Mountain at a pink and orange sunset over a blue sea, with a sailing boat and king proteas" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-bottom" />
               </picture>
               <figcaption className="sticker absolute bottom-2.5 left-2.5 bg-lemon text-ink">
                 Table Mountain<span className="hidden sm:inline">, Cape Town</span>
@@ -90,7 +90,7 @@ export function Welcome() {
             <p className="page-enter inline-block bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-ink">
               {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
             </p>
-            <h1 className={`display wave-under retro ${shrikhand.className} mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]`}>
+            <h1 className={`display wave-under retro ${shrikhand.className} mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:max-w-none lg:text-[min(5.4rem,6.9vw)]`}>
               <WordReveal delay={380}>Make this summer count.</WordReveal>
             </h1>
             <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
@@ -155,7 +155,7 @@ export function Welcome() {
                 <div className="pt-4">
                   <p className={`sticker ${f.sticker}`}>{f.tag}</p>
                   <h3 className="display mt-3 text-[1.9rem]">
-                    <Link href={f.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-berry">
+                    <Link href={f.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-sea-deep">
                       {f.title}
                     </Link>
                   </h3>
@@ -168,12 +168,11 @@ export function Welcome() {
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
-          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[28px] bg-plum px-6 py-12 text-cream sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <SummerArt name="shades" size={220} stroke={1.1} className="pointer-events-none absolute -bottom-12 -right-8 text-pink/35" />
+          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[28px] sunset-sea px-6 pt-12 text-cream sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div className="relative">
               <SummerArt name="sun" className="mb-3 text-lemon" />
               <h2 className="display text-[2.6rem] sm:text-5xl"><WordReveal trigger="scroll">Real places. Real events. No filler.</WordReveal></h2>
-              <p className="mt-4 max-w-xl leading-relaxed text-cream/85">
+              <p className="mt-4 max-w-xl leading-relaxed text-cream">
                 Places come from OpenStreetMap, events from ticketing partners and our own team. If we can’t verify it, we don’t list it — and past events disappear on their own.
               </p>
             </div>

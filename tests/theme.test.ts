@@ -18,8 +18,12 @@ const PAIRS: [text: string, bg: string][] = [
   ['ink-3', 'cream'],
   ['ink-3', 'paper'],
   ['ink-3', 'sand'],
-  ['berry', 'cream'], // links
-  ['berry', 'sand'],
+  ['sea-deep', 'cream'], // links
+  ['sea-deep', 'paper'],
+  ['sea-deep', 'sand'],
+  ['sea-deep', 'sea-soft'],
+  ['ink', 'sea-soft'],
+  ['cream', 'sea-deep'],
   ['cream', 'pink-deep'], // primary buttons
   ['cream', 'berry'],
   ['cream', 'plum'],
@@ -31,7 +35,7 @@ const PAIRS: [text: string, bg: string][] = [
   ['ink', 'leaf'],
   ['sun-deep', 'cream'],
   ['sun-deep', 'sun-soft'],
-  ['berry', 'coral-soft'],
+  ['sea-deep', 'coral-soft'],
   ['danger', 'cream'],
 ];
 

@@ -56,7 +56,7 @@ export default async function ThisWeekendPage({ params }: PageProps<'/this-weeke
       {events.length ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventListJsonLd(`What’s on this weekend in ${city.name}`, events)) }} />
       ) : null}
-      <PageHeader eyebrow={<>This weekend · <mark className="mark">{label}</mark></>} title={`What’s on this weekend in ${city.name}`} actions={share}>
+      <PageHeader eyebrow={<>This weekend · <mark className="mark">{label}</mark></>} title={`What’s on this weekend in ${city.name}`} actions={share} mountain={city.slug === 'cape-town'}>
         {events.length
           ? `${events.length} ${events.length === 1 ? 'thing' : 'things'} to do from Friday evening to Sunday${free ? `, ${free} of them free` : ''}. Gigs, markets, festivals and summer parties, updated daily.`
           : 'Gigs, markets, festivals and summer parties, updated daily.'}

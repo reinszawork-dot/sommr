@@ -116,15 +116,18 @@ export function PageHeader({
   title,
   children,
   actions,
+  mountain = true,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
+  /** Table Mountain on the horizon. Turn it off on pages about another city. */
+  mountain?: boolean;
 }) {
   return (
     <header className="sunset mb-8 px-5 pb-[132px] pt-7 sm:px-8 sm:pb-[150px] sm:pt-9 lg:mb-10 lg:px-10">
-      <SunsetScene />
+      <SunsetScene mountain={mountain} />
       <div className="min-w-0 sm:max-w-[64%]">
         {eyebrow ? (
           <p className="script fade-in text-[1.35rem] leading-tight text-ink sm:text-2xl" style={{ animationDuration: '700ms' }}>
@@ -163,7 +166,7 @@ export function SectionHeader({ title, href, linkLabel = 'See all', children }: 
         ) : null}
       </div>
       {href ? (
-        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-berry">
+        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-sea-deep">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[var(--ease-soft)] group-hover:bg-[length:100%_1px]">
             {linkLabel}
           </span>
