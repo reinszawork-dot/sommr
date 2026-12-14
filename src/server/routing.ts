@@ -18,7 +18,12 @@ function osrmFetch(url: string): Promise<Response> {
   const run = osrmQueue.then(async () => {
     const started = Date.now();
     try {
-      return await fetch(url, { headers: { 'User-Agent': userAgent() }, signal: AbortSignal.timeout(6_000), cache: 'no-store' });
+      const get = () => fetch(url, { headers: { 'User-Agent': userAgent() }, signal: AbortSignal.timeout(6_000), cache: 'no-store' });
+      // It drops a connection now and then; a second try nearly always works.
+      return await get().catch(async () => {
+        await new Promise((r) => setTimeout(r, 1000));
+        return get();
+      });
     } finally {
       await new Promise((r) => setTimeout(r, Math.max(0, 1000 - (Date.now() - started))));
     }
