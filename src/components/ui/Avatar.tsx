@@ -1,4 +1,4 @@
-const TONES = ['#d61f69', '#a8286e', '#6d1d55', '#b23f08', '#8a4470', '#c0365f'];
+const TONES = ['#d61f69', '#a8286e', '#1f5fb8', '#b23f08', '#8a4470', '#c0365f'];
 
 export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
   const initials = name

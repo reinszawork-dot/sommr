@@ -14,6 +14,7 @@ export default async function MySummerLayout({ children }: { children: React.Rea
   return (
     <Page>
       <PageHeader
+        scene="beach-huts"
         eyebrow="My Summer"
         title={
           <>
