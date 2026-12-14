@@ -1,7 +1,8 @@
 /**
- * Bundled summer photography, served from /public/photos. Most images are from
+ * Bundled summer photography, served from /public/photos. All images are from
  * Unsplash (https://unsplash.com) under the Unsplash License, which allows free
- * commercial use; the rest are Wikimedia Commons / rawpixel, credited in PHOTO_CREDITS.
+ * commercial use.
+ * camps-bay-palm, twelve-apostles and umhlanga-pier have a pink to orange wash baked in.
  * `place` is set only where the photo verifiably shows that place.
  */
 export const PHOTOS = {
@@ -29,27 +30,19 @@ export const PHOTOS = {
   surf: { src: '/photos/surf.jpg', alt: 'A surfer riding inside a turquoise wave', place: null, w: 1600, h: 1067, unsplash: '1502680390469-be75c86b636f' },
   'waves-aerial': { src: '/photos/waves-aerial.jpg', alt: 'Waves washing onto white sand, seen from above', place: null, w: 1600, h: 899, unsplash: '1505228395891-9a51e7e86bf6' },
   'park-friends': { src: '/photos/park-friends.jpg', alt: 'Friends laughing together on the grass in a park', place: null, w: 1600, h: 1067, unsplash: '1526976668912-1a811878dd37' },
-  'chapmans-peak': { src: '/photos/chapmans-peak.jpg', alt: 'Chapman’s Peak Drive above the ocean, looking towards Hout Bay', place: 'Chapman’s Peak, Cape Town', w: 1280, h: 960, unsplash: null },
-  'blouberg-table-mountain': { src: '/photos/blouberg-table-mountain.jpg', alt: 'Table Mountain across the bay from the beach at Bloubergstrand', place: 'Bloubergstrand, Cape Town', w: 1600, h: 1047, unsplash: null },
-  'storms-river': { src: '/photos/storms-river.jpg', alt: 'The forested gorge at Storms River Mouth', place: 'Tsitsikamma, Garden Route', w: 1280, h: 853, unsplash: null },
-  'mac-mac-falls': { src: '/photos/mac-mac-falls.jpg', alt: 'Mac Mac Falls dropping into a green forested gorge', place: 'Mac Mac Falls, Mpumalanga', w: 1280, h: 853, unsplash: null },
-  'bush-elephants': { src: '/photos/bush-elephants.jpg', alt: 'A family of elephants at a waterhole in the bush', place: null, w: 1024, h: 703, unsplash: null },
-  drakensberg: { src: '/photos/drakensberg.jpg', alt: 'Green hills, a dam and red canoes below the mountains', place: null, w: 1024, h: 683, unsplash: null },
+  'blouberg-sunset': { src: '/photos/blouberg-sunset.jpg', alt: 'Lion’s Head and rolling cloud above a golden beach at sunset', place: 'Bloubergstrand, Cape Town', w: 1600, h: 1066, unsplash: '1704972841788-86fac20fc87e' },
+  'blouberg-fire-sky': { src: '/photos/blouberg-fire-sky.jpg', alt: 'Orange clouds lit up over a wide beach at sunset', place: 'Bloubergstrand, Cape Town', w: 1080, h: 1440, unsplash: '1704972841503-b7092fb574f1' },
+  'camps-bay-red-sky': { src: '/photos/camps-bay-red-sky.jpg', alt: 'Two people on the rocks under a pink and orange sky', place: 'Camps Bay, Cape Town', w: 1080, h: 1620, unsplash: '1565382658232-906cd73b0fbf' },
+  'camps-bay-palm': { src: '/photos/camps-bay-palm.jpg', alt: 'A tall palm tree above the beach at sunset', place: 'Camps Bay, Cape Town', w: 1080, h: 1620, unsplash: '1629215815713-29b11402b610' },
+  'twelve-apostles': { src: '/photos/twelve-apostles.jpg', alt: 'The Twelve Apostles glowing pink above Camps Bay', place: 'Camps Bay, Cape Town', w: 1600, h: 1200, unsplash: '1791824512483-59d293a89713' },
+  'umhlanga-pier': { src: '/photos/umhlanga-pier.jpg', alt: 'Sunrise over the sea beside the Whalebone Pier', place: 'Umhlanga, Durban', w: 1600, h: 1045, unsplash: '1492075335477-10adf278f443' },
 } as const;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
-/** Attribution for photos whose licence asks for it. */
-export const PHOTO_CREDITS: Partial<Record<PhotoKey, string>> = {
-  'blouberg-table-mountain': 'Danie van der Merwe, CC BY 2.0',
-  'storms-river': 'Anagoria, CC BY 3.0',
-  'mac-mac-falls': 'Malcolmkjohn, CC BY 4.0',
-};
-
-/** South African scenes for the home countdown card: a different one on each visit. */
+/** South African sunsets for the home countdown card: a different one on each visit. */
 export const COUNTDOWN_SCENES: PhotoKey[] = [
-  'camps-bay', 'cape-town', 'chapmans-peak', 'blouberg-table-mountain', 'boulders-penguins',
-  'storms-river', 'mac-mac-falls', 'blyde-canyon', 'bush-elephants', 'drakensberg',
+  'blouberg-sunset', 'blouberg-fire-sky', 'camps-bay-red-sky', 'camps-bay-palm', 'twelve-apostles', 'umhlanga-pier',
 ];
 
 /** Photo used for each Explore / What's On category in recommendation cards. */

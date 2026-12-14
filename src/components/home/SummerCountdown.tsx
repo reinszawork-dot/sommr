@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Photo } from '@/components/ui/Photo';
 import { saParts } from '@/lib/time';
-import { PHOTO_CREDITS, PHOTOS, type PhotoKey } from '@/lib/photos';
+import { PHOTOS, type PhotoKey } from '@/lib/photos';
 
 /**
  * The home summer countdown: a live Camps Bay scene whose light follows the
@@ -126,7 +126,7 @@ export function SummerCountdown({
           <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s` }} />
         ))}
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/5" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/55 to-transparent" />
       <svg className="cd-waves absolute inset-x-0 bottom-0 h-16 w-full" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
         <g className="cd-wave cd-wave-back">
           <path d={wave(22, 8, 50)} />
@@ -168,9 +168,9 @@ export function SummerCountdown({
         ) : null}
         {footer}
       </div>
-      {PHOTOS[scene].place || PHOTO_CREDITS[scene] ? (
-        <p className="absolute left-3 top-3 max-w-[70%] truncate text-[0.65rem] text-white/80 [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]">
-          {[PHOTOS[scene].place, PHOTO_CREDITS[scene] && `Photo: ${PHOTO_CREDITS[scene]}`].filter(Boolean).join(' · ')}
+      {PHOTOS[scene].place ? (
+        <p className="absolute left-3 top-3 max-w-[70%] truncate rounded-full bg-ink/65 px-2.5 py-1 text-[0.65rem] text-white">
+          {PHOTOS[scene].place}
         </p>
       ) : null}
     </div>
