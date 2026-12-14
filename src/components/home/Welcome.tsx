@@ -31,7 +31,7 @@ const CHIP_TINTS = ['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sea-
 /** Hero mosaic, beside the Table Mountain drawing: real South African summer places, each named on a sticker. */
 const HERO: { photo: PhotoKey; place: string; sticker: string }[] = [
   { photo: 'twelve-apostles', place: 'Camps Bay', sticker: 'bg-pink text-ink rotate-3' },
-  { photo: 'blouberg-fire-sky', place: 'Bloubergstrand', sticker: 'bg-plum text-cream -rotate-2' },
+  { photo: 'blouberg-fire-sky', place: 'Bloubergstrand', sticker: 'bg-sea-deep text-cream -rotate-2' },
 ];
 
 export function Welcome() {

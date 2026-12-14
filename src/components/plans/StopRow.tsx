@@ -102,7 +102,7 @@ export function StopRow({
               aria-pressed={s.locked}
               aria-label={`Lock ${name}`}
               title={s.locked ? 'Locked: keeps its time and place' : 'Lock its time and place'}
-              className={`grid h-10 w-10 place-items-center rounded-full transition-colors ${s.locked ? 'bg-plum text-cream' : 'text-plum hover:bg-sand'}`}
+              className={`grid h-10 w-10 place-items-center rounded-full transition-colors ${s.locked ? 'bg-sea-deep text-cream' : 'text-plum hover:bg-sand'}`}
             >
               {s.locked ? <Lock size={17} aria-hidden="true" /> : <LockOpen size={17} aria-hidden="true" />}
             </button>

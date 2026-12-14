@@ -23,6 +23,7 @@ export default async function PlansPage() {
   return (
     <Page>
       <PageHeader
+        scene="road-trip"
         eyebrow="Plans"
         title="Plan a day"
         actions={

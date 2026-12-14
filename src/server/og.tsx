@@ -259,7 +259,7 @@ export async function SiteCard({ photo }: { photo?: string | null }) {
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
           <Sticker bg={C.white} color={C.plum} rotate={-4}>What’s on</Sticker>
           <Sticker bg={C.lemon} color={C.ink} rotate={3}>Beaches & braais</Sticker>
-          <Sticker bg={C.plum} color={C.white} rotate={-2}>Challenges</Sticker>
+          <Sticker bg={C.seaDeep} color={C.white} rotate={-2}>Challenges</Sticker>
         </div>
       </div>
       <div style={{ width: 400, height: 630, display: 'flex', position: 'relative', padding: '40px 40px 110px 0' }}>

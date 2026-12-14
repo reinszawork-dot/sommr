@@ -26,7 +26,7 @@ export default async function NewPlanPage({ searchParams }: PageProps<'/plans/ne
       <Link href="/plans" transitionTypes={['nav-back']} className="group mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
         <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> Day plans
       </Link>
-      <PageHeader eyebrow="Where to?" title="Plan a day" mountain={city.slug === 'cape-town'} />
+      <PageHeader eyebrow="Where to?" title="Plan a day" scene="road-trip" />
       <NewPlanForm date={nextSaturday()} lat={at.lat} lng={at.lng} mood={mood} near={city.name} />
     </Page>
   );

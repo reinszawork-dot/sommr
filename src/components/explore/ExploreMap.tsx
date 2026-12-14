@@ -11,6 +11,7 @@ import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 import { inkOn } from '@/lib/colors';
 import { MOODS, type Mood } from '@/lib/moods';
 import { distanceLabel } from '@/components/places/PlaceCard';
+import { SunsetScene } from '@/components/ui/SunsetScene';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
@@ -137,7 +138,7 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#6d1d55',
+            'circle-color': '#d61f69',
             'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 40, 24],
             'circle-stroke-width': 3,
             'circle-stroke-color': '#fff6ec',
@@ -585,7 +586,10 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <h1 className="display text-5xl">Explore</h1>
+                <div className="sunset flex h-[112px] items-start rounded-[20px] px-4 pt-3.5">
+                  <SunsetScene scene="lighthouse" />
+                  <h1 className="display display-sunset text-[2.6rem]">Explore</h1>
+                </div>
                 <LocationSearch onPick={flyTo} />
                 {chips}
               </div>
@@ -706,7 +710,7 @@ export function ExploreMap({
         <Link
           href={planHref}
           onClick={planDay}
-          className="absolute bottom-[132px] left-3 z-10 flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-[0.95rem] font-bold text-paper shadow-[0_12px_26px_-12px_rgba(0,0,0,0.6)] transition-transform active:scale-95 lg:bottom-8 lg:left-4"
+          className="absolute bottom-[132px] left-3 z-10 flex h-12 items-center gap-2 rounded-full bg-pink-deep px-5 text-[0.95rem] font-bold text-cream shadow-[0_12px_26px_-12px_rgba(0,0,0,0.6)] transition-transform active:scale-95 lg:bottom-8 lg:left-4"
         >
           <Route size={18} aria-hidden="true" />
           Plan a day here

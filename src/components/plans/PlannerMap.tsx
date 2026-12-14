@@ -118,7 +118,7 @@ export function PlannerMap({
           type: 'circle',
           source: 'places',
           filter: ['has', 'point_count'],
-          paint: { 'circle-color': '#6d1d55', 'circle-radius': ['step', ['get', 'point_count'], 13, 10, 16, 40, 20], 'circle-stroke-width': 2.5, 'circle-stroke-color': '#fff6ec' },
+          paint: { 'circle-color': '#d61f69', 'circle-radius': ['step', ['get', 'point_count'], 13, 10, 16, 40, 20], 'circle-stroke-width': 2.5, 'circle-stroke-color': '#fff6ec' },
         });
         map.addLayer({
           id: 'cluster-count',
@@ -363,7 +363,7 @@ export function PlannerMap({
   }, [ready, picked]);
 
   const chip = (value: string, label: string, icon: React.ReactNode) => (
-    <button key={value} type="button" className="chip shrink-0 !border-plum/30 !bg-paper shadow-[var(--shadow-card)] aria-pressed:!bg-plum" aria-pressed={show === value} onClick={() => setShow(show === value ? '' : value)}>
+    <button key={value} type="button" className="chip shrink-0 !border-plum/30 !bg-paper shadow-[var(--shadow-card)] aria-pressed:!bg-sea-deep" aria-pressed={show === value} onClick={() => setShow(show === value ? '' : value)}>
       {icon}
       {label}
     </button>

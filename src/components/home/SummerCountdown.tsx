@@ -126,7 +126,6 @@ export function SummerCountdown({
           <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s` }} />
         ))}
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/55 to-transparent" />
       <svg className="cd-waves absolute inset-x-0 bottom-0 h-16 w-full" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
         <g className="cd-wave cd-wave-back">
           <path d={wave(22, 8, 50)} />
@@ -136,7 +135,8 @@ export function SummerCountdown({
         </g>
       </svg>
 
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+      {/* The shade sits behind the words only, so the rest of the photo keeps its own colours. */}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/50 to-transparent p-6 pt-16 text-white">
         <p className="sticker bg-lemon text-ink">{label}</p>
         <p className="mt-2 flex items-baseline gap-3">
           <span className="display text-[4.5rem] leading-none tabular-nums">

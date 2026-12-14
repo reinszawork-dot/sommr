@@ -72,7 +72,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
     <Page>
       <PageHeader
         eyebrow="What’s On?"
-        mountain={city === 'all' || city === 'cape-town'}
+        scene="festival"
         title={
           <>
             What’s on in <em>{cityName}</em>

@@ -4,8 +4,7 @@ import { Shield } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { WordReveal } from '@/components/motion/WordReveal';
 import { Logo } from '@/components/ui/Logo';
-import { SummerArt } from '@/components/ui/SummerArt';
-import { SunsetScene } from '@/components/ui/SunsetScene';
+import { SunsetScene, type Scene } from '@/components/ui/SunsetScene';
 import { getCity } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import type { SessionUser } from '@/server/auth';
@@ -29,9 +28,12 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
         </Link>
         <SidebarNav />
         <div className="mt-auto space-y-3">
-          <div className="relative overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,var(--color-pink-soft),var(--color-sun-soft))] px-4 py-3.5">
-            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-pink-deep" />
-            <p className="eyebrow relative">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
+          <div className="summer-glass px-4 py-3.5">
+            <svg viewBox="0 0 48 48" width={50} height={50} className="summer-glass-sun" aria-hidden="true">
+              <path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.150 9.150l4.250 4.250M34.600 34.600l4.250 4.250M9.150 38.850l4.250-4.250M34.600 13.400l4.250-4.250" />
+              <circle cx="24" cy="24" r="9.5" />
+            </svg>
+            <p className="eyebrow relative !text-ink-2">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
             <p className="relative mt-1 text-sm text-ink-2">
               {season.phase === 'before' ? (
                 <>
@@ -44,7 +46,7 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
               )}
             </p>
             {season.phase === 'during' ? (
-              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-cream">
+              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/70">
                 <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-pink),var(--color-sun))]" style={{ width: `${Math.round(season.progress * 100)}%` }} />
               </div>
             ) : null}
@@ -116,18 +118,19 @@ export function PageHeader({
   title,
   children,
   actions,
-  mountain = true,
+  scene,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
-  /** Table Mountain on the horizon. Turn it off on pages about another city. */
-  mountain?: boolean;
+  /** The drawing in the panel: each menu page has its own. */
+  scene?: Scene;
 }) {
+  // On phones a paragraph runs full width, so without buttons under it the panel grows to keep it above the palms.
   return (
-    <header className="sunset mb-8 px-5 pb-[132px] pt-7 sm:px-8 sm:pb-[150px] sm:pt-9 lg:mb-10 lg:px-10">
-      <SunsetScene mountain={mountain} />
+    <header className={`sunset mb-8 px-5 ${children && !actions ? 'pb-[212px]' : 'pb-[132px]'} pt-7 sm:px-8 sm:pb-[150px] sm:pt-9 lg:mb-10 lg:px-10`}>
+      <SunsetScene scene={scene} />
       <div className="min-w-0 sm:max-w-[64%]">
         {eyebrow ? (
           <p className="script fade-in text-[1.35rem] leading-tight text-ink sm:text-2xl" style={{ animationDuration: '700ms' }}>

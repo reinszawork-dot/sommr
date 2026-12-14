@@ -4,6 +4,7 @@ import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { absoluteUrl } from '@/server/seo';
 import { LogOut, Shield, Trophy } from 'lucide-react';
 import { Page } from '@/components/shell/AppShell';
+import { SunsetScene } from '@/components/ui/SunsetScene';
 import { PreferencesForm } from '@/components/onboarding/PreferencesForm';
 import { ChangePasswordForm, DeleteAccountForm } from '@/components/profile/AccountForms';
 import { Avatar } from '@/components/ui/Avatar';
@@ -24,12 +25,13 @@ export default async function ProfilePage() {
   const city = getCity(user.citySlug);
   return (
     <Page>
-      <section className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-5">
+      <section className="sunset flex flex-col items-start gap-6 px-5 pb-[180px] pt-7 sm:px-8 sm:pb-12 sm:pt-12 lg:px-10 lg:pb-20">
+        <SunsetScene scene="penguins" />
+        <div className="flex items-center gap-5 sm:max-w-[60%]">
           <Avatar name={user.displayName} size={76} />
           <div>
-            <h1 className="display wave-under w-fit text-5xl">{user.displayName}</h1>
-            <p className="mt-1 text-ink-3">
+            <h1 className="display display-sunset text-[2.6rem] leading-[0.98] [overflow-wrap:anywhere] sm:text-5xl">{user.displayName}</h1>
+            <p className="mt-2 font-medium text-ink">
               {city?.name ?? 'South Africa'}
               {user.locationMode === 'device' ? ' · using your location' : ''} · member since {formatDateWithYear(user.createdAt)}
             </p>

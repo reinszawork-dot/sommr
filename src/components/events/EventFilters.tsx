@@ -120,7 +120,7 @@ export function EventFilters({
             {w.label}
           </button>
         ))}
-        <label className={`chip relative cursor-pointer ${current.day ? '!border-ink !bg-ink !text-cream' : ''}`}>
+        <label className={`chip relative cursor-pointer ${current.day ? '!border-sea-deep !bg-sea-deep !text-cream' : ''}`}>
           <span className="sr-only">Pick a date</span>
           <input
             type="date"

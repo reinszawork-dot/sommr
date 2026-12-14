@@ -140,7 +140,7 @@ export function PreferencesForm({
                     if (coords && !area) setCoords(null);
                   }}
                   className={`card card-hover relative flex h-24 flex-col justify-end p-4 text-left transition-colors ${
-                    active ? '!border-plum !bg-plum text-cream' : `!border-transparent ${['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sand'][i % 4]}`
+                    active ? '!border-sea-deep !bg-sea-deep text-cream' : `!border-transparent ${['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sand'][i % 4]}`
                   }`}
                 >
                   {active ? <Check size={16} className="absolute right-3 top-3" aria-hidden="true" /> : null}
