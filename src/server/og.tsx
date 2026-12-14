@@ -4,43 +4,50 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { safeFetchBytes } from './safe-fetch';
+import { markSvg } from '@/lib/brand';
 import { absoluteUrl } from './seo';
 
 /**
  * Link-preview cards (1200×630, the size WhatsApp, Facebook, X and iMessage all
- * show large). Same look as the app: white page, bold black Schibsted Grotesk,
- * summer-coloured stickers, the logo's wave and a yellow highlight for dates.
+ * show large). Same look as the app: a pink-to-orange sunset with a striped sun,
+ * palms and water, cream headlines outlined in plum, and lemon stickers for dates.
  */
 export const OG_SIZE = { width: 1200, height: 630 };
 /** The photo panel on the left of an event card. */
 export const PHOTO = { width: 520, height: 630 };
 
 export const C = {
-  white: '#ffffff',
-  sand: '#f3f3f1',
-  line: '#e6e6e2',
-  ink: '#000000',
-  ink2: '#262626',
-  ink3: '#5e5e5e',
-  sun: '#ff6a00',
-  sunDeep: '#b83a06',
-  sunSoft: '#ffe6d3',
-  sea: '#ff6fa3',
-  seaDeep: '#a80d55',
-  seaSoft: '#fff0f5',
-  peach: '#fff3e6',
-  coral: '#db1465',
-  coralSoft: '#ffdbe8',
-  lemon: '#ffa45c',
-  mark: '#ffc896',
+  white: '#fff6ec', // the cream page
+  sand: '#ffeadb',
+  line: '#f2d6c7',
+  ink: '#3b0f2e',
+  ink2: '#5a2148',
+  ink3: '#8a4470',
+  plum: '#6d1d55',
+  berry: '#a8286e',
+  pink: '#ff4f8f',
+  pinkDeep: '#d61f69',
+  pinkSoft: '#ffe1ec',
+  sun: '#ff7a1a',
+  sunDeep: '#b23f08',
+  sunSoft: '#fff0c7',
+  sea: '#ff4f8f',
+  seaDeep: '#a8286e',
+  seaSoft: '#ffe1ec',
+  leaf: '#ffd23f',
+  leafSoft: '#ffeadb',
+  coral: '#ff6b6b',
+  coralSoft: '#ffe2da',
+  lemon: '#ffd23f',
+  mark: '#ffd23f',
 };
 
 /** Date-block tones and their line drawings, as in the app (SummerArt). */
 export const TONES = [
-  { bg: C.seaSoft, ink: C.seaDeep, art: 'sun' },
+  { bg: C.pinkSoft, ink: C.pinkDeep, art: 'sun' },
   { bg: C.sunSoft, ink: C.sunDeep, art: 'umbrella' },
-  { bg: C.coralSoft, ink: C.coral, art: 'lolly' },
-  { bg: C.peach, ink: C.coral, art: 'palm' },
+  { bg: C.coralSoft, ink: C.berry, art: 'lolly' },
+  { bg: C.sand, ink: C.plum, art: 'palm' },
 ] as const;
 export function toneFor(key: string) {
   let h = 0;
@@ -151,58 +158,118 @@ export async function ogImage(node: React.ReactElement): Promise<Response> {
   });
 }
 
-// The logo badge (sun over the sea).
-const MARK = `data:image/svg+xml;base64,${Buffer.from(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ffd6e5"/><path d="M25.3 42.0L17.7 39.5M34.7 29.0L30.0 22.5M50.0 24.0L50.0 16.0M65.3 29.0L70.0 22.5M74.7 42.0L82.3 39.5" stroke="#ff6a00" stroke-width="4" stroke-linecap="round"/><path d="M30 52a20 20 0 0 1 40 0Z" fill="#ff6a00"/><path d="M18 62q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#1f5fb8" stroke-width="3.4" stroke-linecap="round"/><path d="M26 72q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#2f7de1" stroke-width="3.4" stroke-linecap="round"/><path d="M34 82q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#6fb4ff" stroke-width="3.4" stroke-linecap="round"/></svg>',
-).toString('base64')}`;
+const svgUrl = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-/** The Somer wordmark with its sun-over-the-sea mark. */
-export function Wordmark({ size = 34, color = C.ink }: { size?: number; color?: string }) {
+// The sunset mark with no background: 'light' for cream cards, 'dark' for the sunset.
+const MARK = { light: svgUrl(markSvg('light')), dark: svgUrl(markSvg('dark')) };
+
+/** The Somer wordmark: the sunset mark and SOMER in wide letters. */
+export function Wordmark({ size = 34, color = C.plum, tone = 'light' }: { size?: number; color?: string; tone?: 'light' | 'dark' }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.35 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.3 }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-      <img src={MARK} width={size * 1.2} height={size * 1.2} alt="" />
-      <div style={{ fontSize: size * 0.72, fontWeight: 800, letterSpacing: size * 0.16, color, lineHeight: 1 }}>SOMER</div>
+      <img src={MARK[tone]} width={size * 1.6} height={size * 1.6 * (23 / 26)} alt="" />
+      <div style={{ fontSize: size * 0.72, fontWeight: 800, letterSpacing: size * 0.18, color, lineHeight: 1 }}>SOMER</div>
     </div>
   );
 }
 
-/** The default link-preview card for any page without its own. */
-export function SiteCard({ photo }: { photo?: string | null }) {
+/** Headline style on the sunset: cream letters, plum outline, small plum offset shadow. */
+export function sunsetTitle(fontSize: number): React.CSSProperties {
+  return {
+    fontSize,
+    fontWeight: 800,
+    letterSpacing: -fontSize * 0.035,
+    lineHeight: 0.98,
+    color: C.white,
+    WebkitTextStroke: `${Math.max(3, Math.round(fontSize * 0.06))}px ${C.plum}`,
+    textShadow: `${Math.round(fontSize * 0.05)}px ${Math.round(fontSize * 0.06)}px 0 ${C.plum}`,
+  };
+}
+
+// The striped sun of the site's header sunset, lemon at the top through orange to pink.
+const SUN = (() => {
+  const bands: [number, number, string][] = [
+    [0, 34, C.lemon],
+    [37, 52, '#ffc23a'],
+    [56, 67, '#ffa52e'],
+    [72, 80, C.sun],
+    [86, 92, '#ff6a4f'],
+    [99, 103, C.coral],
+  ];
+  const w = (y: number) => Math.sqrt(Math.max(0, 3600 - (y - 60) ** 2));
+  const f = (n: number) => n.toFixed(1);
+  const paths = bands
+    .map(([a, b, fill]) => `<path fill="${fill}" d="M${f(60 - w(a))} ${a}H${f(60 + w(a))}A60 60 0 0 1 ${f(60 + w(b))} ${b}H${f(60 - w(b))}A60 60 0 0 1 ${f(60 - w(a))} ${a}Z"/>`)
+    .join('');
+  return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104">${paths}</svg>`);
+})();
+
+/** Water at the foot of the sunset: two cream wave lines over a pink-to-berry sea. */
+const WATER = (() => {
+  const wave = (y: number, x0: number, op: number) => {
+    let d = `M${x0} ${y}`;
+    for (let i = 0; i < 32; i++) d += ' c10 0 10-8 20-8s10 8 20 8';
+    return `<path d="${d}" stroke="${C.white}" stroke-opacity="${op}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  };
+  return svgUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" preserveAspectRatio="none"><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2407f"/><stop offset="1" stop-color="${C.berry}"/></linearGradient></defs><rect width="1200" height="90" fill="url(#w)"/>${wave(26, -10, 0.55)}${wave(58, -30, 0.35)}</svg>`,
+  );
+})();
+
+let palms: Promise<string> | null = null;
+function loadPalms() {
+  palms ??= readFile(join(process.cwd(), 'public/art/palms.svg'), 'utf8').then(svgUrl);
+  return palms;
+}
+
+/**
+ * The sunset scene behind a card: sky, sun, palms and water. Cards draw their own
+ * content on top. `sunX` is the sun's centre from the left, in pixels.
+ */
+export async function SunsetBackdrop({ sunX = 860, palmsAt = 'right' as 'right' | 'none' } = {}) {
+  const palmSrc = palmsAt === 'none' ? null : await loadPalms();
   return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', background: C.white, fontFamily: 'Schibsted Grotesk' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '60px 64px' }}>
-        <Wordmark size={40} />
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex', backgroundImage: 'linear-gradient(180deg, #ff4f8f 0%, #ff5a86 34%, #ff6b6b 58%, #ff8a3d 80%, #ffb547 100%)' }}>
+      <div style={{ position: 'absolute', left: sunX - 230, top: 210, width: 460, height: 460, borderRadius: 999, backgroundImage: 'radial-gradient(circle, rgba(255,210,63,0.55), rgba(255,210,63,0) 62%)', display: 'flex' }} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
+      <img src={SUN} width={300} height={260} alt="" style={{ position: 'absolute', left: sunX - 150, top: 630 - 82 - 260 }} />
+      {palmSrc ? (
+        // eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser
+        <img src={palmSrc} width={343} height={380} alt="" style={{ position: 'absolute', right: -24, bottom: 60 }} />
+      ) : null}
+      {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
+      <img src={WATER} width={1200} height={90} alt="" style={{ position: 'absolute', left: 0, bottom: 0 }} />
+    </div>
+  );
+}
+
+/** The default link-preview card for any page without its own: the home page's sunset. */
+export async function SiteCard({ photo }: { photo?: string | null }) {
+  return (
+    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', fontFamily: 'Schibsted Grotesk' }}>
+      {await SunsetBackdrop({ sunX: 650, palmsAt: 'none' })}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 56px 112px' }}>
+        <Wordmark size={40} tone="dark" />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 800, padding: '4px 10px', background: C.sun, color: C.ink }}>
+          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 800, padding: '6px 16px', borderRadius: 999, background: C.lemon, color: C.ink }}>
             {oneLine('Summer in South Africa')}
           </div>
-          <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 0.95, color: C.ink, marginTop: 26, display: 'flex', flexWrap: 'wrap' }}>
-            Make this summer count.
-          </div>
-          <div style={{ display: 'flex', marginTop: 18 }}>
-            <Wave width={560} />
-          </div>
+          <div style={{ ...sunsetTitle(90), marginTop: 22, display: 'flex', flexWrap: 'wrap', maxWidth: 680 }}>Make this summer count.</div>
         </div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-          <Sticker bg={C.coral} color={C.white} rotate={-4}>What’s on</Sticker>
+          <Sticker bg={C.white} color={C.plum} rotate={-4}>What’s on</Sticker>
           <Sticker bg={C.lemon} color={C.ink} rotate={3}>Beaches & braais</Sticker>
-          <Sticker bg={C.seaDeep} color={C.white} rotate={-2}>Challenges</Sticker>
+          <Sticker bg={C.plum} color={C.white} rotate={-2}>Challenges</Sticker>
         </div>
       </div>
-      <div style={{ width: 430, height: 630, display: 'flex', position: 'relative', padding: 18 }}>
+      <div style={{ width: 400, height: 630, display: 'flex', position: 'relative', padding: '40px 40px 110px 0' }}>
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser
-          <img src={photo} width={394} height={594} alt="" style={{ borderRadius: 18, objectFit: 'cover' }} />
-        ) : (
-          <div style={{ width: 394, height: 594, borderRadius: 18, background: C.seaSoft, display: 'flex' }} />
-        )}
-        <div style={{ position: 'absolute', right: 18, top: 18, width: 394, height: 594, borderRadius: 18, display: 'flex', backgroundImage: 'linear-gradient(180deg, rgba(255,79,147,0.42), rgba(255,90,110,0.5))' }} />
-        <div style={{ position: 'absolute', left: 36, bottom: 40, display: 'flex' }}>
+          <img src={photo} width={360} height={480} alt="" style={{ borderRadius: 24, objectFit: 'cover', border: `8px solid ${C.white}`, transform: 'rotate(3deg)' }} />
+        ) : null}
+        <div style={{ position: 'absolute', left: 6, bottom: 96, display: 'flex' }}>
           <Sticker bg={C.lemon} color={C.ink} rotate={-4} size={22}>Clifton, Cape Town</Sticker>
-        </div>
-        <div style={{ position: 'absolute', right: 24, top: 10, width: 112, height: 112, borderRadius: 999, background: C.sun, border: `6px solid ${C.white}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
-          <Art name="sun" size={74} color={C.ink} stroke={1.5} />
         </div>
       </div>
     </div>
@@ -211,5 +278,5 @@ export function SiteCard({ photo }: { photo?: string | null }) {
 
 /** The site card with its photo, ready to send. */
 export async function siteCardImage() {
-  return ogImage(<SiteCard photo={await localPhoto('clifton-beach.jpg', 394, 594)} />);
+  return ogImage(await SiteCard({ photo: await localPhoto('clifton-beach.jpg', 360, 480) }));
 }

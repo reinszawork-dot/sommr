@@ -135,10 +135,10 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#000000',
+            'circle-color': '#6d1d55',
             'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 40, 24],
             'circle-stroke-width': 3,
-            'circle-stroke-color': '#ffffff',
+            'circle-stroke-color': '#fff6ec',
           },
         });
         map.addLayer({
@@ -147,14 +147,14 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 12 },
-          paint: { 'text-color': '#ffffff' },
+          paint: { 'text-color': '#fff6ec' },
         });
         map.addLayer({
           id: 'selected-halo',
           type: 'circle',
           source: 'places',
           filter: ['==', ['get', 'id'], ''],
-          paint: { 'circle-radius': 20, 'circle-color': '#d9733b', 'circle-opacity': 0.22 },
+          paint: { 'circle-radius': 20, 'circle-color': '#ff4f8f', 'circle-opacity': 0.28 },
         });
         map.addLayer({
           id: 'points',
@@ -166,7 +166,7 @@ export function ExploreMap({
             'circle-color': ['get', 'color'],
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 5, 13.5, 7],
             'circle-stroke-width': 2,
-            'circle-stroke-color': '#ffffff',
+            'circle-stroke-color': '#fff6ec',
           },
         });
         // Closer in, each dot becomes a sticker with the icon for its kind.
@@ -198,17 +198,17 @@ export function ExploreMap({
             'text-max-width': 9,
             'text-optional': true,
           },
-          paint: { 'text-color': '#000000', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
+          paint: { 'text-color': '#3b0f2e', 'text-halo-color': '#fff6ec', 'text-halo-width': 1.8 },
         });
         map.addLayer({
           id: 'events-points',
           type: 'circle',
           source: 'events',
           paint: {
-            'circle-color': '#ffffff',
+            'circle-color': '#ffd23f',
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 9],
             'circle-stroke-width': 3.5,
-            'circle-stroke-color': '#000000',
+            'circle-stroke-color': '#6d1d55',
           },
         });
         const pointer = () => map && (map.getCanvas().style.cursor = 'pointer');
@@ -382,7 +382,7 @@ export function ExploreMap({
         if (!map) return;
         const ml = await import('maplibre-gl');
         const el = document.createElement('div');
-        el.className = 'h-4 w-4 rounded-full border-[3px] border-white bg-sea-deep shadow-[0_0_0_6px_rgba(61,108,147,0.25)]';
+        el.className = 'h-4 w-4 rounded-full border-[3px] border-cream bg-berry shadow-[0_0_0_6px_rgba(168,40,110,0.25)]';
         el.setAttribute('aria-label', 'You are here');
         userMarker.current?.remove();
         userMarker.current = new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);

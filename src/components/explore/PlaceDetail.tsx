@@ -119,7 +119,7 @@ export function PlaceDetail({
           {busy === 'saved' ? <Spinner /> : <Heart size={17} className={saved ? 'fill-sun text-sun' : ''} aria-hidden="true" />}
           {saved ? 'Saved' : 'Save'}
         </button>
-        <button type="button" aria-pressed={visited} onClick={() => mark('visited', !visited)} disabled={pending} className={`btn ${visited ? 'bg-leaf text-white' : 'btn-ghost'}`}>
+        <button type="button" aria-pressed={visited} onClick={() => mark('visited', !visited)} disabled={pending} className={`btn ${visited ? 'bg-leaf text-ink' : 'btn-ghost'}`}>
           {busy === 'visited' ? <Spinner /> : <Check size={17} strokeWidth={2.4} aria-hidden="true" />}
           {visited ? 'Visited' : 'I’ve been'}
         </button>

@@ -50,7 +50,7 @@ export default async function ProfilePage() {
       </section>
 
       <Link href="/challenges" className="card card-hover mt-8 flex items-center gap-4 p-5">
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-coral-soft text-coral">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-coral-soft text-pink-deep">
           <Trophy size={22} aria-hidden="true" />
         </span>
         <span className="flex-1">

@@ -14,9 +14,9 @@ import { PHOTO_CREDITS, PHOTOS, type PhotoKey } from '@/lib/photos';
 /** Sun position and light colour for the hour in South Africa. */
 function lightFor(hour: number) {
   if (hour >= 5 && hour < 8) return { phase: 'dawn', x: '18%', y: '62%', glow: '255 170 150' };
-  if (hour >= 8 && hour < 16) return { phase: 'day', x: '72%', y: '12%', glow: '255 176 150' };
+  if (hour >= 8 && hour < 16) return { phase: 'day', x: '72%', y: '12%', glow: '255 236 170' };
   if (hour >= 16 && hour < 20) return { phase: 'golden', x: '80%', y: '48%', glow: '255 150 60' };
-  return { phase: 'night', x: '70%', y: '18%', glow: '255 120 170' };
+  return { phase: 'night', x: '70%', y: '18%', glow: '150 180 255' };
 }
 
 function split(ms: number) {
@@ -117,16 +117,16 @@ export function SummerCountdown({
       data-phase={now === null ? undefined : light.phase}
       style={{ ['--sun-x' as string]: light.x, ['--sun-y' as string]: light.y, ['--glow' as string]: light.glow }}
     >
-      <div className="cd-scene sunset absolute inset-0">
+      <div className="cd-scene absolute inset-0">
         <Photo name={scene} priority sizes="(min-width: 1024px) 40vw, 100vw" />
       </div>
-      <div className="cd-glow absolute -inset-[10%]" aria-hidden="true" />
+      <div className="cd-glow absolute inset-0" aria-hidden="true" />
       <div className="cd-motes absolute inset-0" aria-hidden="true">
         {MOTES.map(([x, y, d], i) => (
           <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `-${d}s` }} />
         ))}
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#7a0b45]/85 via-[#a80d55]/40 via-55% to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/5" />
       <svg className="cd-waves absolute inset-x-0 bottom-0 h-16 w-full" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
         <g className="cd-wave cd-wave-back">
           <path d={wave(22, 8, 50)} />
@@ -137,7 +137,7 @@ export function SummerCountdown({
       </svg>
 
       <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-        <p className="sticker bg-lemon text-black">{label}</p>
+        <p className="sticker bg-lemon text-ink">{label}</p>
         <p className="mt-2 flex items-baseline gap-3">
           <span className="display text-[4.5rem] leading-none tabular-nums">
             <Digits value={days} pad={1} />

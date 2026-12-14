@@ -84,7 +84,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', fontSize: 26, fontWeight: 800 }}>You in?</div>
-          <Wave width={220} color={C.sun} />
+          <Wave width={220} color={C.pink} />
         </div>
       </div>
     </div>,

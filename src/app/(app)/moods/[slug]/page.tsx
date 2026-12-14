@@ -60,7 +60,7 @@ export default async function MoodPage({ params }: PageProps<'/moods/[slug]'>) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         <div>
           <div className="relative aspect-[16/10] overflow-visible">
-            <div className="sunset relative h-full w-full overflow-hidden rounded-[22px]">
+            <div className="relative h-full w-full overflow-hidden rounded-[22px]">
               <Photo name={mood.photo} priority sizes="(min-width: 1024px) 560px, 100vw" />
             </div>
             <span className="sticker absolute -bottom-3 left-4 shadow-[0_0_0_1.5px_#000]" style={{ background: mood.color, color: inkOn(mood.color) }}>

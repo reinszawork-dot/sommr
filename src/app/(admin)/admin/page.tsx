@@ -59,7 +59,7 @@ export default async function AdminOverview() {
           ['Challenges done (7 days)', c.completions, null],
           ['Memories saved', c.memories, null],
         ].map(([label, value, href], i) => {
-          const tint = ['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-peach'][i % 4];
+          const tint = ['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-leaf-soft'][i % 4];
           const inner = (
             <>
               <p className="eyebrow">{label as string}</p>

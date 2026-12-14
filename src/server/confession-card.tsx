@@ -12,12 +12,12 @@ export async function confessionCard({ body, city, number }: { body: string; cit
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: C.white, fontFamily: 'Schibsted Grotesk', padding: '72px 80px', position: 'relative' }}>
-        <div style={{ position: 'absolute', right: 70, top: 60, width: 150, height: 150, borderRadius: 999, background: C.sun, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
+        <div style={{ position: 'absolute', right: 70, top: 60, width: 150, height: 150, borderRadius: 999, background: C.lemon, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
           <Art name="sun" size={100} color={C.ink} stroke={1.5} />
         </div>
         <Wordmark size={46} />
         <div style={{ display: 'flex', gap: 18, marginTop: 56, alignItems: 'center' }}>
-          <Sticker bg={C.coral} color={C.white} rotate={-4} size={34}>#SomerConfessions</Sticker>
+          <Sticker bg={C.pink} color={C.ink} rotate={-4} size={34}>#SomerConfessions</Sticker>
           {number ? <Sticker bg={C.seaDeep} color={C.white} rotate={3} size={34}>{`No. ${number}`}</Sticker> : null}
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -25,7 +25,7 @@ export async function confessionCard({ body, city, number }: { body: string; cit
           <div style={{ fontSize: size, fontWeight: 800, lineHeight: 1.15, letterSpacing: -size * 0.02, color: C.ink, display: 'flex', whiteSpace: 'pre-wrap' }}>{body}</div>
           {city ? (
             <div style={{ display: 'flex', marginTop: 40 }}>
-              <Sticker bg={C.seaDeep} color={C.white} rotate={-3} size={30}>{`Somewhere in ${city}`}</Sticker>
+              <Sticker bg={C.lemon} color={C.ink} rotate={-3} size={30}>{`Somewhere in ${city}`}</Sticker>
             </div>
           ) : null}
         </div>
