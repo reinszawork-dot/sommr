@@ -1,6 +1,6 @@
 import { dateBlock } from '@/lib/event-dates';
 import { getEvent, priceLabel } from '@/server/events/service';
-import { Art, C, OG_SIZE, PHOTO, Sticker, Wave, Wordmark, ogImage, oneLine, photoDataUrl, siteCardImage, toneFor } from '@/server/og';
+import { Art, C, OG_SIZE, PHOTO, Sticker, SunsetBackdrop, Wordmark, ogImage, oneLine, photoDataUrl, siteCardImage, sunsetTitle, toneFor } from '@/server/og';
 import { PUBLIC_EVENT_STATUSES, eventDateLine, eventWhere } from '@/server/seo';
 import { getCategoryMap } from '@/server/services/categories';
 
@@ -25,7 +25,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const badge = cancelled ? 'Cancelled' : cat?.label;
 
   return ogImage(
-    <div style={{ width: '100%', height: '100%', display: 'flex', background: C.white, fontFamily: 'Schibsted Grotesk' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', fontFamily: 'Schibsted Grotesk' }}>
+      {await SunsetBackdrop({ sunX: 1040, palmsAt: 'none' })}
       {/* Left: the organiser's photo, or a summer-coloured date block with a line drawing. */}
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser
@@ -66,21 +67,17 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       )}
 
       {/* Right: the facts people decide on. */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '52px 56px 48px', justifyContent: 'space-between' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '48px 52px 104px', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Wordmark size={32} />
-          {badge ? <Sticker bg={cancelled ? C.coral : C.coralSoft} color={cancelled ? C.white : C.coral} rotate={-4} size={22}>{badge}</Sticker> : null}
+          {badge ? <Sticker bg={cancelled ? C.plum : C.white} color={cancelled ? C.white : C.plum} rotate={-4} size={22}>{badge}</Sticker> : null}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 28, fontWeight: 800, padding: '2px 10px', background: C.mark, color: C.ink }}>{oneLine(eventDateLine(e))}</div>
+          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 28, fontWeight: 800, padding: '6px 16px', borderRadius: 999, background: C.lemon, color: C.ink }}>{oneLine(eventDateLine(e))}</div>
           <div
             style={{
-              fontSize: titleSize,
-              fontWeight: 800,
-              letterSpacing: -titleSize * 0.04,
-              lineHeight: 0.98,
-              color: C.ink,
+              ...sunsetTitle(titleSize),
               display: 'block',
               lineClamp: 3,
               overflow: 'hidden',
@@ -89,12 +86,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           >
             {e.title}
           </div>
-          {where ? <div style={{ fontSize: 28, color: C.ink2, display: 'flex' }}>{oneLine(where.length > 60 ? where.slice(0, 59).trimEnd() + '…' : where)}</div> : null}
+          {where ? <div style={{ fontSize: 28, fontWeight: 800, color: C.ink, display: 'flex' }}>{oneLine(where.length > 60 ? where.slice(0, 59).trimEnd() + '…' : where)}</div> : null}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          {price ? <Sticker bg={C.seaDeep} color={C.white} rotate={3} size={28}>{price}</Sticker> : <div style={{ display: 'flex' }} />}
-          <Wave width={220} color={C.sun} />
+          {price ? <Sticker bg={C.lemon} color={C.ink} rotate={3} size={28}>{price}</Sticker> : <div style={{ display: 'flex' }} />}
         </div>
       </div>
     </div>,

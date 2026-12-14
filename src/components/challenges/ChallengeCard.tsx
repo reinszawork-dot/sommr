@@ -61,17 +61,17 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
     >
       <Celebrate show={!!celebrate} label={celebrate ?? undefined} />
       {hero ? (
-        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-[#a86f00] opacity-70" />
+        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-sun-deep opacity-60" />
       ) : null}
 
       <div className="relative flex flex-wrap items-center gap-2">
-        <span className="sticker bg-coral text-white">
+        <span className="sticker bg-pink text-ink">
           {c.period === 'daily' ? 'Today’s challenge' : 'This week'}
         </span>
-        <span className={`tag ${hero ? '!bg-white' : ''}`}>{COST[c.cost]}</span>
-        <span className={`tag ${hero ? '!bg-white' : ''}`}>{c.points} pts</span>
+        <span className={`tag ${hero ? '!bg-paper' : ''}`}>{COST[c.cost]}</span>
+        <span className={`tag ${hero ? '!bg-paper' : ''}`}>{c.points} pts</span>
         {daysLeft != null && !done ? (
-          <span className={`tag ${hero ? '!bg-white' : ''}`}>{daysLeft === 1 ? 'Last day' : `${daysLeft} days left`}</span>
+          <span className={`tag ${hero ? '!bg-paper' : ''}`}>{daysLeft === 1 ? 'Last day' : `${daysLeft} days left`}</span>
         ) : null}
       </div>
 
@@ -88,7 +88,7 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
       <div className="relative mt-6 flex flex-wrap items-center gap-2">
         {done ? (
           <>
-            <span className="inline-flex h-11 items-center gap-2 rounded-full bg-leaf px-5 text-sm font-semibold text-white pop-in">
+            <span className="inline-flex h-11 items-center gap-2 rounded-full bg-leaf px-5 text-sm font-semibold text-ink pop-in">
               <Check size={18} strokeWidth={2.6} aria-hidden="true" /> Done · +{c.points}
             </span>
             <Link href={`/my-summer/new?challenge=${c.id}`} className="btn btn-ghost">

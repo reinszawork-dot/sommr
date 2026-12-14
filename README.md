@@ -108,7 +108,8 @@ Photos stay in the database by default. To use Supabase Storage instead, create 
 - **Next.js 16** (App Router, React 19, Server Components and Server Actions) with **TypeScript** and **Tailwind CSS 4**; **Framer Motion** (`motion`) for layout animations.
 - **PostgreSQL** through `pg`, with a tiny injection-safe SQL builder (`src/server/sql.ts`) and plain SQL migrations (`migrations/`). PGlite for zero-setup development and tests.
 - **MapLibre GL** with **OpenFreeMap** vector tiles, restyled to SOMMR's light, soft-blue palette.
-- **Look:** white page, black Schibsted Grotesk headings, five summer colours (sea, sun, lemon, coral, teal) used for stickers and date blocks, single-line summer drawings (`src/components/ui/SummerArt.tsx`) and the logo's wave as a divider. Yellow highlight (`.mark`) is kept for *when* something is on.
+- **Look:** the pink and orange sunset. A cream page with plum text; page headers and the home hero sit on a sunset gradient with a striped sun, palms and water (`src/components/ui/SunsetScene.tsx`), with cream headlines outlined in plum. Pink, coral, orange and lemon for stickers, buttons and date blocks, single-line summer drawings (`src/components/ui/SummerArt.tsx`). Lemon (`.mark`) is kept for *when* something is on. The logo and icons come from `src/lib/brand.ts`.
+- **Fonts:** Pacifico for a few script accents.
 - **Fonts:** Schibsted Grotesk (one variable file for every weight), self-hosted via `next/font`.
 - **Photography:** curated, verified photos from Unsplash under the Unsplash License, bundled in `public/photos` (see `src/lib/photos.ts`). Photos of Camps Bay, Clifton, Muizenberg, Boulders Beach, Durban, Cape Town, Johannesburg and Blyde River Canyon are labelled with their real locations; the rest are used as generic summer imagery.
 

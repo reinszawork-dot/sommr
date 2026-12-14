@@ -71,7 +71,6 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
   return (
     <Page>
       <PageHeader
-        art="umbrella"
         eyebrow="What’s On?"
         title={
           <>
@@ -105,7 +104,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
               title: e.title,
               lat: e.lat!,
               lng: e.lng!,
-              color: catMap.get(e.category_slug)?.color ?? '#a44e27',
+              color: catMap.get(e.category_slug)?.color ?? '#a8286e',
               when: eventWhen(e),
               venue: e.venue_name,
             }))}

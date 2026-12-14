@@ -97,7 +97,7 @@ export function PreferencesForm({
         <section key="city" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="city-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 1 of 2</p>
+              <p className="w-fit rounded-full bg-lemon px-3 py-1 text-[0.9rem] font-bold text-ink">Step 1 of 2</p>
               <h1 id="city-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 Where are you spending summer?
               </h1>
@@ -140,12 +140,12 @@ export function PreferencesForm({
                     if (coords && !area) setCoords(null);
                   }}
                   className={`card card-hover relative flex h-24 flex-col justify-end p-4 text-left transition-colors ${
-                    active ? '!border-ink !bg-ink text-white' : `!border-transparent ${['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-leaf-soft'][i % 4]}`
+                    active ? '!border-plum !bg-plum text-cream' : `!border-transparent ${['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sand'][i % 4]}`
                   }`}
                 >
                   {active ? <Check size={16} className="absolute right-3 top-3" aria-hidden="true" /> : null}
                   <span className="text-base font-semibold">{c.name}</span>
-                  <span className={`text-xs ${active ? 'text-white/75' : 'text-ink-2'}`}>{c.province}</span>
+                  <span className={`text-xs ${active ? 'text-cream/75' : 'text-ink-2'}`}>{c.province}</span>
                 </button>
               );
             })}
@@ -182,7 +182,7 @@ export function PreferencesForm({
         <section key="interests" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="interests-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 2 of 2</p>
+              <p className="w-fit rounded-full bg-lemon px-3 py-1 text-[0.9rem] font-bold text-ink">Step 2 of 2</p>
               <h1 id="interests-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 What makes it summer for you?
               </h1>
@@ -214,7 +214,7 @@ export function PreferencesForm({
                   <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
                   <span
                     className={`absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full border transition-[background-color,border-color,color,scale] duration-300 ease-[var(--ease-spring)] ${
-                      active ? 'scale-110 border-lemon bg-lemon text-black' : 'border-white/70 bg-black/10 text-transparent'
+                      active ? 'scale-110 border-lemon bg-lemon text-ink' : 'border-white/70 bg-black/10 text-transparent'
                     }`}
                   >
                     <Check size={15} strokeWidth={2.5} aria-hidden="true" />
