@@ -1,25 +1,24 @@
-import { RAYS, RAY_WIDTH, SUN_BANDS, WAVES, markColours } from '@/lib/brand';
+import { BADGE } from '@/lib/brand';
 
-/** Somer's sunset mark (see src/lib/brand.ts), no background. Use tone="dark" on plum or on the sunset. */
-export function SunMark({ size = 28, className, tone = 'light' }: { size?: number; className?: string; tone?: 'light' | 'dark' }) {
-  const c = markColours(tone);
+/** Somer's badge (see src/lib/brand.ts). It carries its own pale pink circle, so it works on any background. */
+export function SunMark({ size = 34, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <path d={RAYS.join('')} stroke={c.rays} strokeWidth={RAY_WIDTH} strokeLinecap="round" />
-      {SUN_BANDS.map((b) => (
-        <path key={b.d} d={b.d} fill={b.fill} />
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
+      <circle cx="50" cy="50" r="50" fill={BADGE.pink} />
+      <path d={BADGE.rays} stroke={BADGE.sun} strokeWidth="4" strokeLinecap="round" />
+      <path d={BADGE.disc} fill={BADGE.sun} />
+      {BADGE.waves.map((w) => (
+        <path key={w.d} d={w.d} stroke={w.stroke} strokeWidth="3.4" strokeLinecap="round" />
       ))}
-      <path d={WAVES.front} stroke={c.front} strokeWidth="1.9" strokeLinecap="round" />
-      <path d={WAVES.back} stroke={c.back} strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function Logo({ className = '', tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
+export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <SunMark size={34} tone={tone} />
-      <span className={`text-[15px] font-extrabold tracking-[0.24em] ${tone === 'light' ? 'text-plum' : 'text-cream'}`}>SOMER</span>
+      <SunMark />
+      <span className="text-[15px] font-semibold tracking-[0.22em] text-ink">SOMER</span>
     </span>
   );
 }

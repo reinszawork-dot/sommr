@@ -1,15 +1,15 @@
 /**
  * Draws Somer's brand files from src/lib/brand.ts and writes them into the repo:
- *   src/app/icon.svg          favicon: the mark with no background (lighter colours in dark mode)
- *   src/app/apple-icon.png    iOS home-screen icon, 180×180, on cream (iOS turns see-through parts black)
- *   public/icon-512.png       Android home-screen icon, 512×512, no background
+ *   src/app/icon.svg          favicon: the badge
+ *   src/app/apple-icon.png    iOS home-screen icon, 180×180, on a full pale pink square (iOS turns see-through parts black)
+ *   public/icon-512.png       Android home-screen icon, 512×512, the round badge
  *   public/art/palms.svg      the two palm silhouettes used on the sunset (ringed, curved trunks; drooping fronds)
  * Run with: npx tsx scripts/make-brand-art.ts
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { BRAND, faviconSvg, homeIconSvg } from '../src/lib/brand';
+import { BRAND, badgeSvg } from '../src/lib/brand';
 
 const root = join(import.meta.dirname, '..');
 const out = (p: string) => join(root, p);
@@ -81,10 +81,10 @@ const palms = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 520" pre
 async function main() {
   mkdirSync(out('public/art'), { recursive: true });
   writeFileSync(out('public/art/palms.svg'), palms + '\n');
-  writeFileSync(out('src/app/icon.svg'), faviconSvg() + '\n');
+  writeFileSync(out('src/app/icon.svg'), badgeSvg() + '\n');
   // iOS needs a solid square (it rounds the corners itself); Android keeps the see-through background.
-  await sharp(Buffer.from(homeIconSvg()), { density: 600 }).resize(180, 180).png().toFile(out('src/app/apple-icon.png'));
-  await sharp(Buffer.from(homeIconSvg({ transparent: true })), { density: 1200 }).resize(512, 512).png().toFile(out('public/icon-512.png'));
+  await sharp(Buffer.from(badgeSvg({ square: true })), { density: 600 }).resize(180, 180).png().toFile(out('src/app/apple-icon.png'));
+  await sharp(Buffer.from(badgeSvg()), { density: 1200 }).resize(512, 512).png().toFile(out('public/icon-512.png'));
   console.log('Brand art written.');
 }
 

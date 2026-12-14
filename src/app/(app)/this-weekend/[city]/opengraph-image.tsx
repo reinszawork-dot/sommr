@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<{ city: string
     <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', fontFamily: 'Schibsted Grotesk' }}>
       {await SunsetBackdrop({ sunX: 650, palmsAt: 'none' })}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 56px 112px' }}>
-        <Wordmark size={36} tone="dark" />
+        <Wordmark size={36} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 28, fontWeight: 800, padding: '6px 16px', borderRadius: 999, background: C.lemon, color: C.ink }}>{oneLine(`This weekend · ${weekendLabel()}`)}</div>
           <div style={{ ...sunsetTitle(titleSize), marginTop: 22, display: 'flex', flexWrap: 'wrap', maxWidth: 700 }}>{`What’s on in ${city.name}`}</div>

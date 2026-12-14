@@ -98,6 +98,13 @@ body {
     text-shadow: 0.05em 0.06em 0 var(--color-plum);
     letter-spacing: -0.03em;
   }
+  /* Landing headline only: the retro script in deep pink, over the orange wave. */
+  .display.retro {
+    color: var(--color-pink-deep);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
   /* Script accent for a few words at most (eyebrows, stickers). Body text stays plain. */
   .script {
     font-family: var(--font-script);
@@ -1505,15 +1512,15 @@ textarea,
 }
 @keyframes bl-roll {
   to {
-    transform: translate3d(7.6px, 0, 0);
+    transform: translate3d(16px, 0, 0);
   }
 }
 @keyframes bl-rise {
   from {
-    transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
-    transform: translate3d(0, -1px, 0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

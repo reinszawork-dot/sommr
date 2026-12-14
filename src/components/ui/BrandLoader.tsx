@@ -1,33 +1,42 @@
-/** Somer's loading mark: the logo's sun rises over its two waves while they roll. */
+/** Somer's loading mark: the logo's sun rises over its waves while they roll. */
+const WAVES = [
+  { x: 18, y: 62, n: 4, color: '#1f5fb8' },
+  { x: 26, y: 72, n: 3, color: '#2f7de1' },
+  { x: 34, y: 82, n: 2, color: '#6fb4ff' },
+];
+
 export function BrandLoader({ label = 'Loading' }: { label?: string }) {
   return (
     <div className="brand-loader" role="status" aria-label={label}>
-      <svg width="56" height="56" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <svg width="64" height="64" viewBox="0 0 100 100" fill="none" aria-hidden="true">
         <defs>
-          <clipPath id="bl-sea">
-            <rect x="0" y="0" width="32" height="19.2" />
+          <clipPath id="bl-sky">
+            <rect width="100" height="52" />
           </clipPath>
           {/* Keep the rolling waves the same length as the logo's. */}
-          <clipPath id="bl-w1">
-            <rect x="3.5" y="19" width="25" height="5" />
-          </clipPath>
-          <clipPath id="bl-w2">
-            <rect x="7.3" y="24" width="17.4" height="4" />
-          </clipPath>
+          {WAVES.map((w) => (
+            <clipPath key={w.y} id={`bl-w${w.y}`}>
+              <rect x={w.x - 1.7} y={w.y - 6} width={w.n * 16 + 3.4} height="12" />
+            </clipPath>
+          ))}
         </defs>
-        <g clipPath="url(#bl-sea)">
-          <path className="bl-sun" d="M7.5 18.5a8.5 8.5 0 0 1 17 0Z" fill="#ff7a1a" />
+        <circle cx="50" cy="50" r="50" fill="#ffd6e5" />
+        <g clipPath="url(#bl-sky)">
+          <g className="bl-sun">
+            <path d="M25.3 42.0L17.7 39.5M34.7 29.0L30.0 22.5M50.0 24.0L50.0 16.0M65.3 29.0L70.0 22.5M74.7 42.0L82.3 39.5" stroke="#ff6a00" strokeWidth="4" strokeLinecap="round" />
+            <path d="M30 52a20 20 0 0 1 40 0v20H30Z" fill="#ff6a00" />
+          </g>
         </g>
-        <g clipPath="url(#bl-w1)">
-        <g className="bl-wave">
-          <path d="M-10.7 22.6c1.9 0 1.9-1.3 3.8-1.3s1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3" stroke="#6d1d55" strokeWidth="1.9" strokeLinecap="round" />
-        </g>
-        </g>
-        <g clipPath="url(#bl-w2)">
-        <g className="bl-wave bl-wave-2">
-          <path d="M-6.9 26.6c1.9 0 1.9-1.2 3.8-1.2s1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2" stroke="#ff4f8f" strokeOpacity="1" strokeWidth="1.9" strokeLinecap="round" />
-        </g>
-        </g>
+        {WAVES.map((w, i) => (
+          <g key={w.y} clipPath={`url(#bl-w${w.y})`}>
+            <path
+              className={`bl-wave ${i === 1 ? 'bl-wave-2' : ''}`}
+              d={`M${w.x - 32} ${w.y}${'q4-5 8 0t8 0'.repeat(w.n + 4)}`}
+              stroke={w.color}
+              strokeWidth="3.4"
+            />
+          </g>
+        ))}
       </svg>
     </div>
   );

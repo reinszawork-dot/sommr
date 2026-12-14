@@ -1,3 +1,4 @@
+import { Shrikhand } from 'next/font/google';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ArrowRight, CalendarDays, Map } from 'lucide-react';
@@ -7,14 +8,16 @@ import { Logo } from '@/components/ui/Logo';
 import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { Photo } from '@/components/ui/Photo';
 import { WordReveal } from '@/components/motion/WordReveal';
-import { PHOTOS, type PhotoKey } from '@/lib/photos';
+import { type PhotoKey } from '@/lib/photos';
 import { SummerArt } from '@/components/ui/SummerArt';
-import { SunsetScene } from '@/components/ui/SunsetScene';
 import { EVENT_CITIES } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import { eventCountsByCity, eventsForDashboard } from '@/server/events/service';
 import { getCategoryMap } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
+
+// The landing headline's retro script; every other heading stays Schibsted Grotesk.
+const shrikhand = Shrikhand({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
   { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-berry text-cream' },
@@ -25,11 +28,10 @@ const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; hre
 
 const CHIP_TINTS = ['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sand'];
 
-/** Hero mosaic: real South African summer places, each named on a sticker. */
-const HERO: { photo: PhotoKey; sticker: string }[] = [
-  { photo: 'clifton-beach', sticker: 'bg-lemon text-ink' },
-  { photo: 'muizenberg-huts', sticker: 'bg-pink text-ink rotate-3' },
-  { photo: 'boulders-penguins', sticker: 'bg-plum text-cream -rotate-2' },
+/** Hero mosaic, beside the Table Mountain drawing: real South African summer places, each named on a sticker. */
+const HERO: { photo: PhotoKey; place: string; sticker: string }[] = [
+  { photo: 'twelve-apostles', place: 'Camps Bay', sticker: 'bg-pink text-ink rotate-3' },
+  { photo: 'blouberg-fire-sky', place: 'Bloubergstrand', sticker: 'bg-plum text-cream -rotate-2' },
 ];
 
 export function Welcome() {
@@ -58,42 +60,51 @@ export function Welcome() {
 
       <main>
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
-          {/* The sunset is the first thing a visitor sees: the headline sits on the sky. */}
-          <div className="sunset px-5 pb-[150px] pt-8 sm:px-10 sm:pb-[190px] sm:pt-12 lg:px-14">
-            <SunsetScene />
-            <div className="sm:max-w-[66%]">
-              <p className="page-enter inline-block rounded-full bg-lemon px-3 py-1 text-[0.9rem] font-bold text-ink">
-                {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} in South Africa
-              </p>
-              <h1 className="display display-sunset mt-5 max-w-3xl text-[3.25rem] leading-[0.95] sm:text-7xl lg:text-[6.2rem]">
-                <WordReveal delay={380}>Make this summer count.</WordReveal>
-              </h1>
-              <p className="page-enter mt-5 max-w-xl text-lg font-medium leading-relaxed text-ink" style={{ animationDelay: '520ms' }}>
-                Discover places and events near you, take on a daily summer challenge and keep the memories, all in one place.
-              </p>
-              <div className="page-enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: '640ms' }}>
-                <Link href="/register" className="group btn btn-lg btn-cream" data-magnetic="">
-                  <span>Start your summer</span>
-                  <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-                <Link href="/whats-on" className="btn btn-lg bg-plum text-cream hover:bg-ink" data-magnetic="0.2">
-                  <span>See what’s on</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="relative mt-3 grid h-[46vh] min-h-[320px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[56vh] sm:gap-3">
+          <div className="relative grid h-[62vh] min-h-[420px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[70vh] sm:gap-3">
+            <figure className="hero-tile relative row-span-2 m-0 overflow-hidden rounded-[20px]" style={{ ['--i' as string]: 0 }}>
+              <picture>
+                <source media="(max-width: 639px)" srcSet="/art/cape-town-phone.svg" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- an SVG, nothing for the image optimiser to do */}
+                <img src="/art/cape-town.svg" alt="Drawing of Table Mountain at a pink sunset, with a sailing boat and king proteas" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-bottom" />
+              </picture>
+              <figcaption className="sticker absolute bottom-2.5 left-2.5 bg-lemon text-ink">
+                Table Mountain<span className="hidden sm:inline">, Cape Town</span>
+              </figcaption>
+            </figure>
             {HERO.map((h, i) => (
-              <figure key={h.photo} className={`hero-tile photo-settle relative m-0 overflow-hidden rounded-[20px] ${i === 0 ? 'row-span-2' : ''}`} style={{ ['--i' as string]: i }}>
+              <figure key={h.photo} className="hero-tile photo-settle relative m-0 overflow-hidden rounded-[20px]" style={{ ['--i' as string]: i + 1 }}>
                 {/* Each tile drifts at its own depth as the page scrolls. */}
-                <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${8 + i * 3}%` }}>
-                  <Photo name={h.photo} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
+                <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${11 + i * 3}%` }}>
+                  <Photo name={h.photo} sizes="(min-width: 640px) 45vw, 44vw" />
                 </div>
                 <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>
-                  {PHOTOS[h.photo].place}
+                  {h.place}<span className="hidden sm:inline">, Cape Town</span>
                 </figcaption>
               </figure>
             ))}
+            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-sun text-ink ring-4 ring-cream sm:h-24 sm:w-24">
+              <SummerArt name="sun" size={46} stroke={1.5} />
+            </span>
+          </div>
+          <div className="px-2 pt-6 sm:px-2">
+            <p className="page-enter inline-block bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-ink">
+              {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
+            </p>
+            <h1 className={`display wave-under retro ${shrikhand.className} mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]`}>
+              <WordReveal delay={380}>Make this summer count.</WordReveal>
+            </h1>
+            <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
+              Discover places and events near you, take on a daily summer challenge and keep the memories, all in one place.
+            </p>
+            <div className="page-enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: '640ms' }}>
+              <Link href="/register" className="group btn btn-lg btn-primary" data-magnetic="">
+                <span>Start your summer</span>
+                <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              <Link href="/whats-on" className="btn btn-lg btn-ghost" data-magnetic="0.2">
+                <span>See what’s on</span>
+              </Link>
+            </div>
           </div>
         </section>
 

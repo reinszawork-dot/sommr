@@ -69,7 +69,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       {/* Right: the facts people decide on. */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '48px 52px 104px', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Wordmark size={32} tone="dark" />
+          <Wordmark size={32} />
           {badge ? <Sticker bg={cancelled ? C.plum : C.white} color={cancelled ? C.white : C.plum} rotate={-4} size={22}>{badge}</Sticker> : null}
         </div>
 
