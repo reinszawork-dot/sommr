@@ -42,15 +42,12 @@ export function PlanMap({ stops, anchor, title }: { stops: MapStop[]; anchor: { 
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
-    // Read the box now: a page transition can empty the ref while the import loads.
-    const box = el.current;
-    if (!box) return;
     (async () => {
       const ml = await import('maplibre-gl');
-      if (cancelled) return;
+      if (cancelled || !el.current) return;
       ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
-        container: box,
+        container: el.current,
         style: MAP_STYLE_URL,
         center: [anchor.lng, anchor.lat],
         zoom: 12,

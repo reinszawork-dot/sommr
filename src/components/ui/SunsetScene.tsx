@@ -32,15 +32,15 @@ export type Scene = 'mountain' | 'palms' | 'beach-party' | 'road-trip' | 'surfer
 
 export function SunsetScene({ scene = 'mountain' }: { scene?: Scene }) {
   if (scene === 'beach-party') {
-    const palm = 'absolute bottom-0 h-[200px] w-auto max-w-none sm:h-[min(96%,50cqw)]';
+    const palm = 'absolute bottom-0 h-[200px] w-auto max-w-none sm:h-[min(90%,44cqw)]';
     return (
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#ff5c9a,#ff86a6_40%,#ffae9a_65%,#ffd08a)] @container" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
         <img src="/art/scenes/beach-party.svg" alt="" width={1600} height={480} className="absolute inset-x-0 bottom-0 h-[max(290px,30cqw)] w-full object-cover object-bottom" />
         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
-        <img src="/art/scenes/party-palm.svg" alt="" width={390} height={640} className={`${palm} -left-9 sm:-left-12`} />
+        <img src="/art/scenes/party-palm.svg" alt="" width={390} height={640} className={`${palm} -left-9 sm:-left-16`} />
         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG; next/image adds nothing here */}
-        <img src="/art/scenes/party-palm.svg" alt="" width={390} height={640} className={`${palm} -right-9 -scale-x-100 sm:-right-12`} />
+        <img src="/art/scenes/party-palm.svg" alt="" width={390} height={640} className={`${palm} -right-9 -scale-x-100 sm:-right-16`} />
       </div>
     );
   }
