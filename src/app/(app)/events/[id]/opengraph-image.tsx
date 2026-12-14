@@ -1,4 +1,4 @@
-import { formatDayNumber, formatMonthShort, formatWeekday } from '@/lib/time';
+import { dateBlock } from '@/lib/event-dates';
 import { getEvent, priceLabel } from '@/server/events/service';
 import { Art, C, OG_SIZE, PHOTO, Sticker, Wave, Wordmark, ogImage, oneLine, photoDataUrl, siteCardImage, toneFor } from '@/server/og';
 import { PUBLIC_EVENT_STATUSES, eventDateLine, eventWhere } from '@/server/seo';
@@ -35,9 +35,33 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           <div style={{ position: 'absolute', right: 36, top: 44, display: 'flex' }}>
             <Art name={tone.art} size={190} color={tone.ink} stroke={1.1} />
           </div>
-          <div style={{ fontSize: 34, fontWeight: 800 }}>{formatMonthShort(e.starts_at).toUpperCase()}</div>
-          <div style={{ fontSize: 230, fontWeight: 800, letterSpacing: -10, lineHeight: 0.85 }}>{formatDayNumber(e.starts_at)}</div>
-          <div style={{ fontSize: 30, fontWeight: 800, marginTop: 10 }}>{formatWeekday(e.starts_at)}</div>
+          {(() => {
+            const b = dateBlock(e);
+            if (!b.multi) {
+              return (
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ fontSize: 34, fontWeight: 800 }}>{b.month}</div>
+                  <div style={{ fontSize: 230, fontWeight: 800, letterSpacing: -10, lineHeight: 0.85 }}>{b.day}</div>
+                  <div style={{ fontSize: 30, fontWeight: 800, marginTop: 10 }}>{b.weekday}</div>
+                </div>
+              );
+            }
+            // Longer runs: first and last day, so the preview never shows only an opening date that has passed.
+            if (b.from.month === b.to.month) {
+              return (
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ fontSize: 34, fontWeight: 800 }}>{b.from.month}</div>
+                  <div style={{ fontSize: 130, fontWeight: 800, letterSpacing: -6, lineHeight: 0.9 }}>{`${b.from.day}–${b.to.day}`}</div>
+                </div>
+              );
+            }
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', fontSize: 84, fontWeight: 800, letterSpacing: -3, lineHeight: 0.95 }}>
+                <div>{`${b.from.day} ${b.from.month}`}</div>
+                <div>{`– ${b.to.day} ${b.to.month}`}</div>
+              </div>
+            );
+          })()}
         </div>
       )}
 

@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { ImportedEvent } from '@/server/events/types';
+import { dateKey, saMidnight } from '@/lib/time';
 
 const dir = mkdtempSync(join(tmpdir(), 'sommr-test-'));
 process.env.PGLITE_DIR = dir;
@@ -106,6 +107,27 @@ describe('event import pipeline', () => {
     const music = await events.listEvents({ city: 'cape-town', when: 'all', categories: ['music'] }, null);
     expect(music.every((e) => e.category_slug === 'music')).toBe(true);
     expect(await importer.archiveExpired()).toBeGreaterThanOrEqual(1);
+  });
+
+  it('keeps long events listed until their last day, and drops ones whose end has passed', async () => {
+    await db.query(db.sql`
+      insert into events (source, title, category_slug, starts_at, ends_at, city_slug, status)
+      values ('admin', 'Season still running', 'music', now() - interval '10 days', now() + interval '10 days', 'cape-town', 'published'),
+             ('admin', 'Season already over', 'music', now() - interval '20 days', now() - interval '1 hour', 'cape-town', 'published'),
+             ('admin', 'Bad end before start', 'music', now() - interval '3 days', now() - interval '4 days', 'cape-town', 'published')`);
+    const titles = (await events.listEvents({ city: 'cape-town', when: 'all' }, null)).map((e) => e.title);
+    expect(titles).toContain('Season still running');
+    expect(titles).not.toContain('Season already over');
+    expect(titles).not.toContain('Bad end before start');
+  });
+
+  it('keeps an all-day event with no end time listed for the whole day', async () => {
+    // Starts at today's midnight (South African time): the old six-hour rule hid it from 06:00.
+    await db.query(db.sql`
+      insert into events (source, title, category_slug, starts_at, all_day, city_slug, status)
+      values ('admin', 'All-day market today', 'music', ${saMidnight(dateKey())}, true, 'cape-town', 'published')`);
+    const titles = (await events.listEvents({ city: 'cape-town', when: 'all' }, null)).map((e) => e.title);
+    expect(titles).toContain('All-day market today');
   });
 });
 

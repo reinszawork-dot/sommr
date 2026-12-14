@@ -9,12 +9,12 @@ import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
-import { SummerArt, summerTone } from '@/components/ui/SummerArt';
+import { SummerArt } from '@/components/ui/SummerArt';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
-import { startTime } from '@/components/events/EventCard';
-import { addDays, saMidnight, dateKey, daysLeftInWeek, formatDayNumber, formatLongDate, formatTime, formatWeekday } from '@/lib/time';
+import { EventDateBlock, rowWhen } from '@/components/events/EventCard';
+import { addDays, saMidnight, dateKey, daysLeftInWeek, formatLongDate, formatTime } from '@/lib/time';
 import { listEvents } from '@/server/events/service';
 import type { SessionUser } from '@/server/auth';
 import { bucketProgress, listBucket } from '@/server/services/bucket';
@@ -107,14 +107,11 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
                 {heroEvents.map((e) => (
                   <li key={e.id}>
                     <Link href={`/events/${e.id}`} className="flex items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-sand">
-                      <span className="flex w-14 shrink-0 flex-col items-center rounded-xl py-1.5 text-center" style={{ background: summerTone(e.id).bg }}>
-                        <span className="text-[0.68rem] font-semibold text-ink-2">{formatWeekday(e.starts_at)}</span>
-                        <span className="display text-[1.5rem] leading-none">{formatDayNumber(e.starts_at)}</span>
-                      </span>
+                      <EventDateBlock event={e} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{e.title}</span>
                         <span className="block truncate text-sm text-ink-3">
-                          <span className="mark text-ink">{startTime(e)}</span> · {e.venue_name ?? 'Venue to be confirmed'}
+                          <span className="mark text-ink">{rowWhen(e)}</span> · {e.venue_name ?? 'Venue to be confirmed'}
                         </span>
                       </span>
                       {e.featured ? <span className="tag tag-sun shrink-0">Pick</span> : null}

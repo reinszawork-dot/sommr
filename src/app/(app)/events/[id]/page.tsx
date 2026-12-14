@@ -18,6 +18,7 @@ import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
 import { directionsLinks } from '@/components/explore/mapStyle';
 import { getCity } from '@/lib/cities';
+import { hasEnded, isMultiDay, lastDay } from '@/lib/event-dates';
 import { formatLongDate, formatTime, timeAgo } from '@/lib/time';
 import { saveEventAction } from '@/server/actions/activity';
 import { optionalUser } from '@/server/auth';
@@ -62,8 +63,8 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
   const cat = categoryLite(categories.get(e.category_slug));
   const city = getCity(e.city_slug);
   const price = priceLabel(e);
-  const ended = (e.ends_at ?? new Date(e.starts_at.getTime() + 6 * 3_600_000)) < new Date();
-  const multiDay = e.ends_at && formatLongDate(e.ends_at) !== formatLongDate(e.starts_at);
+  const ended = hasEnded(e);
+  const multiDay = isMultiDay(e);
   // Only a ticketing site counts as "Get tickets": agents sometimes give a listing article as the ticket link.
   const ticketLink = isTicketSite(e.ticket_url);
   const photos = [e.image_url, ...e.gallery].filter((p): p is string => !!p);
@@ -133,15 +134,15 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             <div className="flex items-start gap-3">
               <Clock size={19} className="mt-0.5 text-sun-deep" aria-hidden="true" />
               <div>
-                <p className="font-semibold">{formatLongDate(e.starts_at)}</p>
+                <p className="font-semibold">{multiDay ? `${formatLongDate(e.starts_at)} – ${formatLongDate(lastDay(e))}` : formatLongDate(e.starts_at)}</p>
                 <p className="text-sm text-ink-3">
                   {e.all_day
-                    ? multiDay
-                      ? `Until ${formatLongDate(e.ends_at!)}`
-                      : 'All day'
+                    ? 'All day'
                     : e.time_tbc
-                      ? `Time to be confirmed by the organiser${multiDay ? ` · until ${formatLongDate(e.ends_at!)}` : ''}`
-                      : `${formatTime(e.starts_at)}${e.ends_at ? ` – ${multiDay ? `${formatLongDate(e.ends_at)}, ` : ''}${formatTime(e.ends_at)}` : ''}`}
+                      ? 'Time to be confirmed by the organiser'
+                      : multiDay
+                        ? `Starts ${formatTime(e.starts_at)} on the first day${formatTime(e.ends_at!) === '00:00' ? '' : ` · ends ${formatTime(e.ends_at!)} on the last day`}`
+                        : `${formatTime(e.starts_at)}${e.ends_at && e.ends_at > e.starts_at ? ` – ${formatTime(e.ends_at)}` : ''}`}
                 </p>
               </div>
             </div>

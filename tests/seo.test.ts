@@ -79,8 +79,13 @@ describe('weekend pages', () => {
   it('spans months', () => expect(weekendLabel(new Date('2027-01-28T08:00:00Z'))).toBe('29–31 Jan'));
   it('spans months across a boundary', () => expect(weekendLabel(new Date('2027-07-29T08:00:00Z'))).toBe('30 Jul – 1 Aug'));
   it('names real events only', () => {
-    expect(weekendDescription('Cape Town', [base, { title: 'Night Market' }], wed)).toMatch(/^2 things to do in Cape Town this weekend \(11–13 Dec\), including Sunset Jazz, Night Market\./);
+    expect(weekendDescription('Cape Town', [base, { title: 'Night Market', starts_at: new Date('2026-12-12T16:00:00Z') }], wed)).toMatch(/^2 things to do in Cape Town this weekend \(11–13 Dec\), including Sunset Jazz, Night Market\./);
     expect(weekendDescription('Durban', [], wed)).not.toMatch(/including/);
+  });
+  it('leads with events that start this weekend, not long runs that opened earlier', () => {
+    const season = { title: 'Christmas Show Season', starts_at: new Date('2026-12-03T17:00:00Z') };
+    const gig = { title: 'Saturday Gig', starts_at: new Date('2026-12-12T18:00:00Z') };
+    expect(weekendDescription('Cape Town', [season, gig], wed)).toMatch(/including Saturday Gig, Christmas Show Season\./);
   });
   it('lists event page URLs', () => expect((eventListJsonLd('x', [base]) as any).itemListElement[0].url).toMatch(/\/events\/4fe6cd46/));
 });

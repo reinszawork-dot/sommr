@@ -1,4 +1,5 @@
 import 'server-only';
+import { eventEndSql } from '@/lib/event-dates';
 import { CITIES } from '@/lib/cities';
 import { isTicketSite } from '@/lib/tickets';
 import { similarTitles } from '@/lib/titles';
@@ -156,7 +157,7 @@ export function groupDuplicates(events: DupEvent[]): DupEvent[][] {
 export async function findDuplicateGroups(): Promise<DupEvent[][]> {
   const rows = await query<DupEvent & Record<string, unknown>>(sql`
     select id, title, starts_at, city_slug, image_url, ticket_url, description, featured, status, created_at from events
-    where status in ('published', 'pending') and coalesce(ends_at, starts_at + interval '6 hours') > now()
+    where status in ('published', 'pending') and ${sql.raw(eventEndSql(''))} > now()
     order by starts_at`);
   return groupDuplicates(rows);
 }

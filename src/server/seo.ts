@@ -1,4 +1,5 @@
 import 'server-only';
+import { eventEndSql, isMultiDay, lastDay } from '@/lib/event-dates';
 import { getCity } from '@/lib/cities';
 import { dateKey, formatDayNumber, formatLongDate, formatMonthShort, formatTime, toSaIso } from '@/lib/time';
 import { query, sql } from './db';
@@ -38,8 +39,7 @@ const clip = (text: string, max: number) => {
 
 /** When an event happens, in South African time, as one line: "Saturday 20 December · 18:30". */
 export function eventDateLine(e: Pick<EventRow, 'starts_at' | 'ends_at' | 'all_day' | 'time_tbc'>): string {
-  const multiDay = e.ends_at && dateKey(e.ends_at) !== dateKey(e.starts_at);
-  const day = multiDay ? `${formatLongDate(e.starts_at)} – ${formatLongDate(e.ends_at!)}` : formatLongDate(e.starts_at);
+  const day = isMultiDay(e) ? `${formatLongDate(e.starts_at)} – ${formatLongDate(lastDay(e))}` : formatLongDate(e.starts_at);
   if (e.all_day || e.time_tbc) return day;
   return `${day} · ${formatTime(e.starts_at)}`;
 }
@@ -209,10 +209,13 @@ export function weekendLabel(now = new Date()): string {
 }
 
 /** Search and preview summary for a city's weekend page, naming real events only. */
-export function weekendDescription(cityName: string, events: Pick<EventRow, 'title'>[], now = new Date()): string {
+export function weekendDescription(cityName: string, events: Pick<EventRow, 'title' | 'starts_at'>[], now = new Date()): string {
   const when = `this weekend (${weekendLabel(now)})`;
   if (!events.length) return `Events in ${cityName} ${when}: gigs, markets, festivals and free things to do, updated daily on Somer.`;
-  const names = events.slice(0, 3).map((e) => e.title);
+  // Lead with what starts this weekend; shows and markets that opened weeks ago come after.
+  const firstDay = dateKey(dateWindow('weekend', now).from);
+  const fresh = (e: Pick<EventRow, 'starts_at'>) => (dateKey(e.starts_at) >= firstDay ? 0 : 1);
+  const names = [...events].sort((a, b) => fresh(a) - fresh(b)).slice(0, 3).map((e) => e.title);
   const count = events.length === 1 ? '1 thing' : `${events.length} things`;
   return clip(`${count} to do in ${cityName} ${when}, including ${names.join(', ')}. Gigs, markets and free events, updated daily.`, 200);
 }
@@ -238,12 +241,12 @@ export const xmlEscape = (text: string): string =>
 /** Serialises JSON-LD for a <script> tag without letting any text close the tag. */
 export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-/** Events for the sitemap: everything published that hasn't ended, plus the last 30 days (still useful pages). */
+/** Events for the sitemap: published events that haven't ended. Finished events drop out so search results only point to things people can still go to. */
 export async function sitemapEvents(): Promise<{ id: string; updated_at: Date; image_url: string | null }[]> {
   return query(sql`
     select id, updated_at, image_url from events
     where status = 'published'
-      and coalesce(ends_at, starts_at + interval '6 hours') >= now() - interval '30 days'
+      and ${sql.raw(eventEndSql(''))} > now()
     order by starts_at
     limit 40000`);
 }

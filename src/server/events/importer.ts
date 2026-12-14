@@ -1,4 +1,5 @@
 import 'server-only';
+import { eventEndSql } from '@/lib/event-dates';
 import { createHash } from 'node:crypto';
 import { CITIES, haversineKm } from '@/lib/cities';
 import { maybeOne, query, sql } from '../db';
@@ -199,7 +200,7 @@ export async function archiveExpired(): Promise<number> {
   const rows = await query(sql`
     update events set status = 'archived', updated_at = now()
     where status in ('published', 'pending')
-      and coalesce(ends_at, starts_at + interval '6 hours') < now() - interval '2 hours'
+      and ${sql.raw(eventEndSql(''))} < now() - interval '2 hours'
     returning id`);
   return rows.length;
 }

@@ -1,4 +1,5 @@
 import 'server-only';
+import { eventEndSql } from '@/lib/event-dates';
 import { addDays, dateKey, saMidnight, saParts } from '@/lib/time';
 import { maybeOne, query, sql } from '../db';
 import type { SqlFragment } from '../sql';
@@ -85,7 +86,8 @@ export function dateWindow(when: DateFilter = 'all', now = new Date()): { from: 
   }
 }
 
-const END = sql.raw(`coalesce(e.ends_at, e.starts_at + interval '6 hours')`);
+/** When an event is over (see `effectiveEnd` in lib/event-dates). An event is listed only while this is still ahead. */
+const END = sql.raw(eventEndSql('e'));
 
 function priceClause(p: PriceFilter | undefined): SqlFragment | null {
   switch (p) {
@@ -113,7 +115,7 @@ export async function listEvents(f: EventFilters, userId: string | null, now = n
   const dist = f.near ? distanceExpr(f.near.lat, f.near.lng) : null;
   const where = sql.and([
     sql`e.status = 'published'`,
-    sql`${END} >= ${from}`,
+    sql`${END} > ${from}`,
     sql`e.starts_at < ${to}`,
     f.city ? sql`e.city_slug = ${f.city}` : null,
     f.categories?.length ? sql`e.category_slug = any(${f.categories})` : null,
@@ -156,7 +158,7 @@ export async function eventsForDashboard(opts: {
     from events e
     left join event_sources s on s.id = e.source_ref
     left join saved_events se on se.event_id = e.id and se.user_id = ${opts.userId}
-    where e.status = 'published' and ${END} >= ${now} and e.starts_at < ${to} and ${local}
+    where e.status = 'published' and ${END} > ${now} and e.starts_at < ${to} and ${local}
     order by e.featured desc,
       (e.category_slug = any(${opts.categories}))::int desc,
       e.starts_at
@@ -187,7 +189,7 @@ export async function savedEvents(userId: string, includePast = false): Promise<
     from saved_events se join events e on e.id = se.event_id
     left join event_sources s on s.id = e.source_ref
     where se.user_id = ${userId} and e.status in ('published', 'cancelled', 'archived')
-      ${includePast ? sql.empty : sql`and ${END} >= now()`}
+      ${includePast ? sql.empty : sql`and ${END} > now()`}
     order by e.starts_at`);
 }
 
@@ -195,7 +197,7 @@ export async function savedEvents(userId: string, includePast = false): Promise<
 export async function eventCountsByCity(): Promise<Record<string, number>> {
   const rows = await query<{ city_slug: string; n: number }>(sql`
     select e.city_slug, count(*)::int as n from events e
-    where e.status = 'published' and ${END} >= now() and e.city_slug is not null
+    where e.status = 'published' and ${END} > now() and e.city_slug is not null
     group by e.city_slug`);
   return Object.fromEntries(rows.map((r) => [r.city_slug, r.n]));
 }

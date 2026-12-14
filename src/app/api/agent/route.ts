@@ -4,6 +4,7 @@ import { apiError, json } from '@/server/api';
 import { maybeOne, query, sql } from '@/server/db';
 import { env } from '@/server/env';
 import { CITIES, getCity } from '@/lib/cities';
+import { eventEndSql } from '@/lib/event-dates';
 import { similarTitles } from '@/lib/titles';
 import { isTicketSite } from '@/lib/tickets';
 import { getCategories } from '@/server/services/categories';
@@ -108,7 +109,7 @@ export async function GET(req: Request) {
       select id, title, starts_at, ends_at, time_tbc, sold_out, venue_name, city_slug, category_slug, price_min, is_free, ticket_url, source_url,
         image_url, cardinality(gallery) as extra_photos, featured
       from events where status = 'published' and starts_at < now() + interval '60 days'
-        and coalesce(ends_at, starts_at + interval '6 hours') > now()
+        and ${sql.raw(eventEndSql(''))} > now()
       order by starts_at limit 400`) });
   }
   if (list === 'places') {
