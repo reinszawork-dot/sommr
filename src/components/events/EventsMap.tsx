@@ -26,11 +26,14 @@ export function EventsMap({ events, center }: { events: EventPinData[]; center: 
 
   useEffect(() => {
     let cancelled = false;
+    // Read the box now: a page transition can empty the ref while the import loads.
+    const box = el.current;
+    if (!box) return;
     (async () => {
       const ml = await import('maplibre-gl');
-      if (cancelled || !el.current) return;
+      if (cancelled) return;
       ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
-      const map = new ml.Map({ container: el.current, style: MAP_STYLE_URL, center: [center.lng, center.lat], zoom: 11, attributionControl: { compact: true } });
+      const map = new ml.Map({ container: box, style: MAP_STYLE_URL, center: [center.lng, center.lat], zoom: 11, attributionControl: { compact: true } });
       mapRef.current = map;
       map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
       map.on('load', () => {

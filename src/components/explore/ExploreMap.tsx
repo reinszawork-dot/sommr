@@ -102,12 +102,15 @@ export function ExploreMap({
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
+    // Read the box now: React empties the ref while a page transition hides this page, which can be just when the import lands.
+    const box = mapEl.current;
+    if (!box) return;
     (async () => {
       const ml = await import('maplibre-gl');
-      if (cancelled || !mapEl.current) return;
+      if (cancelled) return;
       ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
-        container: mapEl.current,
+        container: box,
         style: MAP_STYLE_URL,
         center: [center.lng, center.lat],
         zoom: center.zoom,

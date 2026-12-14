@@ -10,12 +10,15 @@ export function MiniMap({ lat, lng, color = '#a8286e', label }: { lat: number; l
   useEffect(() => {
     let map: import('maplibre-gl').Map | null = null;
     let cancelled = false;
+    // Read the box now: a page transition can empty the ref while the import loads.
+    const box = el.current;
+    if (!box) return;
     (async () => {
       const ml = await import('maplibre-gl');
-      if (cancelled || !el.current) return;
+      if (cancelled) return;
       ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
-        container: el.current,
+        container: box,
         style: MAP_STYLE_URL,
         center: [lng, lat],
         zoom: 15,
