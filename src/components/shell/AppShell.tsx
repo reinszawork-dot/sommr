@@ -128,10 +128,13 @@ export function PageHeader({
   scene?: Scene;
 }) {
   // On phones a paragraph runs full width, so without buttons under it the panel grows to keep it above the palms.
+  // The beach party reads like an event poster: words centred between the palms, the stage under them.
+  const poster = scene === 'beach-party';
+  const room = poster ? 'pb-[250px] text-center sm:pb-[265px] lg:pb-[290px]' : `${children && !actions ? 'pb-[212px]' : 'pb-[132px]'} sm:pb-[150px]`;
   return (
-    <header className={`sunset mb-8 px-5 ${children && !actions ? 'pb-[212px]' : 'pb-[132px]'} pt-7 sm:px-8 sm:pb-[150px] sm:pt-9 lg:mb-10 lg:px-10`}>
+    <header className={`sunset mb-8 px-5 ${room} pt-7 sm:px-8 sm:pt-9 lg:mb-10 lg:px-10`}>
       <SunsetScene scene={scene} />
-      <div className="min-w-0 sm:max-w-[64%]">
+      <div className={`min-w-0 ${poster ? 'mx-auto sm:max-w-[58%]' : 'sm:max-w-[64%]'}`}>
         {eyebrow ? (
           <p className="script fade-in text-[1.35rem] leading-tight text-ink sm:text-2xl" style={{ animationDuration: '700ms' }}>
             {eyebrow}
@@ -146,7 +149,7 @@ export function PageHeader({
           </div>
         ) : null}
         {actions ? (
-          <div className="page-enter mt-5 flex flex-wrap gap-2" style={{ animationDelay: '340ms' }}>
+          <div className={`page-enter mt-5 flex flex-wrap gap-2 ${poster ? 'justify-center' : ''}`} style={{ animationDelay: '340ms' }}>
             {actions}
           </div>
         ) : null}
