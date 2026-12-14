@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { safeFetchBytes } from './safe-fetch';
-import { appIconSvg } from '@/lib/brand';
+import { markSvg } from '@/lib/brand';
 import { absoluteUrl } from './seo';
 
 /**
@@ -160,15 +160,15 @@ export async function ogImage(node: React.ReactElement): Promise<Response> {
 
 const svgUrl = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-// The app icon (the sunset mark on a plum tile), so the logo reads on any background.
-const ICON = svgUrl(appIconSvg());
+// The sunset mark with no background: 'light' for cream cards, 'dark' for the sunset.
+const MARK = { light: svgUrl(markSvg('light')), dark: svgUrl(markSvg('dark')) };
 
-/** The Somer wordmark: the app icon and SOMER in wide letters. */
-export function Wordmark({ size = 34, color = C.plum }: { size?: number; color?: string }) {
+/** The Somer wordmark: the sunset mark and SOMER in wide letters. */
+export function Wordmark({ size = 34, color = C.plum, tone = 'light' }: { size?: number; color?: string; tone?: 'light' | 'dark' }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.34 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.3 }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-      <img src={ICON} width={size * 1.15} height={size * 1.15} alt="" />
+      <img src={MARK[tone]} width={size * 1.6} height={size * 1.6 * (23 / 26)} alt="" />
       <div style={{ fontSize: size * 0.72, fontWeight: 800, letterSpacing: size * 0.18, color, lineHeight: 1 }}>SOMER</div>
     </div>
   );
@@ -250,7 +250,7 @@ export async function SiteCard({ photo }: { photo?: string | null }) {
     <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', fontFamily: 'Schibsted Grotesk' }}>
       {await SunsetBackdrop({ sunX: 650, palmsAt: 'none' })}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '48px 56px 112px' }}>
-        <Wordmark size={40} />
+        <Wordmark size={40} tone="dark" />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 800, padding: '6px 16px', borderRadius: 999, background: C.lemon, color: C.ink }}>
             {oneLine('Summer in South Africa')}
