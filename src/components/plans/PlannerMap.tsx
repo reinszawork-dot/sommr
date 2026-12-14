@@ -79,15 +79,18 @@ export function PlannerMap({
   });
 
   useEffect(() => {
+    // React can empty the ref during a page transition while the map code loads, so hold on to the box.
+    const box = el.current;
+    if (!box) return;
     let cancelled = false;
     let map: MlMap | null = null;
     let observer: ResizeObserver | null = null;
     (async () => {
       const ml = await import('maplibre-gl');
-      if (cancelled || !el.current) return;
+      if (cancelled) return;
       ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
-        container: el.current,
+        container: box,
         style: MAP_STYLE_URL,
         center: [anchor.lng, anchor.lat],
         zoom: 13,
@@ -97,7 +100,7 @@ export function PlannerMap({
       });
       mapRef.current = map;
       observer = new ResizeObserver(() => map?.resize());
-      observer.observe(el.current);
+      observer.observe(box);
       map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
       map.on('error', (e) => {
         if (!map?.isStyleLoaded() && /style|Failed to fetch/i.test(String(e.error?.message))) setFailed(true);
