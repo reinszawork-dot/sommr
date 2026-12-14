@@ -2,7 +2,8 @@
 
 /* ─────────────────────────────  Somer design tokens  ───────────────────────────── */
 @theme {
-  /* B5 "summer edition": white page, black type, five summer colours used as stickers and marks. */
+  /* "Summer in the clouds": white page, black type, and one sunset family of hot pink, neon orange and their
+     pale tints. Names are from the earlier palette: `sea` is now deep pink and `lemon` apricot. `leaf` (green) only means done/OK. */
   --color-cream: #ffffff;
   --color-paper: #ffffff;
   --color-sand: #f3f3f1;
@@ -13,18 +14,19 @@
   --color-ink-2: #262626;
   --color-ink-3: #5e5e5e;
 
-  --color-sun: #ff7a1a;
-  --color-sun-deep: #c2410c;
-  --color-sun-soft: #fff1cc;
-  --color-sea: #2f7de1;
-  --color-sea-deep: #1f5fb8;
-  --color-sea-soft: #e4f0ff;
+  --color-sun: #ff6a00;
+  --color-sun-deep: #b83a06;
+  --color-sun-soft: #ffe6d3;
+  --color-sea: #ff6fa3;
+  --color-sea-deep: #a80d55;
+  --color-sea-soft: #fff0f5;
   --color-leaf: #12a594;
   --color-leaf-soft: #ddf5f1;
-  --color-coral: #d63a3f;
-  --color-coral-soft: #ffe4e4;
-  --color-lemon: #ffd23f;
-  --color-mark: #ffe14d;
+  --color-coral: #db1465;
+  --color-coral-soft: #ffdbe8;
+  --color-peach: #fff3e6;
+  --color-lemon: #ffa45c;
+  --color-mark: #ffc896;
   --color-danger: #b4432f;
   --color-danger-soft: #f6e1dc;
 
@@ -121,13 +123,43 @@ body {
   /* The wave from the logo, drawn as a divider. */
   .wave-rule {
     height: 14px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff7a1a' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff6a00' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
       repeat-x left center / 40px 14px;
   }
   .wave-under {
     padding-bottom: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23db1465' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
       repeat-x left bottom / 34px 12px;
+  }
+
+  /* Photo wrappers: a pink-to-orange evening light, so every bundled photo sits in the same sky. */
+  .sunset {
+    isolation: isolate;
+  }
+  .sunset::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #ff4f93, #ff8a3d);
+    mix-blend-mode: soft-light;
+  }
+  .sunset::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(255 79 147 / 0.28), rgb(255 122 61 / 0.16));
+  }
+
+  /* Landing headline only: retro script in pink over the orange wave. */
+  .display.retro {
+    color: var(--color-coral);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff6a00' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   }
 
   .card-hover {
@@ -1286,7 +1318,7 @@ textarea,
   filter: saturate(1.15) sepia(0.18) brightness(1.02);
 }
 .cd[data-phase='night'] .cd-scene {
-  filter: saturate(0.6) brightness(0.58) hue-rotate(12deg);
+  filter: saturate(0.9) brightness(0.78);
 }
 .cd-waves path {
   fill: rgb(255 255 255 / 0.1);
@@ -1431,15 +1463,15 @@ textarea,
 }
 @keyframes bl-roll {
   to {
-    transform: translate3d(7.6px, 0, 0);
+    transform: translate3d(16px, 0, 0);
   }
 }
 @keyframes bl-rise {
   from {
-    transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
-    transform: translate3d(0, -1px, 0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

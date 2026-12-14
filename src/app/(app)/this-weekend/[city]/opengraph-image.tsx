@@ -34,7 +34,7 @@ export default async function Image({ params }: { params: Promise<{ city: string
         </div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
           {events.length ? <Sticker bg={C.coral} color={C.white} rotate={-4} size={28}>{`${events.length} ${events.length === 1 ? 'thing' : 'things'} to do`}</Sticker> : <Sticker bg={C.coral} color={C.white} rotate={-4} size={28}>Gigs & markets</Sticker>}
-          {free ? <Sticker bg={C.leaf} color={C.ink} rotate={3} size={28}>{`${free} free`}</Sticker> : null}
+          {free ? <Sticker bg={C.sun} color={C.ink} rotate={3} size={28}>{`${free} free`}</Sticker> : null}
         </div>
       </div>
       <div style={{ width: 430, height: 630, display: 'flex', position: 'relative', padding: 18 }}>
@@ -44,7 +44,7 @@ export default async function Image({ params }: { params: Promise<{ city: string
         ) : (
           <div style={{ width: 394, height: 594, borderRadius: 18, background: C.seaSoft, display: 'flex' }} />
         )}
-        <div style={{ position: 'absolute', right: 24, top: 10, width: 112, height: 112, borderRadius: 999, background: C.lemon, border: `6px solid ${C.white}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
+        <div style={{ position: 'absolute', right: 24, top: 10, width: 112, height: 112, borderRadius: 999, background: C.sun, border: `6px solid ${C.white}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
           <Art name="sun" size={74} color={C.ink} stroke={1.5} />
         </div>
       </div>

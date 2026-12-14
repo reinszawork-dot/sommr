@@ -97,7 +97,7 @@ export function PreferencesForm({
         <section key="city" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="city-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 1 of 2</p>
+              <p className="w-fit bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 1 of 2</p>
               <h1 id="city-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 Where are you spending summer?
               </h1>
@@ -140,7 +140,7 @@ export function PreferencesForm({
                     if (coords && !area) setCoords(null);
                   }}
                   className={`card card-hover relative flex h-24 flex-col justify-end p-4 text-left transition-colors ${
-                    active ? '!border-ink !bg-ink text-white' : `!border-transparent ${['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-leaf-soft'][i % 4]}`
+                    active ? '!border-ink !bg-ink text-white' : `!border-transparent ${['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-peach'][i % 4]}`
                   }`}
                 >
                   {active ? <Check size={16} className="absolute right-3 top-3" aria-hidden="true" /> : null}
@@ -182,7 +182,7 @@ export function PreferencesForm({
         <section key="interests" className={mode === 'onboarding' ? 'page-enter' : ''} aria-labelledby="interests-heading">
           {mode === 'onboarding' ? (
             <>
-              <p className="w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 2 of 2</p>
+              <p className="w-fit bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-black">Step 2 of 2</p>
               <h1 id="interests-heading" className="display wave-under mt-3 w-fit text-4xl sm:text-5xl">
                 What makes it summer for you?
               </h1>

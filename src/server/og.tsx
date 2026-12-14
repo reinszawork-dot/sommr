@@ -22,25 +22,25 @@ export const C = {
   ink: '#000000',
   ink2: '#262626',
   ink3: '#5e5e5e',
-  sun: '#ff7a1a',
-  sunSoft: '#fff1cc',
-  sea: '#2f7de1',
-  seaDeep: '#1f5fb8',
-  seaSoft: '#e4f0ff',
-  leaf: '#12a594',
-  leafSoft: '#ddf5f1',
-  coral: '#d63a3f',
-  coralSoft: '#ffe4e4',
-  lemon: '#ffd23f',
-  mark: '#ffe14d',
+  sun: '#ff6a00',
+  sunDeep: '#b83a06',
+  sunSoft: '#ffe6d3',
+  sea: '#ff6fa3',
+  seaDeep: '#a80d55',
+  seaSoft: '#fff0f5',
+  peach: '#fff3e6',
+  coral: '#db1465',
+  coralSoft: '#ffdbe8',
+  lemon: '#ffa45c',
+  mark: '#ffc896',
 };
 
 /** Date-block tones and their line drawings, as in the app (SummerArt). */
 export const TONES = [
   { bg: C.seaSoft, ink: C.seaDeep, art: 'sun' },
-  { bg: C.sunSoft, ink: '#a86f00', art: 'umbrella' },
+  { bg: C.sunSoft, ink: C.sunDeep, art: 'umbrella' },
   { bg: C.coralSoft, ink: C.coral, art: 'lolly' },
-  { bg: C.leafSoft, ink: '#0d7d70', art: 'palm' },
+  { bg: C.peach, ink: C.coral, art: 'palm' },
 ] as const;
 export function toneFor(key: string) {
   let h = 0;
@@ -151,9 +151,9 @@ export async function ogImage(node: React.ReactElement): Promise<Response> {
   });
 }
 
-// The app icon (sun over the sea), drawn without its square background.
+// The logo badge (sun over the sea).
 const MARK = `data:image/svg+xml;base64,${Buffer.from(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 10 24 18"><path d="M7.5 18.5a8.5 8.5 0 0 1 17 0Z" fill="#d9733b"/><path d="M4.5 22.6c1.9 0 1.9-1.3 3.8-1.3s1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3 1.9-1.3 3.8-1.3 1.9 1.3 3.8 1.3" stroke="#7aa3c8" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M8.3 26.6c1.9 0 1.9-1.2 3.8-1.2s1.9 1.2 3.8 1.2 1.9-1.2 3.8-1.2 1.9 1.2 3.8 1.2" stroke="#7aa3c8" stroke-opacity=".55" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ffd6e5"/><path d="M25.3 42.0L17.7 39.5M34.7 29.0L30.0 22.5M50.0 24.0L50.0 16.0M65.3 29.0L70.0 22.5M74.7 42.0L82.3 39.5" stroke="#ff6a00" stroke-width="4" stroke-linecap="round"/><path d="M30 52a20 20 0 0 1 40 0Z" fill="#ff6a00"/><path d="M18 62q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#1f5fb8" stroke-width="3.4" stroke-linecap="round"/><path d="M26 72q4-5 8 0t8 0q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#2f7de1" stroke-width="3.4" stroke-linecap="round"/><path d="M34 82q4-5 8 0t8 0q4-5 8 0t8 0" fill="none" stroke="#6fb4ff" stroke-width="3.4" stroke-linecap="round"/></svg>',
 ).toString('base64')}`;
 
 /** The Somer wordmark with its sun-over-the-sea mark. */
@@ -161,7 +161,7 @@ export function Wordmark({ size = 34, color = C.ink }: { size?: number; color?: 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.35 }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-      <img src={MARK} width={size * 1.33} height={size} alt="" />
+      <img src={MARK} width={size * 1.2} height={size * 1.2} alt="" />
       <div style={{ fontSize: size * 0.72, fontWeight: 800, letterSpacing: size * 0.16, color, lineHeight: 1 }}>SOMER</div>
     </div>
   );
@@ -174,7 +174,7 @@ export function SiteCard({ photo }: { photo?: string | null }) {
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '60px 64px' }}>
         <Wordmark size={40} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 800, padding: '4px 10px', background: C.leaf, color: C.ink }}>
+          <div style={{ display: 'flex', alignSelf: 'flex-start', fontSize: 26, fontWeight: 800, padding: '4px 10px', background: C.sun, color: C.ink }}>
             {oneLine('Summer in South Africa')}
           </div>
           <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 0.95, color: C.ink, marginTop: 26, display: 'flex', flexWrap: 'wrap' }}>
@@ -197,10 +197,11 @@ export function SiteCard({ photo }: { photo?: string | null }) {
         ) : (
           <div style={{ width: 394, height: 594, borderRadius: 18, background: C.seaSoft, display: 'flex' }} />
         )}
+        <div style={{ position: 'absolute', right: 18, top: 18, width: 394, height: 594, borderRadius: 18, display: 'flex', backgroundImage: 'linear-gradient(180deg, rgba(255,79,147,0.42), rgba(255,90,110,0.5))' }} />
         <div style={{ position: 'absolute', left: 36, bottom: 40, display: 'flex' }}>
           <Sticker bg={C.lemon} color={C.ink} rotate={-4} size={22}>Clifton, Cape Town</Sticker>
         </div>
-        <div style={{ position: 'absolute', right: 24, top: 10, width: 112, height: 112, borderRadius: 999, background: C.lemon, border: `6px solid ${C.white}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
+        <div style={{ position: 'absolute', right: 24, top: 10, width: 112, height: 112, borderRadius: 999, background: C.sun, border: `6px solid ${C.white}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(12deg)' }}>
           <Art name="sun" size={74} color={C.ink} stroke={1.5} />
         </div>
       </div>

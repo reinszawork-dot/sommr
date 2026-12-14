@@ -72,9 +72,9 @@ export function SummerArt({
 /** The four date-block tones, each with its own drawing. Picked from the event id so a card always looks the same. */
 export const SUMMER_TONES = [
   { bg: 'var(--color-sea-soft)', ink: 'var(--color-sea-deep)', art: 'sun' },
-  { bg: 'var(--color-sun-soft)', ink: '#a86f00', art: 'umbrella' },
+  { bg: 'var(--color-sun-soft)', ink: 'var(--color-sun-deep)', art: 'umbrella' },
   { bg: 'var(--color-coral-soft)', ink: 'var(--color-coral)', art: 'lolly' },
-  { bg: 'var(--color-leaf-soft)', ink: '#0d7d70', art: 'palm' },
+  { bg: 'var(--color-peach)', ink: 'var(--color-coral)', art: 'palm' },
 ] as const satisfies readonly { bg: string; ink: string; art: SummerArtName }[];
 
 export function summerTone(key: string) {

@@ -12,9 +12,11 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <div className="relative hidden overflow-hidden lg:block">
-        <Photo name="camps-bay" priority sizes="50vw" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-        <span className="absolute right-10 top-10 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white">
+        <div className="sunset absolute inset-0">
+          <Photo name="camps-bay" priority sizes="50vw" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#5c0b43]/80 via-[#8c1459]/15 to-transparent" />
+        <span className="absolute right-10 top-10 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-sun text-black ring-4 ring-white">
           <SummerArt name="sun" size={54} stroke={1.5} />
         </span>
         <div className="absolute inset-x-0 bottom-0 p-12 text-white">

@@ -61,7 +61,7 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
     >
       <Celebrate show={!!celebrate} label={celebrate ?? undefined} />
       {hero ? (
-        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-[#a86f00] opacity-70" />
+        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-sun-deep opacity-70" />
       ) : null}
 
       <div className="relative flex flex-wrap items-center gap-2">

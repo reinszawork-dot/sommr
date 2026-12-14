@@ -34,7 +34,7 @@ export default async function MySummerLayout({ children }: { children: React.Rea
           { label: 'Places visited', value: stats.places },
           { label: 'Challenges', value: stats.challenges },
         ].map((s, i) => (
-          <div key={s.label} className={`rounded-[18px] px-4 py-3 sm:px-5 sm:py-4 ${['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-leaf-soft'][i]}`}>
+          <div key={s.label} className={`rounded-[18px] px-4 py-3 sm:px-5 sm:py-4 ${['bg-sea-soft', 'bg-sun-soft', 'bg-coral-soft', 'bg-peach'][i]}`}>
             <dt className="eyebrow">{s.label}</dt>
             <dd className="display mt-1 text-[1.9rem] leading-none sm:text-[2.4rem]">
               <Counter value={s.value} />

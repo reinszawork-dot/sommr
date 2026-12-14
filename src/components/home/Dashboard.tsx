@@ -63,7 +63,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
       {/* ── Greeting & countdown ── */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
         <div className="flex flex-col justify-center py-2">
-          <p className="page-enter w-fit bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
+          <p className="page-enter w-fit bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
             {welcome ? `Welcome to Somer, ${firstName} · ` : ''}{weekday} · {loc.precise ? 'Near you' : loc.city.name}
           </p>
           <h1 className="display wave-under mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h1>
@@ -127,7 +127,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
 
         <Float duration={9} shadow={false} className="page-enter order-first h-full lg:order-none">
         <div className="relative h-full min-h-[260px] text-white lg:min-h-[300px]">
-        <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-20 sm:w-20">
+        <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-sun text-black ring-4 ring-white sm:h-20 sm:w-20">
           <SummerArt name="sun" size={42} stroke={1.5} />
         </span>
         <SummerCountdown
@@ -165,7 +165,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         <aside className="card flex flex-col p-6" aria-label="Your summer so far" style={{ ['--i' as string]: 4 }}>
           <div className="flex items-center justify-between">
             <h2 className="display flex items-center gap-2 text-[1.9rem]">
-              Your summer <SummerArt name="palm" size={30} stroke={1.6} className="text-[#0d7d70]" />
+              Your summer <SummerArt name="palm" size={30} stroke={1.6} className="text-coral" />
             </h2>
             <Link href="/challenges" className="text-sm font-medium text-sea-deep hover:underline">
               Badges
@@ -214,9 +214,9 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
       <nav aria-label="Quick links" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { href: '/explore', label: 'Explore', text: 'Beaches, braai spots & more', icon: Compass, tint: 'bg-sea-soft text-sea-deep' },
-          { href: '/whats-on', label: 'What’s On?', text: `Events in ${loc.city.name}`, icon: CalendarDays, tint: 'bg-sun-soft text-[#a86f00]' },
+          { href: '/whats-on', label: 'What’s On?', text: `Events in ${loc.city.name}`, icon: CalendarDays, tint: 'bg-sun-soft text-sun-deep' },
           { href: '/challenges', label: 'Challenges', text: 'Badges & history', icon: Trophy, tint: 'bg-coral-soft text-coral' },
-          { href: '/my-summer', label: 'My Summer', text: 'Memories & bucket list', icon: Sun, tint: 'bg-leaf-soft text-[#0d7d70]' },
+          { href: '/my-summer', label: 'My Summer', text: 'Memories & bucket list', icon: Sun, tint: 'bg-peach text-coral' },
         ].map(({ href, label, text, icon: Icon, tint }, i) => (
           <div key={href} data-reveal="" style={{ ['--i' as string]: i }}>
           <Link href={href} className="card card-hover group flex h-full items-center gap-3 p-4">

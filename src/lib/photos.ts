@@ -46,11 +46,8 @@ export const PHOTO_CREDITS: Partial<Record<PhotoKey, string>> = {
   'mac-mac-falls': 'Malcolmkjohn, CC BY 4.0',
 };
 
-/** South African scenes for the home countdown card: a different one on each visit. */
-export const COUNTDOWN_SCENES: PhotoKey[] = [
-  'camps-bay', 'cape-town', 'chapmans-peak', 'blouberg-table-mountain', 'boulders-penguins',
-  'storms-river', 'mac-mac-falls', 'blyde-canyon', 'bush-elephants', 'drakensberg',
-];
+/** Scenes for the home countdown card, a different one on each visit: warm, bright Cape beaches only (owner's choice). */
+export const COUNTDOWN_SCENES: PhotoKey[] = ['camps-bay', 'clifton-beach', 'muizenberg-huts'];
 
 /** Photo used for each Explore / What's On category in recommendation cards. */
 export const CATEGORY_PHOTOS: Record<string, PhotoKey> = {

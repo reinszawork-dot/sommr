@@ -1,3 +1,4 @@
+import { Shrikhand } from 'next/font/google';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ArrowRight, CalendarDays, Map } from 'lucide-react';
@@ -15,18 +16,20 @@ import { eventCountsByCity, eventsForDashboard } from '@/server/events/service';
 import { getCategoryMap } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
 
+// The landing headline's retro script; every other heading stays Schibsted Grotesk.
+const shrikhand = Shrikhand({ weight: '400', subsets: ['latin'], display: 'swap' });
+
 const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
   { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-sea-deep text-white' },
   { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns from Stellenbosch to Ballito.', photo: 'durban-pier', sticker: 'bg-coral text-white' },
   { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront', sticker: 'bg-sun text-black' },
-  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-leaf text-black' },
+  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-lemon text-black' },
 ];
 
-const CHIP_TINTS = ['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-leaf-soft'];
+const CHIP_TINTS = ['!bg-sea-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-peach'];
 
-/** Hero mosaic: real South African summer places, each named on a sticker. */
+/** Hero mosaic, beside the Cape Town drawing: real South African summer places, each named on a sticker. */
 const HERO: { photo: PhotoKey; sticker: string }[] = [
-  { photo: 'clifton-beach', sticker: 'bg-lemon text-black' },
   { photo: 'muizenberg-huts', sticker: 'bg-coral text-white rotate-3' },
   { photo: 'boulders-penguins', sticker: 'bg-sea-deep text-white -rotate-2' },
 ];
@@ -58,26 +61,36 @@ export function Welcome() {
       <main>
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
           <div className="relative grid h-[62vh] min-h-[420px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[70vh] sm:gap-3">
+            <figure className="hero-tile relative row-span-2 m-0 overflow-hidden rounded-[14px]" style={{ ['--i' as string]: 0 }}>
+              <picture>
+                <source media="(max-width: 639px)" srcSet="/art/cape-town-phone.svg" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- an SVG, nothing for the image optimiser to do */}
+                <img src="/art/cape-town.svg" alt="Drawing of Table Mountain at a pink sunset, with a sailing boat and king proteas" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-bottom" />
+              </picture>
+              <figcaption className="sticker absolute bottom-2.5 left-2.5 bg-lemon text-black">
+                Table Mountain<span className="hidden sm:inline">, Cape Town</span>
+              </figcaption>
+            </figure>
             {HERO.map((h, i) => (
-              <figure key={h.photo} className={`hero-tile photo-settle relative m-0 overflow-hidden rounded-[14px] ${i === 0 ? 'row-span-2' : ''}`} style={{ ['--i' as string]: i }}>
+              <figure key={h.photo} className="hero-tile photo-settle relative m-0 overflow-hidden rounded-[14px]" style={{ ['--i' as string]: i + 1 }}>
                 {/* Each tile drifts at its own depth as the page scrolls. */}
-                <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${8 + i * 3}%` }}>
-                  <Photo name={h.photo} priority={i === 0} sizes={i === 0 ? '(min-width: 640px) 55vw, 56vw' : '(min-width: 640px) 45vw, 44vw'} />
+                <div className="parallax-hero sunset absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${11 + i * 3}%` }}>
+                  <Photo name={h.photo} sizes="(min-width: 640px) 45vw, 44vw" />
                 </div>
                 <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>
                   {PHOTOS[h.photo].place}
                 </figcaption>
               </figure>
             ))}
-            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-lemon text-black ring-4 ring-white sm:h-24 sm:w-24">
+            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-sun text-black ring-4 ring-white sm:h-24 sm:w-24">
               <SummerArt name="sun" size={46} stroke={1.5} />
             </span>
           </div>
           <div className="px-2 pt-6 sm:px-2">
-            <p className="page-enter inline-block bg-leaf px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
+            <p className="page-enter inline-block bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-black">
               {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
             </p>
-            <h1 className="display wave-under mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]">
+            <h1 className={`display wave-under retro ${shrikhand.className} mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:text-[6.2rem]`}>
               <WordReveal delay={380}>Make this summer count.</WordReveal>
             </h1>
             <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
@@ -135,7 +148,7 @@ export function Welcome() {
               <div key={f.tag} data-reveal="image" style={{ ['--i' as string]: i % 2 }}>
               <article className="group relative h-full">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-md">
-                  <div className="parallax absolute inset-x-0 -inset-y-[8%]">
+                  <div className="parallax sunset absolute inset-x-0 -inset-y-[8%]">
                   <Photo name={f.photo} sizes="(min-width: 640px) 50vw, 100vw" className="transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105" />
                   </div>
                 </div>
@@ -155,17 +168,18 @@ export function Welcome() {
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
-          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[18px] bg-sea-deep px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-            <SummerArt name="shades" size={220} stroke={1.1} className="pointer-events-none absolute -bottom-12 -right-8 text-white/25" />
+          <div data-reveal="scale" className="relative grid gap-8 overflow-hidden rounded-[18px] bg-coral px-6 pb-36 pt-12 text-white sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
+            <img src="/art/clouds.svg" alt="" loading="lazy" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-top sm:h-32" />
             <div className="relative">
               <SummerArt name="sun" className="mb-3 text-lemon" />
               <h2 className="display text-[2.6rem] sm:text-5xl"><WordReveal trigger="scroll">Real places. Real events. No filler.</WordReveal></h2>
-              <p className="mt-4 max-w-xl leading-relaxed text-white/85">
+              <p className="mt-4 max-w-xl leading-relaxed text-white">
                 Places come from OpenStreetMap, events from ticketing partners and our own team. If we can’t verify it, we don’t list it — and past events disappear on their own.
               </p>
             </div>
             <div className="relative lg:text-right">
-              <Link href="/register" className="btn btn-lg bg-lemon text-black hover:bg-[#ffdc66]" data-magnetic="">
+              <Link href="/register" className="btn btn-lg bg-lemon text-black hover:bg-[#ffb67d]" data-magnetic="">
                 <span>Create your free account</span>
               </Link>
             </div>

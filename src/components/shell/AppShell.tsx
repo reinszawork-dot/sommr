@@ -29,7 +29,7 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
         <SidebarNav />
         <div className="mt-auto space-y-3">
           <div className="relative overflow-hidden rounded-[18px] bg-sun-soft px-4 py-3.5">
-            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-[#a86f00]" />
+            <SummerArt name="sun" size={64} stroke={1.4} className="absolute -right-3 -top-3 text-sun-deep" />
             <p className="eyebrow relative">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
             <p className="relative mt-1 text-sm text-ink-2">
               {season.phase === 'before' ? (
