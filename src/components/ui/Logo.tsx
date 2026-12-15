@@ -14,11 +14,13 @@ export function SunMark({ size = 34, className }: { size?: number; className?: s
   );
 }
 
-export function Logo({ className = '' }: { className?: string }) {
+/** The badge with the wordmark painted beside it in brush capitals. */
+export function Logo({ className = '', size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
+  const lg = size === 'lg';
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <SunMark />
-      <span className="text-[15px] font-semibold tracking-[0.22em] text-ink">SOMER</span>
+      <SunMark size={lg ? 44 : 34} />
+      <span className={`display translate-y-[0.06em] -rotate-3 ${lg ? 'text-[2.1rem]' : 'text-[1.6rem]'} leading-none text-ink`}>Somer</span>
     </span>
   );
 }

@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { absoluteUrl } from '@/server/seo';
 import { LogOut, Shield, Trophy } from 'lucide-react';
-import { Page } from '@/components/shell/AppShell';
-import { SunsetScene } from '@/components/ui/SunsetScene';
+import { Page, PageHeader } from '@/components/shell/AppShell';
 import { PreferencesForm } from '@/components/onboarding/PreferencesForm';
 import { ChangePasswordForm, DeleteAccountForm } from '@/components/profile/AccountForms';
 import { Avatar } from '@/components/ui/Avatar';
@@ -25,33 +24,33 @@ export default async function ProfilePage() {
   const city = getCity(user.citySlug);
   return (
     <Page>
-      <section className="sunset flex min-h-[340px] items-end px-3 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
-        <SunsetScene scene="penguins" />
-        <div className="poster-sheet flex max-w-[640px] flex-col items-start gap-5 px-5 pb-6 pt-6 sm:px-8">
-        <div className="flex items-center gap-5">
-          <Avatar name={user.displayName} size={76} />
-          <div>
-            <h1 className="display display-sunset text-[2.6rem] leading-[0.98] [overflow-wrap:anywhere] sm:text-5xl">{user.displayName}</h1>
-            <p className="mt-2 font-medium text-ink">
-              {city?.name ?? 'South Africa'}
-              {user.locationMode === 'device' ? ' · using your location' : ''} · member since {formatDateWithYear(user.createdAt)}
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {user.role === 'admin' ? (
-            <Link href="/admin" className="btn btn-ghost">
-              <Shield size={17} aria-hidden="true" /> Admin
-            </Link>
-          ) : null}
-          <form action={logoutAction}>
-            <button type="submit" className="btn btn-ghost">
-              <LogOut size={17} aria-hidden="true" /> Sign out
-            </button>
-          </form>
-        </div>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Your profile"
+        title={user.displayName}
+        scene="penguins"
+        actions={
+          <>
+            {user.role === 'admin' ? (
+              <Link href="/admin" className="btn btn-cream">
+                <Shield size={17} aria-hidden="true" /> Admin
+              </Link>
+            ) : null}
+            <form action={logoutAction}>
+              <button type="submit" className="btn btn-cream">
+                <LogOut size={17} aria-hidden="true" /> Sign out
+              </button>
+            </form>
+          </>
+        }
+      >
+        <span className="flex items-center gap-3">
+          <Avatar name={user.displayName} size={52} />
+          <span className="font-medium">
+            {city?.name ?? 'South Africa'}
+            {user.locationMode === 'device' ? ' · using your location' : ''} · member since {formatDateWithYear(user.createdAt)}
+          </span>
+        </span>
+      </PageHeader>
 
       <Link href="/challenges" className="card card-hover mt-8 flex items-center gap-4 p-5">
         <span className="grid h-12 w-12 place-items-center rounded-full bg-coral-soft text-pink-deep">

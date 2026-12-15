@@ -6,14 +6,16 @@ import { useEffect, useState } from 'react';
 import { m } from 'motion/react';
 import { CalendarDays, Compass, House, Route, Sun, Trophy, User, UserPlus } from 'lucide-react';
 import { SPRING } from '@/components/motion/MotionProvider';
+import { Swash } from '@/components/brand/Art';
+import { Logo } from '@/components/ui/Logo';
 
 export const NAV = [
   { href: '/', label: 'Home', icon: House },
   { href: '/explore', label: 'Explore', icon: Compass },
   { href: '/plans', label: 'Day plans', short: 'Plans', icon: Route },
   { href: '/whats-on', label: 'What’s On?', short: 'What’s On', icon: CalendarDays },
-  { href: '/challenges', label: 'Challenges', icon: Trophy },
-  { href: '/my-summer', label: 'My Summer', icon: Sun },
+  { href: '/challenges', label: 'Challenges', short: 'Challenge', icon: Trophy },
+  { href: '/my-summer', label: 'My Summer', short: 'Summer', icon: Sun },
   { href: '/profile', label: 'Profile', icon: User },
 ] as const;
 
@@ -41,40 +43,47 @@ function useOptimisticPath() {
   return [pending ?? pathname, setPending] as const;
 }
 
-export function SidebarNav({ guest = false }: { guest?: boolean }) {
+/**
+ * The masthead: the logo, the menu in condensed poster capitals with a painted swash under the
+ * page you are on, and a slot on the right for the account. The menu shows from laptop width;
+ * phones use the bottom bar.
+ */
+export function SiteHeader({ guest = false, children }: { guest?: boolean; children?: React.ReactNode }) {
   const [path, setPending] = useOptimisticPath();
-  const items: readonly NavItem[] = guest ? GUEST_NAV : NAV;
+  const items: readonly NavItem[] = guest ? GUEST_NAV : NAV.filter((n) => n.href !== '/profile');
   return (
-    <nav aria-label="Main" className="mt-10 flex flex-col gap-1">
-      {items.map(({ href, label, icon: Icon }) => {
-        const active = isActive(path, href);
-        return (
-          <Link
-            key={href}
-            href={href}
-            onClick={() => setPending(href)}
-            aria-current={active ? 'page' : undefined}
-            className={`group relative flex h-11 items-center gap-3 rounded-2xl px-3.5 text-[0.95rem] font-medium transition-colors duration-300 ${
-              active ? 'text-ink' : 'text-ink-2 hover:bg-sand/70 hover:text-ink'
-            }`}
-          >
-            {active ? (
-              <m.span layoutId="sidebar-pill" transition={SPRING.layout} className="absolute inset-0 rounded-2xl bg-sea-soft" aria-hidden="true" />
-            ) : null}
-            <Icon
-              size={19}
-              strokeWidth={active ? 2.1 : 1.8}
-              className={`icon-wiggle relative transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3 group-hover:text-ink-2'}`}
-              aria-hidden="true"
-            />
-            <span className="relative">{label}</span>
-            {active ? (
-              <m.span layoutId="sidebar-dot" transition={SPRING.layout} className="absolute right-3 h-1.5 w-1.5 rounded-full bg-pink" aria-hidden="true" />
-            ) : null}
-          </Link>
-        );
-      })}
-    </nav>
+    <header className="masthead sticky top-0 z-40">
+      <div className="mx-auto flex h-[var(--top-h)] max-w-[1320px] items-center gap-6 px-4 sm:px-6 lg:px-10">
+        <Link href="/" aria-label="Somer home" className="shrink-0" onClick={() => setPending('/')}>
+          <Logo />
+        </Link>
+        <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
+          <ul className="flex items-center gap-1 xl:gap-2">
+            {items.map(({ href, label }) => {
+              const active = isActive(path, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setPending(href)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`hand relative block px-3 py-2 text-[1.08rem] uppercase tracking-[0.05em] transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-2 hover:text-pink-deep'}`}
+                  >
+                    {active ? (
+                      <m.span layoutId="nav-swash" transition={SPRING.layout} className="absolute inset-x-1.5 bottom-0.5 h-2.5" aria-hidden="true">
+                        <Swash className="h-full w-full" />
+                      </m.span>
+                    ) : null}
+                    <span className="relative">{label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 lg:ml-0">{children}</div>
+      </div>
+    </header>
   );
 }
 
@@ -82,7 +91,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
   const [path, setPending] = useOptimisticPath();
   const items: NavItem[] = guest ? [...GUEST_NAV, GUEST_JOIN] : NAV.filter((n) => n.href !== '/profile');
   return (
-    <nav aria-label="Main" className="pb-safe fixed inset-x-0 bottom-0 z-50 glass border-t border-line/80 lg:hidden">
+    <nav aria-label="Main" className="bottom-bar pb-safe fixed inset-x-0 bottom-0 z-50 lg:hidden">
       <ul className="mx-auto flex h-[var(--bottom-nav-h)] max-w-lg items-stretch justify-around px-1">
         {items.map((item) => {
           const { href, label, icon: Icon } = item;
@@ -93,17 +102,17 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
                 href={href}
                 onClick={() => setPending(href)}
                 aria-current={active ? 'page' : undefined}
-                className="group relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.68rem] font-medium"
+                className="hand group relative flex flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap text-[0.72rem] uppercase tracking-[0.03em] min-[380px]:text-[0.78rem]"
               >
                 <span className="relative grid h-8 w-12 place-items-center">
                   {active ? (
-                    <m.span layoutId="bottom-pill" transition={SPRING.layout} className="absolute inset-0 rounded-full bg-sea-soft" aria-hidden="true" />
+                    <m.span layoutId="bottom-pill" transition={SPRING.layout} className="absolute inset-0 rounded-[10px] bg-lemon" aria-hidden="true" />
                   ) : null}
                   <m.span className="relative" animate={active ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-                    <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`} aria-hidden="true" />
+                    <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-cream'}`} aria-hidden="true" />
                   </m.span>
                 </span>
-                <span className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-3'}`}>{item.short ?? label}</span>
+                <span className={`transition-colors duration-300 ${active ? 'text-lemon' : 'text-cream'}`}>{item.short ?? label}</span>
               </Link>
             </li>
           );

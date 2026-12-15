@@ -9,7 +9,7 @@ import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
-import { SummerArt } from '@/components/ui/SummerArt';
+import { Palm, Sun as SunArt } from '@/components/brand/Art';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
@@ -128,7 +128,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         <Float duration={9} shadow={false} className="page-enter order-first h-full lg:order-none">
         <div className="relative h-full min-h-[260px] text-white lg:min-h-[300px]">
         <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-lemon text-ink ring-4 ring-cream sm:h-20 sm:w-20">
-          <SummerArt name="sun" size={42} stroke={1.5} />
+          <SunArt className="h-[42px] w-[42px]" spin={false} stripe="var(--color-coral)" />
         </span>
         <SummerCountdown
           scene={COUNTDOWN_SCENES[Math.floor(Math.random() * COUNTDOWN_SCENES.length)]}
@@ -165,7 +165,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         <aside className="card flex flex-col p-6" aria-label="Your summer so far" style={{ ['--i' as string]: 4 }}>
           <div className="flex items-center justify-between">
             <h2 className="display flex items-center gap-2 text-[1.9rem]">
-              Your summer <SummerArt name="palm" size={30} stroke={1.6} className="text-pink-deep" />
+              Your summer <Palm className="inline-block h-9 w-9 align-middle" sway={false} />
             </h2>
             <Link href="/challenges" className="text-sm font-medium text-sea-ink hover:underline">
               Badges

@@ -6,13 +6,13 @@ import { WordReveal } from '@/components/motion/WordReveal';
 import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, CalendarPlus, Clock, ExternalLink, MapPin, Navigation, Ticket, User } from 'lucide-react';
 import { Page } from '@/components/shell/AppShell';
-import { CategoryPill } from '@/components/common/CategoryGlyph';
 import { MiniMap } from '@/components/common/MiniMap';
 import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
-import { DatePanel } from '@/components/events/EventCard';
+import { Barcode, DatePanel, StubDate, TicketArt, artFor, toneFor } from '@/components/events/EventCard';
+import { WaveBand } from '@/components/brand/Art';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
@@ -70,6 +70,11 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
   const photos = [e.image_url, ...e.gallery].filter((p): p is string => !!p);
   const linkLabel = !ticketLink ? 'Event info' : e.is_free ? 'Event details' : 'Get tickets';
   const photoHost = (() => { try { return new URL(e.image_url ?? '').hostname.replace(/^www\./, ''); } catch { return null; } })();
+  const tone = toneFor(e.id);
+  const art = artFor(e);
+  // Paper is the page colour, so a paper ticket gets a turquoise poster instead.
+  const posterBg = tone.body.startsWith('bg-paper') ? 'bg-sea' : tone.body.split(' ')[0];
+  const dark = tone.body.includes('text-cream');
   const location = [e.venue_name, e.address && e.address !== e.venue_name ? e.address : null, !e.address ? city?.name : null].filter(Boolean).join(', ');
 
   return (
@@ -78,9 +83,34 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
         // schema.org Event, so Google can show this in its event listings.
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
       ) : null}
-      <Link href="/whats-on" transitionTypes={['nav-back']} className="group mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
-        <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
-      </Link>
+      {/* The poster: the event's colourway, its drawing, the name in brush capitals. */}
+      <header className={`sunset banner ${posterBg} ${dark ? 'scene-dark' : 'scene-light'} -mt-6 mb-10 pb-16 pt-6 sm:pb-20 lg:-mt-10`}>
+        <span className="scene-dots absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute right-[-6%] top-4 flex h-[9.5rem] w-[55%] items-end justify-end sm:bottom-10 sm:top-auto sm:h-[78%] sm:w-[38%] lg:right-[4%]" aria-hidden="true">
+          <TicketArt kind={art} className={art === 'camper' ? 'w-full' : 'h-full'} />
+        </div>
+        <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
+          <Link href="/whats-on" transitionTypes={['nav-back']} className="banner-text group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+            <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
+          </Link>
+          <div className="mt-[7.5rem] max-w-[700px] sm:mt-10 lg:mt-14">
+            {cat ? <p className="banner-tag">{cat.label}</p> : null}
+            <h1 className={`display display-poster mt-4 leading-[0.95] ${e.title.length > 42 ? 'text-[2.1rem] sm:text-[2.9rem] lg:text-[3.4rem]' : 'text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem]'}`}>
+              <WordReveal delay={120}>{e.title}</WordReveal>
+            </h1>
+            <p className="banner-text hand page-enter mt-4 text-[1.15rem] uppercase leading-snug tracking-[0.06em] sm:text-[1.3rem]" style={{ animationDelay: '260ms' }}>
+              {eventDateLine(e)}
+              {e.venue_name || city ? <span className="block">{[e.venue_name, city?.name].filter(Boolean).join(', ')}</span> : null}
+            </p>
+            <div className="banner-text page-enter mt-4 flex flex-wrap gap-2" style={{ animationDelay: '320ms' }}>
+              {price ? <span className="ticket-chip">{price}</span> : null}
+              {e.sold_out ? <span className="ticket-chip">Sold out</span> : null}
+              {e.featured ? <span className="ticket-chip">Editor’s pick</span> : null}
+            </div>
+          </div>
+        </div>
+        <WaveBand className="absolute inset-x-0 -bottom-px h-7 w-full sm:h-10" fill="var(--color-cream)" crest="color-mix(in srgb, var(--color-cream) 45%, transparent)" />
+      </header>
 
       {e.status === 'cancelled' ? (
         <div role="alert" className="mb-6 flex items-center gap-3 rounded-2xl bg-danger-soft px-5 py-4 text-danger">
@@ -91,13 +121,13 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
           <Clock size={20} aria-hidden="true" /> This event has ended{e.status === 'archived' && !ended ? ' or is no longer listed by its source' : ''}.
         </div>
       ) : e.status !== 'published' ? (
-        <div className="mb-6 rounded-2xl bg-sun-soft px-5 py-4 text-sm text-sun-deep">Admin preview — status: {e.status}</div>
+        <div className="mb-6 rounded-2xl bg-sun-soft px-5 py-4 text-sm text-brick">Admin preview — status: {e.status}</div>
       ) : null}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <ViewTransition name={`event-media-${e.id}`} share="morph" default="none">
-          <div className="relative overflow-hidden rounded-md">
+          <div className="relative overflow-hidden rounded-[14px] border-2 border-ink shadow-[4px_5px_0_var(--color-ink)] empty:hidden">
             {photos.length ? (
               <EventGallery photos={photos} title={e.title} />
             ) : (
@@ -112,27 +142,27 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
           ) : (
             <p className="mt-2 text-xs text-ink-3">No photos of this event yet. Our scouts add the organiser’s photos as they find them.</p>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <CategoryPill category={cat} />
-            {price ? <span className="tag tag-sea">{price}</span> : null}
-            {e.sold_out ? <span className="tag tag-danger">Sold out</span> : null}
-            {e.featured ? <span className="tag tag-sun">Editor’s pick</span> : null}
-          </div>
-          <h1 className="display mt-3 text-[2.6rem] sm:text-5xl">
-            <WordReveal delay={180}>{e.title}</WordReveal>
-          </h1>
-          {e.featured_note ? <p className="mt-4 rounded-2xl bg-sun-soft/70 px-4 py-3 text-ink-2">{e.featured_note}</p> : null}
+          {e.featured_note ? (
+            <p className="mt-6 -rotate-1 rounded-[10px] bg-lemon px-5 py-4 text-ink shadow-[3px_4px_0_var(--color-ink)]">
+              <span className="hand block text-[0.95rem] uppercase tracking-[0.1em]">Why we picked it</span>
+              {e.featured_note}
+            </p>
+          ) : null}
+          <h2 className="display display-print mt-10 text-[2.2rem] sm:text-[2.6rem]">About the event</h2>
           {e.description ? (
-            <ExpandableText text={e.description} className="prose-sommr mt-6 max-w-2xl" />
+            <ExpandableText text={e.description} className="prose-sommr mt-4 max-w-2xl" />
           ) : (
-            <p className="mt-6 text-ink-3">The organiser hasn’t shared a description. Check the ticket page for details.</p>
+            <p className="mt-4 text-ink-3">The organiser hasn’t shared a description. Check the ticket page for details.</p>
           )}
         </div>
 
         <aside className="stagger space-y-4" style={{ ['--stagger' as string]: '120ms' }}>
-          <div className="card space-y-4 p-6" style={{ ['--i' as string]: 2 }}>
+          <div className="ticket-wrap" style={{ ['--i' as string]: 2 }}>
+          <div className="ticket ticket-v flex flex-col bg-paper">
+          <div className="space-y-4 p-6 pb-7">
+            <p className="hand text-[1.05rem] uppercase tracking-[0.14em] text-brick">{ended ? 'This one’s done' : 'Admit one'}</p>
             <div className="flex items-start gap-3">
-              <Clock size={19} className="mt-0.5 text-sun-deep" aria-hidden="true" />
+              <Clock size={19} className="mt-0.5 text-brick" aria-hidden="true" />
               <div>
                 <p className="font-semibold">{multiDay ? `${formatLongDate(e.starts_at)} – ${formatLongDate(lastDay(e))}` : formatLongDate(e.starts_at)}</p>
                 <p className="text-sm text-ink-3">
@@ -148,7 +178,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             </div>
             {location ? (
               <div className="flex items-start gap-3">
-                <MapPin size={19} className="mt-0.5 text-sun-deep" aria-hidden="true" />
+                <MapPin size={19} className="mt-0.5 text-brick" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">{e.venue_name ?? 'Venue'}</p>
                   <p className="text-sm text-ink-3">{[e.address, city?.name].filter(Boolean).join(' · ')}</p>
@@ -157,7 +187,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             ) : null}
             {e.organiser ? (
               <div className="flex items-start gap-3">
-                <User size={19} className="mt-0.5 text-sun-deep" aria-hidden="true" />
+                <User size={19} className="mt-0.5 text-brick" aria-hidden="true" />
                 <p className="text-sm">
                   Hosted by <span className="font-semibold">{e.organiser}</span>
                 </p>
@@ -165,7 +195,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             ) : null}
             {!ended ? (
               <div className="flex items-start gap-3">
-                <Ticket size={19} className="mt-0.5 text-sun-deep" aria-hidden="true" />
+                <Ticket size={19} className="mt-0.5 text-brick" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">{e.sold_out ? 'Sold out' : e.is_free ? 'Free entry' : price ?? 'Price not listed'}</p>
                   <p className="text-sm text-ink-3">
@@ -184,8 +214,16 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
                 <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null, e.id)} label={e.title} />
               </div>
             ) : null}
+          </div>
+          <div className={`ticket-stub flex h-[4.75rem] items-center justify-between gap-4 px-6 ${tone.stub}`}>
+            <StubDate event={e} />
+            <Barcode className="h-8 !w-24" />
+          </div>
+          </div>
+          </div>
+          <div className="space-y-4">
             {!ended && e.status === 'published' ? (
-              <div className="rounded-2xl bg-sun-soft p-4">
+              <div className="rounded-[12px] border-2 border-ink bg-sea-soft p-4">
                 <p className="mb-3 text-sm font-medium text-ink-2">Going with friends? Send it to the group chat.</p>
                 <WhatsAppButton
                   text={`${e.title}

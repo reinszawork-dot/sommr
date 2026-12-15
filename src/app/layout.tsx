@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Londrina_Solid, Luckiest_Guy, Pacifico, Schibsted_Grotesk } from 'next/font/google';
+import { Anton, Knewave, Mr_Dafoe, Schibsted_Grotesk } from 'next/font/google';
 import { Suspense } from 'react';
 import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { MOTION_BOOT_SCRIPT, MotionEffects } from '@/components/motion/MotionEffects';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { NavProgress } from '@/components/motion/NavProgress';
+import { ArtDefs } from '@/components/brand/Art';
 import { ConfirmProvider } from '@/components/ui/Confirm';
 import { ToastProvider } from '@/components/ui/Toast';
 import { env } from '@/server/env';
@@ -12,12 +13,12 @@ import './globals.css';
 
 // One variable font file for every weight: headings and body share Schibsted Grotesk.
 const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
-// Script for a few accent words on the sunset (the .script class); never body text.
-const pacifico = Pacifico({ subsets: ['latin'], weight: '400', variable: '--font-pacifico', display: 'swap' });
-// Festival poster headlines: bouncy chunky capitals (the .display class).
-const luckiest = Luckiest_Guy({ subsets: ['latin'], weight: '400', variable: '--font-luckiest', display: 'swap' });
-// Hand-painted letters for dates, stickers and torn-paper labels (the .hand class).
-const londrina = Londrina_Solid({ subsets: ['latin'], weight: ['400', '900'], variable: '--font-londrina', display: 'swap' });
+// Brush capitals for headlines and the wordmark (the .display class).
+const knewave = Knewave({ subsets: ['latin'], weight: '400', variable: '--font-knewave', display: 'swap' });
+// Condensed poster capitals for tickets, dates, labels and buttons (the .hand class).
+const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' });
+// Sign-painter script for a few short flourishes (the .script class); never body text.
+const dafoe = Mr_Dafoe({ subsets: ['latin'], weight: '400', variable: '--font-dafoe', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Somer — Make this summer count', template: '%s · Somer' },
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#c9efe6',
+  themeColor: '#fff4df',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -48,11 +49,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The boot script adds data-motion before React hydrates, hence suppressHydrationWarning.
-    <html lang="en-ZA" className={`${schibsted.variable} ${pacifico.variable} ${luckiest.variable} ${londrina.variable}`} suppressHydrationWarning>
+    <html lang="en-ZA" className={`${schibsted.variable} ${knewave.variable} ${anton.variable} ${dafoe.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
+        <ArtDefs />
         <MotionProvider>
           <ToastProvider>
             <ConfirmProvider>{children}</ConfirmProvider>

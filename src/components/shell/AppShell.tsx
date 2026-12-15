@@ -3,12 +3,12 @@ import { ViewTransition } from 'react';
 import { Shield } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { WordReveal } from '@/components/motion/WordReveal';
-import { Logo } from '@/components/ui/Logo';
-import { SunsetScene, type Scene } from '@/components/ui/SunsetScene';
+import { SunsetScene, sceneTone, type Scene } from '@/components/ui/SunsetScene';
+import { WaveBand } from '@/components/brand/Art';
 import { getCity } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import type { SessionUser } from '@/server/auth';
-import { BottomNav, SidebarNav } from './NavLinks';
+import { BottomNav, SiteHeader } from './NavLinks';
 
 export function AppShell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
   const season = seasonState();
@@ -21,69 +21,20 @@ export function AppShell({ user, children }: { user: SessionUser; children: Reac
       >
         Skip to content
       </a>
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[var(--sidebar-w)] flex-col border-r border-line bg-cream px-5 py-7 lg:flex">
-        <Link href="/" aria-label="Somer home" className="px-2">
-          <Logo />
-        </Link>
-        <SidebarNav />
-        <div className="mt-auto space-y-3">
-          <div className="summer-glass px-4 py-3.5">
-            <svg viewBox="0 0 48 48" width={50} height={50} className="summer-glass-sun" aria-hidden="true">
-              <path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.150 9.150l4.250 4.250M34.600 34.600l4.250 4.250M9.150 38.850l4.250-4.250M34.600 13.400l4.250-4.250" />
-              <circle cx="24" cy="24" r="9.5" />
-            </svg>
-            <p className="eyebrow relative !text-ink-2">{season.phase === 'before' ? 'Summer starts in' : 'Summer'}</p>
-            <p className="relative mt-1 text-sm text-ink-2">
-              {season.phase === 'before' ? (
-                <>
-                  <span className="display text-2xl text-ink">{season.daysUntil}</span> days
-                </>
-              ) : (
-                <>
-                  Day <span className="display text-2xl text-ink">{season.day}</span> of {season.totalDays}
-                </>
-              )}
-            </p>
-            {season.phase === 'during' ? (
-              <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/70">
-                <div className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-pink),var(--color-sun))]" style={{ width: `${Math.round(season.progress * 100)}%` }} />
-              </div>
-            ) : null}
-          </div>
-          {user.role === 'admin' ? (
-            <Link href="/admin" className="flex h-10 items-center gap-2.5 rounded-2xl px-3.5 text-sm font-medium text-ink-2 hover:bg-sand">
-              <Shield size={17} className="text-ink-3" aria-hidden="true" /> Admin
-            </Link>
-          ) : null}
-          <Link href="/profile" className="flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-sand">
-            <Avatar name={user.displayName} size={36} />
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold">{user.displayName}</span>
-              <span className="block truncate text-xs text-ink-3">{city?.name ?? 'South Africa'}</span>
-            </span>
+      <SiteHeader>
+        <span className="season-tag hand hidden text-[0.95rem] uppercase tracking-[0.05em] xl:inline-flex">
+          {season.phase === 'before' ? `${season.daysUntil} days to summer` : `Day ${season.day} of summer`}
+        </span>
+        {user.role === 'admin' ? (
+          <Link href="/admin" className="btn btn-icon btn-sm text-ink-2 hover:bg-sea-soft" aria-label="Admin">
+            <Shield size={18} aria-hidden="true" />
           </Link>
-        </div>
-      </aside>
-
-      {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between glass border-b border-line/70 px-4 lg:hidden">
-        <Link href="/" aria-label="Somer home">
-          <Logo />
+        ) : null}
+        <Link href="/profile" aria-label={`Your profile (${user.displayName}${city ? `, ${city.name}` : ''})`} className="rounded-full p-0.5 ring-2 ring-transparent transition hover:ring-pink">
+          <Avatar name={user.displayName} size={36} />
         </Link>
-        <div className="flex items-center gap-1">
-          {user.role === 'admin' ? (
-            <Link href="/admin" className="btn btn-icon btn-sm text-ink-2" aria-label="Admin">
-              <Shield size={18} aria-hidden="true" />
-            </Link>
-          ) : null}
-          <Link href="/profile" aria-label="Your profile" className="rounded-full p-1">
-            <Avatar name={user.displayName} size={32} />
-          </Link>
-        </div>
-      </header>
-
-      <div className="lg:pl-[var(--sidebar-w)]">{children}</div>
+      </SiteHeader>
+      <div>{children}</div>
       <BottomNav />
     </div>
   );
@@ -118,39 +69,42 @@ export function PageHeader({
   title,
   children,
   actions,
-  scene,
+  scene = 'palms',
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
-  /** The photo in the banner: each menu page has its own. */
+  /** The page's poster: each menu page has its own colour and drawing. */
   scene?: Scene;
 }) {
-  // The photo fills the banner; the title sits on a torn sheet of poster paper, Tropicana style.
+  // A full-width poster band in the page's colour, its drawing on the right, rolling into the paper below.
   return (
-    <header className="sunset mb-8 flex min-h-[340px] items-end px-3 pb-14 pt-24 sm:min-h-[400px] sm:px-6 sm:pb-16 sm:pt-28 lg:mb-10 lg:px-8">
+    <header className={`sunset banner ${sceneTone(scene)} -mt-6 mb-10 flex min-h-[440px] items-end pb-16 pt-[13.5rem] sm:min-h-[400px] sm:pb-20 sm:pt-24 lg:-mt-10 lg:mb-12 lg:min-h-[440px]`}>
       <SunsetScene scene={scene} />
-      <div className="poster-sheet relative min-w-0 max-w-[680px] px-5 pb-6 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
-        {eyebrow ? (
-          <p className="eyebrow fade-in" style={{ animationDuration: '700ms' }}>
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1 className="display display-poster mt-1.5 text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
-          <WordReveal glyphs>{title}</WordReveal>
-        </h1>
-        {children ? (
-          <div className="page-enter mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-2" style={{ animationDelay: '260ms' }}>
-            {children}
-          </div>
-        ) : null}
-        {actions ? (
-          <div className="page-enter mt-5 flex flex-wrap gap-2" style={{ animationDelay: '340ms' }}>
-            {actions}
-          </div>
-        ) : null}
+      <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[620px]">
+          {eyebrow ? (
+            <p className="banner-tag fade-in" style={{ animationDuration: '700ms' }}>
+              {eyebrow}
+            </p>
+          ) : null}
+          <h1 className="display display-poster mt-3 text-[2.9rem] leading-[0.95] sm:text-[3.6rem] lg:text-[4.4rem]">
+            <WordReveal>{title}</WordReveal>
+          </h1>
+          {children ? (
+            <div className="banner-text page-enter mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed" style={{ animationDelay: '260ms' }}>
+              {children}
+            </div>
+          ) : null}
+          {actions ? (
+            <div className="page-enter mt-6 flex flex-wrap gap-2.5" style={{ animationDelay: '340ms' }}>
+              {actions}
+            </div>
+          ) : null}
+        </div>
       </div>
+      <WaveBand className="banner-foot absolute inset-x-0 -bottom-px h-7 w-full sm:h-10" fill="var(--color-cream)" crest="color-mix(in srgb, var(--color-cream) 45%, transparent)" />
     </header>
   );
 }

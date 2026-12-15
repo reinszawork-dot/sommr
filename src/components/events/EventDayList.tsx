@@ -19,7 +19,7 @@ export function EventDayList({ events, categories, showDistance = false, from = 
         const d = new Date(`${key}T12:00:00+02:00`);
         return (
           <section key={key} aria-labelledby={`day-${key}`}>
-            <h2 id={`day-${key}`} className="sticky top-14 z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-cream px-1 py-2 lg:top-0">
+            <h2 id={`day-${key}`} className="sticky top-[calc(var(--top-h)+6px)] z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-cream px-1 py-2">
               {['Today', 'Tomorrow'].includes(relativeDay(d)) ? (
                 <>
                   <span className="display text-[1.8rem]">{relativeDay(d)}</span>

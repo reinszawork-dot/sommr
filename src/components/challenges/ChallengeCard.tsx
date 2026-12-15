@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react';
 import { Camera, Check, Compass, Lightbulb, Shuffle, Undo2 } from 'lucide-react';
 import { Celebrate } from '@/components/common/Celebrate';
 import { Spinner } from '@/components/ui/Spinner';
-import { SummerArt } from '@/components/ui/SummerArt';
+import { Sun } from '@/components/brand/Art';
 import { useToast } from '@/components/ui/Toast';
 import { completeChallengeAction, swapChallengeAction, undoChallengeAction } from '@/server/actions/activity';
 
@@ -61,11 +61,11 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
     >
       <Celebrate show={!!celebrate} label={celebrate ?? undefined} />
       {hero ? (
-        <SummerArt name="sun" size={150} stroke={1.1} className="pointer-events-none absolute -bottom-8 -right-8 text-sun-deep opacity-60" />
+        <Sun className="pointer-events-none absolute -bottom-8 -right-8 h-[150px] w-[150px] opacity-60" spin={false} />
       ) : null}
 
       <div className="relative flex flex-wrap items-center gap-2">
-        <span className="sticker bg-pink text-ink">
+        <span className="sticker bg-pink-deep text-cream">
           {c.period === 'daily' ? 'Today’s challenge' : 'This week'}
         </span>
         <span className={`tag ${hero ? '!bg-paper' : ''}`}>{COST[c.cost]}</span>

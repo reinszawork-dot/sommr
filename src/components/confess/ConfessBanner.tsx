@@ -5,8 +5,8 @@ import { ArrowUpRight } from 'lucide-react';
 export function ConfessBanner({ className = '' }: { className?: string }) {
   return (
     <Link href="/confess" className={`card card-hover group flex flex-wrap items-center gap-4 p-5 ${className}`}>
-      <span className="sticker bg-pink text-ink">#SomerConfessions</span>
-      <span className="min-w-0 flex-1">
+      <span className="sticker -rotate-2 bg-pink-deep text-cream">#SomerConfessions</span>
+      <span className="min-w-[14rem] flex-1">
         <span className="block font-semibold">Confess your summer, anonymously</span>
         <span className="block text-sm text-ink-3">The best ones get posted on @mysomer. No names, no sign-in.</span>
       </span>

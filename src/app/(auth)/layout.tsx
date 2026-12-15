@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Logo } from '@/components/ui/Logo';
 import { Photo } from '@/components/ui/Photo';
-import { SummerArt } from '@/components/ui/SummerArt';
+import { Sun } from '@/components/brand/Art';
 import { WordReveal } from '@/components/motion/WordReveal';
 import { getCurrentUser } from '@/server/auth';
 
@@ -15,7 +15,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <Photo name="camps-bay" priority sizes="50vw" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
         <span className="absolute right-10 top-10 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-lemon text-ink ring-4 ring-cream">
-          <SummerArt name="sun" size={54} stroke={1.5} />
+          <Sun className="h-[54px] w-[54px]" spin={false} stripe="var(--color-coral)" />
         </span>
         <div className="absolute inset-x-0 bottom-0 p-12 text-white">
           <p className="sticker bg-lemon text-ink">Camps Bay, Cape Town</p>

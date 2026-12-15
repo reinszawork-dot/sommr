@@ -42,6 +42,11 @@ const PAIRS: [text: string, bg: string][] = [
   ['brick', 'paper'], // small painted labels
   ['sea-ink', 'cream'], // link text
   ['sea-ink', 'paper'],
+  // Festival redesign (Dec 2026): poster banners, tickets and the footer.
+  ['cream', 'jungle-deep'], // dark green banners
+  ['ink', 'paper'], // booking ticket
+  ['brick', 'cream'], // eyebrows
+  ['pink-deep', 'cream'], // the hero wordmark and script line
 ];
 
 describe('sunset theme colours', () => {
@@ -56,6 +61,11 @@ describe('sunset theme colours', () => {
     ['sun-deep', 'sun-soft'],
     ['plum', 'sand'],
   ])('%s icons on %s are visible', (fg, bg) => {
+    expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(3);
+  });
+
+  // Big display words only (24px and up need 3:1, WCAG 1.4.3).
+  it.each([['lemon', 'sea-deep']])('large %s headlines on %s are readable', (fg, bg) => {
     expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(3);
   });
 

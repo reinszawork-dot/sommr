@@ -11,7 +11,7 @@ import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 import { inkOn } from '@/lib/colors';
 import { MOODS, type Mood } from '@/lib/moods';
 import { distanceLabel } from '@/components/places/PlaceCard';
-import { SunsetScene } from '@/components/ui/SunsetScene';
+import { Frond, Protea } from '@/components/brand/Art';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
@@ -570,7 +570,7 @@ export function ExploreMap({
   );
 
   return (
-    <div id="main" className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-14 flex lg:inset-y-0 lg:left-[var(--sidebar-w)] lg:right-0">
+    <div id="main" className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-[var(--top-h)] flex lg:bottom-0">
       {desktop ? (
         <aside
           className="relative z-10 flex w-[400px] shrink-0 flex-col border-r border-line bg-cream"
@@ -589,9 +589,11 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <div className="sunset flex h-[112px] items-end rounded-[20px] px-3 pb-5">
-                  <SunsetScene scene="lighthouse" priority={false} />
-                  <h1 className="display display-sunset poster-sheet px-4 pt-1 text-[2.4rem]">Explore</h1>
+                <div className="relative flex h-[104px] items-end overflow-hidden rounded-[14px] border-2 border-ink bg-jungle-deep px-4 pb-3 shadow-[3px_4px_0_var(--color-ink)]">
+                  <span className="scene-dots absolute inset-0" aria-hidden="true" />
+                  <Protea className="absolute -bottom-3 right-2 h-[120%]" />
+                  <Frond className="absolute -top-4 right-24 h-20 rotate-[160deg]" fill="var(--color-jungle)" />
+                  <h1 className="display display-poster relative text-[2.6rem] leading-none">Explore</h1>
                 </div>
                 <LocationSearch onPick={flyTo} />
                 {chips}

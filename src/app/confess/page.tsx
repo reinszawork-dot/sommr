@@ -22,7 +22,7 @@ export default function ConfessPage() {
         <Logo />
       </Link>
       <div className="mt-10 flex flex-wrap gap-2">
-        <span className="sticker bg-pink text-ink">#SomerConfessions</span>
+        <span className="sticker bg-pink-deep text-cream">#SomerConfessions</span>
         <span className="sticker bg-lemon text-ink" style={{ rotate: '3deg' }}>100% anonymous</span>
       </div>
       <h1 className="display mt-4 text-5xl sm:text-6xl">Confess your summer</h1>
