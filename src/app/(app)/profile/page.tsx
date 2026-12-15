@@ -25,9 +25,10 @@ export default async function ProfilePage() {
   const city = getCity(user.citySlug);
   return (
     <Page>
-      <section className="sunset flex flex-col items-start gap-6 px-5 pb-[180px] pt-7 sm:px-8 sm:pb-12 sm:pt-12 lg:px-10 lg:pb-20">
+      <section className="sunset flex min-h-[340px] items-end px-3 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
         <SunsetScene scene="penguins" />
-        <div className="flex items-center gap-5 sm:max-w-[60%]">
+        <div className="poster-sheet flex max-w-[640px] flex-col items-start gap-5 px-5 pb-6 pt-6 sm:px-8">
+        <div className="flex items-center gap-5">
           <Avatar name={user.displayName} size={76} />
           <div>
             <h1 className="display display-sunset text-[2.6rem] leading-[0.98] [overflow-wrap:anywhere] sm:text-5xl">{user.displayName}</h1>
@@ -48,6 +49,7 @@ export default async function ProfilePage() {
               <LogOut size={17} aria-hidden="true" /> Sign out
             </button>
           </form>
+        </div>
         </div>
       </section>
 

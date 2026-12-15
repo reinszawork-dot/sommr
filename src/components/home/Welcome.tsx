@@ -1,5 +1,5 @@
-import { Shrikhand } from 'next/font/google';
 import Link from 'next/link';
+import { SunsetScene } from '@/components/ui/SunsetScene';
 import { Suspense } from 'react';
 import { ArrowRight, CalendarDays, Map } from 'lucide-react';
 import { EventCard } from '@/components/events/EventCard';
@@ -12,30 +12,36 @@ import { type PhotoKey } from '@/lib/photos';
 import { SummerArt } from '@/components/ui/SummerArt';
 import { EVENT_CITIES } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
+import { saParts } from '@/lib/time';
 import { eventCountsByCity, eventsForDashboard } from '@/server/events/service';
 import { getCategoryMap } from '@/server/services/categories';
 import { categoryLite } from '@/server/services/context';
 
-// The landing headline's retro script; every other heading stays Schibsted Grotesk.
-const shrikhand = Shrikhand({ weight: '400', subsets: ['latin'], display: 'swap' });
-
-const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string; sticker: string }[] = [
-  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon', sticker: 'bg-sea-deep text-cream' },
-  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns from Stellenbosch to Ballito.', photo: 'durban-pier', sticker: 'bg-pink text-ink' },
-  { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront', sticker: 'bg-sun text-ink' },
-  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends', sticker: 'bg-lemon text-ink' },
+const FEATURES: { title: string; text: string; photo: PhotoKey; tag: string; href: string }[] = [
+  { tag: 'Explore', href: '/explore', title: 'Find your spot', text: 'Beaches, braai spots, markets, viewpoints and coffee — on a map of real places across South Africa.', photo: 'blyde-canyon' },
+  { tag: 'What’s On?', href: '/whats-on', title: 'Know what’s happening', text: 'Gigs, festivals, Christmas markets and summer parties in Joburg, Cape Town, Pretoria, Durban and the holiday towns from Stellenbosch to Ballito.', photo: 'durban-pier' },
+  { tag: 'Challenges', href: '/register', title: 'One small adventure a day', text: 'A fresh, mostly-free summer challenge every day — plus a bigger one each week. Collect points and badges.', photo: 'durban-beachfront' },
+  { tag: 'My Summer', href: '/register', title: 'Keep the good bits', text: 'A bucket list, a photo journal and a timeline of everything you did this summer.', photo: 'park-friends' },
 ];
 
 const CHIP_TINTS = ['!bg-pink-soft', '!bg-sun-soft', '!bg-coral-soft', '!bg-sea-soft'];
 
-/** Hero mosaic, beside the Table Mountain drawing: real South African summer places, each named on a sticker. */
-const HERO: { photo: PhotoKey; place: string; sticker: string }[] = [
-  { photo: 'twelve-apostles', place: 'Camps Bay', sticker: 'bg-pink text-ink rotate-3' },
-  { photo: 'blouberg-fire-sky', place: 'Bloubergstrand', sticker: 'bg-sea-deep text-cream -rotate-2' },
-];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Two crossed palms, like the location mark on a beach party flyer. */
+function PalmPair() {
+  const palm = 'M30 58 C31 44 33 32 35 22 M35 22 C27 15 17 16 10 22 M35 22 C43 15 53 16 60 22 M35 22 C30 12 22 8 14 9 M35 22 C40 12 48 8 56 9';
+  return (
+    <svg viewBox="0 0 120 60" className="mb-1 ml-auto block h-8 w-auto sm:h-11" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" aria-hidden="true">
+      <path d={palm} transform="rotate(-14 30 58)" />
+      <path d={palm} transform="translate(120 0) scale(-1 1) rotate(-14 30 58)" />
+    </svg>
+  );
+}
 
 export function Welcome() {
   const season = seasonState();
+  const today = saParts();
   return (
     <div className="min-h-dvh">
       <div className="glass-on-scroll sticky top-0 z-40">
@@ -60,52 +66,49 @@ export function Welcome() {
 
       <main>
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
-          <div className="relative grid h-[62vh] min-h-[420px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-2 sm:h-[70vh] sm:gap-3">
-            <figure className="hero-tile relative row-span-2 m-0 overflow-hidden rounded-[20px]" style={{ ['--i' as string]: 0 }}>
-              <picture>
-                <source media="(max-width: 639px)" srcSet="/art/cape-town-phone.svg" />
-                {/* eslint-disable-next-line @next/next/no-img-element -- an SVG, nothing for the image optimiser to do */}
-                <img src="/art/cape-town.svg" alt="Drawing of Table Mountain at a pink and orange sunset over a blue sea, with a sailing boat and king proteas" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-bottom" />
-              </picture>
-              <figcaption className="sticker absolute bottom-2.5 left-2.5 bg-lemon text-ink">
-                Table Mountain<span className="hidden sm:inline">, Cape Town</span>
-              </figcaption>
-            </figure>
-            {HERO.map((h, i) => (
-              <figure key={h.photo} className="hero-tile photo-settle relative m-0 overflow-hidden rounded-[20px]" style={{ ['--i' as string]: i + 1 }}>
-                {/* Each tile drifts at its own depth as the page scrolls. */}
-                <div className="parallax-hero absolute inset-x-0 -top-[10%] bottom-0" style={{ ['--depth' as string]: `${11 + i * 3}%` }}>
-                  <Photo name={h.photo} sizes="(min-width: 640px) 45vw, 44vw" />
-                </div>
-                <figcaption className={`sticker absolute bottom-2.5 left-2.5 ${h.sticker}`}>
-                  {h.place}<span className="hidden sm:inline">, Cape Town</span>
-                </figcaption>
-              </figure>
-            ))}
-            <span className="absolute -top-4 right-1 grid h-[74px] w-[74px] sun-scroll rotate-12 place-items-center rounded-full bg-sun text-ink ring-4 ring-cream sm:h-24 sm:w-24">
-              <SummerArt name="sun" size={46} stroke={1.5} />
-            </span>
-          </div>
-          <div className="px-2 pt-6 sm:px-2">
-            <p className="page-enter inline-block bg-sun px-1.5 py-0.5 text-[0.9rem] font-bold text-ink">
+          {/* The festival poster: a real festival crowd under a pastel wash, the words on torn poster paper. */}
+          <div className="sunset hero-tile relative flex min-h-[640px] flex-col items-center justify-center px-3 pb-14 pt-14 text-center sm:min-h-[min(86vh,760px)] sm:px-6">
+            <SunsetScene scene="festival" />
+            <div className="poster-sheet relative flex max-w-[860px] flex-col items-center px-5 pb-8 pt-7 sm:px-12 sm:pb-10 sm:pt-9">
+            <p className="page-enter eyebrow text-base sm:text-lg">
               {season.phase === 'before' ? `${season.daysUntil} days until summer` : `Day ${season.day} of summer`} · South Africa
             </p>
-            <h1 className={`display wave-under retro ${shrikhand.className} mt-4 w-fit max-w-3xl text-[3.25rem] sm:text-7xl lg:max-w-none lg:text-[min(5.4rem,6.9vw)]`}>
-              <WordReveal delay={380}>Make this summer count.</WordReveal>
+            <h1 className="display display-poster mt-6 max-w-4xl text-[2.9rem] leading-[1.02] sm:text-7xl lg:text-[5.6rem]">
+              <WordReveal delay={380} glyphs>
+                Make this summer count
+              </WordReveal>
             </h1>
-            <p className="page-enter mt-5 max-w-xl text-lg leading-relaxed text-ink-2" style={{ animationDelay: '520ms' }}>
-              Discover places and events near you, take on a daily summer challenge and keep the memories, all in one place.
+            <p className="script page-enter mt-3 text-2xl text-ink sm:text-3xl" style={{ animationDelay: '480ms' }}>
+              Mzansi, it’s summer!
             </p>
-            <div className="page-enter mt-8 flex flex-wrap gap-3" style={{ animationDelay: '640ms' }}>
+            <div className="page-enter mt-7 flex flex-wrap justify-center gap-3" style={{ animationDelay: '640ms' }}>
               <Link href="/register" className="group btn btn-lg btn-primary" data-magnetic="">
                 <span>Start your summer</span>
                 <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-              <Link href="/whats-on" className="btn btn-lg btn-ghost" data-magnetic="0.2">
+              <Link href="/whats-on" className="btn btn-lg btn-cream" data-magnetic="0.2">
                 <span>See what’s on</span>
               </Link>
             </div>
+            </div>
           </div>
+          {/* Poster fine print: where, what and when, like the bottom of a festival flyer. */}
+          <div className="page-enter mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-2 sm:gap-6" style={{ animationDelay: '760ms' }}>
+            <p className="hand text-right text-xl leading-tight text-pink-deep sm:text-3xl">
+              <PalmPair />
+              All over
+              <br />
+              South Africa
+            </p>
+            <span className="h-16 w-1 rounded-full bg-sun sm:h-20" aria-hidden="true" />
+            <p className="hand text-xl leading-none text-pink-deep sm:text-3xl">
+              <span className="block text-4xl sm:text-6xl">{today.day}</span>
+              {MONTHS[today.month - 1]} {today.year}
+            </p>
+          </div>
+          <p className="mx-auto mt-6 max-w-xl px-3 text-center text-lg leading-relaxed text-ink-2">
+            Discover places and events near you, take on a daily summer challenge and keep the memories, all in one place.
+          </p>
         </section>
 
         <div className="wave-rule mx-5 mt-16 sm:mx-8" aria-hidden="true" />
@@ -147,14 +150,14 @@ export function Welcome() {
             {FEATURES.map((f, i) => (
               <div key={f.tag} data-reveal="image" style={{ ['--i' as string]: i % 2 }}>
               <article className="group relative h-full">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-md">
+                <div className="torn relative aspect-[16/9] overflow-hidden">
                   <div className="parallax absolute inset-x-0 -inset-y-[8%]">
                   <Photo name={f.photo} sizes="(min-width: 640px) 50vw, 100vw" className="transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105" />
                   </div>
                 </div>
                 <div className="pt-4">
-                  <p className={`sticker ${f.sticker}`}>{f.tag}</p>
-                  <h3 className="display mt-3 text-[1.9rem]">
+                  <p className="hand paper-strip -rotate-2 text-lg">{f.tag}</p>
+                  <h3 className="display mt-3 text-[1.8rem]">
                     <Link href={f.href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-sea-deep">
                       {f.title}
                     </Link>

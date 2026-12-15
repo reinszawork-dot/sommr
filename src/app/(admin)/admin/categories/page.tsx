@@ -30,7 +30,7 @@ export default async function CategoriesPage() {
                     <span className="flex-1 font-medium">{c.label}</span>
                     <span className="hidden text-xs text-ink-3 sm:inline">{kind === 'place' ? c.osm_filters.join(', ') || `events: ${c.event_categories.join(', ')}` : `${c.keywords.length} keywords`}</span>
                     {!c.active ? <span className="tag tag-danger">inactive</span> : null}
-                    <span className="text-sm text-sea-deep group-open:hidden">Edit</span>
+                    <span className="text-sm text-sea-ink group-open:hidden">Edit</span>
                   </summary>
                   <div className="border-t border-line px-5 py-5">
                     <CategoryForm initial={{ slug: c.slug, kind: c.kind, label: c.label, description: c.description ?? '', icon: c.icon, color: c.color, osm_filters: c.osm_filters, event_categories: c.event_categories, keywords: c.keywords, sort: c.sort, active: c.active }} />

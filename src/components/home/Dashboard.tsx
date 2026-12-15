@@ -167,7 +167,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
             <h2 className="display flex items-center gap-2 text-[1.9rem]">
               Your summer <SummerArt name="palm" size={30} stroke={1.6} className="text-pink-deep" />
             </h2>
-            <Link href="/challenges" className="text-sm font-medium text-sea-deep hover:underline">
+            <Link href="/challenges" className="text-sm font-medium text-sea-ink hover:underline">
               Badges
             </Link>
           </div>
@@ -213,7 +213,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
       {/* ── Quick navigation ── */}
       <nav aria-label="Quick links" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          { href: '/explore', label: 'Explore', text: 'Beaches, braai spots & more', icon: Compass, tint: 'bg-sea-soft text-sea-deep' },
+          { href: '/explore', label: 'Explore', text: 'Beaches, braai spots & more', icon: Compass, tint: 'bg-sea-soft text-sea-ink' },
           { href: '/whats-on', label: 'What’s On?', text: `Events in ${loc.city.name}`, icon: CalendarDays, tint: 'bg-sun-soft text-sun-deep' },
           { href: '/challenges', label: 'Challenges', text: 'Badges & history', icon: Trophy, tint: 'bg-coral-soft text-pink-deep' },
           { href: '/my-summer', label: 'My Summer', text: 'Memories & bucket list', icon: Sun, tint: 'bg-pink-soft text-pink-deep' },

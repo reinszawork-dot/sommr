@@ -10,7 +10,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
   return (
     <main className="grid min-h-[70dvh] place-items-center px-6 text-center">
       <div className="page-enter max-w-md">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-sea-soft text-sea-deep">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-sea-soft text-sea-ink">
           <CloudRain size={24} aria-hidden="true" />
         </span>
         <h1 className="display mt-5 text-4xl">A passing cloud</h1>

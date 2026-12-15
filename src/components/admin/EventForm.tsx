@@ -81,7 +81,7 @@ export function EventForm({ initial, categories }: { initial: EventFormValues; c
         <FormMessage state={state} />
         {initial.id ? <input type="hidden" name="id" value={initial.id} /> : null}
         {imported && initial.lockedFields?.length ? (
-          <div className="rounded-2xl bg-sea-soft px-4 py-3 text-sm text-sea-deep">
+          <div className="rounded-2xl bg-sea-soft px-4 py-3 text-sm text-sea-ink">
             <p>
               Corrected fields kept during imports: <strong>{initial.lockedFields.join(', ')}</strong>
             </p>

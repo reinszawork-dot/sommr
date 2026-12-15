@@ -37,6 +37,11 @@ const PAIRS: [text: string, bg: string][] = [
   ['sun-deep', 'sun-soft'],
   ['sea-deep', 'coral-soft'],
   ['danger', 'cream'],
+  ['ink', 'sea'], // turquoise ticket stubs
+  ['ink', 'sky'],
+  ['brick', 'paper'], // small painted labels
+  ['sea-ink', 'cream'], // link text
+  ['sea-ink', 'paper'],
 ];
 
 describe('sunset theme colours', () => {

@@ -25,7 +25,7 @@ export function ExpandableText({ text, collapsedHeight = 230, className = '' }: 
       >
         {paragraphs}
       </m.div>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-sea-deep">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-sea-ink">
         {open ? 'Show less' : 'Read more'}
         <ChevronDown size={16} className={`transition-transform duration-500 ease-[var(--ease-spring)] ${open ? 'rotate-180' : 'group-hover:translate-y-0.5'}`} aria-hidden="true" />
       </button>

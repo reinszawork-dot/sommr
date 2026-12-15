@@ -116,77 +116,127 @@ function DatePanel({ event, tall = false }: { event: EventRow; category?: Catego
   );
 }
 
-/** Vertical event card for scrollers and grids. */
+/* Ticket stub colours, picked per event so a list reads like a fan of different tickets. All pass AA. */
+const STUBS = ['bg-sea-deep text-cream', 'bg-sea text-ink', 'bg-lemon text-ink', 'bg-coral text-ink', 'bg-pink text-ink'] as const;
+function stubTone(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return STUBS[Math.abs(h) % STUBS.length];
+}
+
+/** The date in hand-painted letters, as printed on a ticket stub. */
+function StubDate({ event, row = false }: { event: EventRow; row?: boolean }) {
+  const b = dateBlock(event);
+  const big = row ? 'text-[2.6rem] sm:text-[3rem]' : 'text-[2.4rem]';
+  if (!b.multi) {
+    return (
+      <span className={`flex ${row ? 'flex-col items-center' : 'items-baseline gap-2'} whitespace-nowrap leading-none`}>
+        <span className="hand text-[0.95rem] uppercase tracking-[0.12em] opacity-90">{b.weekday}</span>
+        <span className={`hand ${big} leading-[0.9]`}>{b.day}</span>
+        <span className="hand text-[1.05rem] uppercase tracking-[0.12em]">{b.month}</span>
+      </span>
+    );
+  }
+  return (
+    <span className={`flex ${row ? 'flex-col items-center' : 'items-baseline gap-2'} whitespace-nowrap leading-none`}>
+      <span className="hand text-[0.95rem] uppercase tracking-[0.12em] opacity-90">Runs</span>
+      <span className={`hand ${row ? 'text-[1.5rem] sm:text-[1.8rem]' : 'text-[1.6rem]'} leading-none`}>
+        {b.from.month === b.to.month ? `${b.from.day}–${b.to.day}` : `${b.from.day} ${b.from.month} – ${b.to.day}`}
+      </span>
+      <span className="hand text-[1.05rem] uppercase tracking-[0.12em]">{b.to.month}</span>
+    </span>
+  );
+}
+
+/** Event card for scrollers and grids: a festival ticket. Photo and title up top, a perforated tear line, and a coloured stub with the date. */
 export function EventCard({ event, category, className = '' }: { event: EventRow; category?: CategoryLite; className?: string }) {
   const price = priceLabel(event);
   const city = getCity(event.city_slug);
   return (
-    <article data-tilt="3" data-tilt-glare="" className={`card card-hover group relative flex flex-col p-2.5 ${className}`}>
-      <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-sand">
-        {event.image_url ? (
-          // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
-          <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} tall />} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-        ) : (
-          <DatePanel event={event} category={category} tall />
-        )}
-        <div className="absolute right-3 top-3 z-10">
-          <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
+    <article className={`ticket-wrap group relative ${className}`}>
+      <div className="ticket ticket-v flex h-full flex-col">
+        <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
+          <div className="relative aspect-[16/9] overflow-hidden bg-sand">
+            {event.image_url ? (
+              // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
+              <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} tall />} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+            ) : (
+              <DatePanel event={event} category={category} tall />
+            )}
+            <div className="absolute right-3 top-3 z-10">
+              <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
+            </div>
+            {event.featured ? <span className="sticker absolute left-3 top-3 bg-lemon text-ink">Editor’s pick</span> : null}
+          </div>
+        </ViewTransition>
+        <div className="ticket-body flex flex-1 flex-col px-4 pb-4 pt-3.5">
+          {category ? <p className="eyebrow text-[0.8rem]">{category.label}</p> : null}
+          <h3 className="display mt-1 line-clamp-2 text-[1.35rem] leading-[1.08]">
+            <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
+              {event.title}
+            </Link>
+          </h3>
+          {event.venue_name || city ? (
+            <p className="mt-2 flex items-center gap-1 truncate text-sm font-medium text-ink-2">
+              <MapPin size={14} className="shrink-0 text-pink-deep" aria-hidden="true" />
+              <span className="truncate">{[event.venue_name, city?.name].filter(Boolean).join(' · ')}</span>
+            </p>
+          ) : null}
         </div>
-        {event.featured ? <span className="sticker absolute left-3 top-3 bg-pink text-ink">Editor’s pick</span> : null}
-      </div>
-      </ViewTransition>
-      <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-3">
-        <p className="mark text-[0.8rem]">{eventWhen(event)}</p>
-        <h3 className="mt-1.5 line-clamp-2 text-[1.05rem] font-semibold leading-snug">
-          <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
-            {event.title}
-          </Link>
-        </h3>
-        {event.venue_name || city ? (
-          <p className="mt-1.5 flex items-center gap-1 truncate text-sm text-ink-3">
-            <MapPin size={13} className="shrink-0" aria-hidden="true" />
-            <span className="truncate">{[event.venue_name, city?.name].filter(Boolean).join(' · ')}</span>
-          </p>
-        ) : null}
-        <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
-          {category ? <span className="tag">{category.label}</span> : null}
-          {price ? <span className="tag tag-sea">{price}</span> : null}
+        <div className={`ticket-stub flex h-[4.75rem] items-center justify-between gap-3 px-4 ${stubTone(event.id)}`}>
+          <StubDate event={event} />
+          <span className="text-right leading-tight">
+            <span className="hand block text-[1.05rem] uppercase tracking-[0.08em]">{isMultiDay(event) ? (event.all_day || event.time_tbc ? '' : startTime(event)) : startTime(event)}</span>
+            {price ? <span className="block text-[0.8rem] font-bold opacity-90">{price}</span> : null}
+          </span>
         </div>
       </div>
     </article>
   );
 }
 
-/** Horizontal row for the What's On list. */
+/** Row for the What's On list: a wide ticket with the photo, the details and a coloured date stub. */
 export function EventRowItem({ event, category, showDistance }: { event: EventRow; category?: CategoryLite; showDistance?: boolean }) {
   const price = priceLabel(event);
   const city = getCity(event.city_slug);
   return (
-    <article className="card card-hover group relative flex items-stretch gap-4 overflow-hidden p-3 sm:p-4">
-      <EventDateBlock event={event} />
-      <div className="min-w-0 flex-1 py-0.5">
-        <p className="mark text-[0.78rem]">{rowWhen(event)}</p>
-        <h3 className="mt-0.5 line-clamp-2 font-semibold leading-snug">
-          <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
-            {event.title}
-          </Link>
-        </h3>
-        <p className="mt-1 truncate text-sm text-ink-3">
-          {[event.venue_name, city?.name].filter(Boolean).join(' · ') || 'Venue to be confirmed'}
-          {showDistance && event.distance_km != null ? ` · ${event.distance_km < 1 ? '<1' : Math.round(event.distance_km)} km` : ''}
-        </p>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          {category ? <span className="tag">{category.label}</span> : null}
-          {price ? <span className="tag tag-sea">{price}</span> : null}
-          {event.featured ? <span className="tag tag-sun">Editor’s pick</span> : null}
+    <article className="ticket-wrap group relative">
+      <div className="ticket ticket-h flex items-stretch">
+        {event.image_url ? (
+          <div className="relative hidden w-40 shrink-0 overflow-hidden sm:block">
+            <FallbackImage src={event.image_url} alt="" fill sizes="160px" className="object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.05]" />
+          </div>
+        ) : null}
+        <div className="ticket-body min-w-0 flex-1 px-4 py-3.5 sm:px-5">
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="eyebrow text-[0.8rem]">{rowWhen(event)}</p>
+              <h3 className="display mt-1 line-clamp-2 text-[1.25rem] leading-[1.1] sm:text-[1.4rem]">
+                <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
+                  {event.title}
+                </Link>
+              </h3>
+            </div>
+            <div className="relative z-10 shrink-0">
+              <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
+            </div>
+          </div>
+          <p className="mt-1.5 flex items-center gap-1 truncate text-sm font-medium text-ink-2">
+            <MapPin size={14} className="shrink-0 text-pink-deep" aria-hidden="true" />
+            <span className="truncate">
+              {[event.venue_name, city?.name].filter(Boolean).join(' · ') || 'Venue to be confirmed'}
+              {showDistance && event.distance_km != null ? ` · ${event.distance_km < 1 ? '<1' : Math.round(event.distance_km)} km` : ''}
+            </span>
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {category ? <span className="tag">{category.label}</span> : null}
+            {price ? <span className="tag tag-sea">{price}</span> : null}
+            {event.featured ? <span className="tag tag-sun">Editor’s pick</span> : null}
+          </div>
         </div>
-      </div>
-      {event.image_url ? (
-        <FallbackImage src={event.image_url} alt="" width={288} height={216} sizes="144px" className="hidden h-auto w-36 shrink-0 rounded-2xl object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03] sm:block" />
-      ) : null}
-      <div className="relative z-10 self-start">
-        <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
+        <div className={`ticket-stub grid w-[5.75rem] shrink-0 place-items-center px-2 sm:w-[7rem] ${stubTone(event.id)}`}>
+          <StubDate event={event} row />
+        </div>
       </div>
     </article>
   );

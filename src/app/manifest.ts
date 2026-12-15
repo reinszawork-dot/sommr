@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Make this summer count: places, events and summer challenges across South Africa.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#fff6ec',
-    theme_color: '#d61f69',
+    background_color: '#fff7ea',
+    theme_color: '#006d6f',
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
       { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },

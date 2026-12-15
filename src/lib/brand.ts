@@ -5,14 +5,14 @@
  */
 
 export const BRAND = {
-  cream: '#fff6ec',
-  ink: '#3b0f2e',
-  plum: '#6d1d55',
+  cream: '#fff7ea',
+  ink: '#04302f',
+  plum: '#04302f',
   berry: '#a8286e',
-  pink: '#ff4f8f',
+  pink: '#ff4d8d',
   coral: '#ff6b6b',
   sun: '#ff7a1a',
-  lemon: '#ffd23f',
+  lemon: '#ffc857',
 } as const;
 
 /** The badge's colours stay the same on every background. */

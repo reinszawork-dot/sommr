@@ -69,7 +69,7 @@ function Entry({ item }: { item: TimelineItem }) {
     item.type === 'challenge'
       ? { icon: Trophy, label: `${item.period === 'weekly' ? 'Weekly' : 'Daily'} challenge · +${item.points}`, title: item.title, href: `/my-summer/new?challenge=${item.id}`, tone: 'bg-sun-soft text-sun-deep' }
       : item.type === 'visit'
-        ? { icon: MapPin, label: 'Visited', title: item.name, href: `/places/${item.placeId}`, tone: 'bg-sea-soft text-sea-deep' }
+        ? { icon: MapPin, label: 'Visited', title: item.name, href: `/places/${item.placeId}`, tone: 'bg-sea-soft text-sea-ink' }
         : { icon: ListChecks, label: 'Bucket list', title: item.title, href: `/my-summer/new?bucket=${item.id}`, tone: 'bg-leaf-soft text-leaf' };
   const Icon = meta.icon;
   return (

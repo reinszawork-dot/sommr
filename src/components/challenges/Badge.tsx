@@ -13,7 +13,7 @@ export function Badge({ a, earnedAt, progress, index = 0 }: { a: AchievementDef;
       <div className={`group card flex h-full flex-col items-center p-5 text-center ${earned ? 'card-hover' : 'bg-transparent shadow-none'}`}>
       <span
         className={`grid h-16 w-16 place-items-center rounded-full transition-[rotate,scale] duration-500 ease-[var(--ease-spring)] ${earned ? 'text-cream group-hover:-rotate-12 group-hover:scale-110' : 'border border-dashed border-line-strong text-ink-3'}`}
-        style={earned ? { background: 'radial-gradient(circle at 30% 30%, #ff4f8f, #a8286e)' } : undefined}
+        style={earned ? { background: 'radial-gradient(circle at 30% 30%, #ff4d8d, #a8286e)' } : undefined}
         aria-hidden="true"
       >
         <Icon size={26} strokeWidth={1.8} />

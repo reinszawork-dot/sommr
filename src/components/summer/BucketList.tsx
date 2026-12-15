@@ -291,7 +291,7 @@ function Row({ item, onToggle, editing, setEditing }: { item: BucketItemView; on
         </Link>
       ) : null}
       {item.memoryId ? (
-        <Link href={`/my-summer/memories/${item.memoryId}`} className="text-xs font-medium text-sea-deep hover:underline">
+        <Link href={`/my-summer/memories/${item.memoryId}`} className="text-xs font-medium text-sea-ink hover:underline">
           Memory
         </Link>
       ) : null}

@@ -124,32 +124,29 @@ export function PageHeader({
   title: React.ReactNode;
   children?: React.ReactNode;
   actions?: React.ReactNode;
-  /** The drawing in the panel: each menu page has its own. */
+  /** The photo in the banner: each menu page has its own. */
   scene?: Scene;
 }) {
-  // On phones a paragraph runs full width, so without buttons under it the panel grows to keep it above the palms.
-  // The beach party reads like an event poster: words centred between the palms, the stage under them.
-  const poster = scene === 'beach-party';
-  const room = poster ? 'pb-[250px] text-center sm:pb-[265px] lg:pb-[290px]' : `${children && !actions ? 'pb-[212px]' : 'pb-[132px]'} sm:pb-[150px]`;
+  // The photo fills the banner; the title sits on a torn sheet of poster paper, Tropicana style.
   return (
-    <header className={`sunset mb-8 px-5 ${room} pt-7 sm:px-8 sm:pt-9 lg:mb-10 lg:px-10`}>
+    <header className="sunset mb-8 flex min-h-[340px] items-end px-3 pb-14 pt-24 sm:min-h-[400px] sm:px-6 sm:pb-16 sm:pt-28 lg:mb-10 lg:px-8">
       <SunsetScene scene={scene} />
-      <div className={`min-w-0 ${poster ? 'mx-auto sm:max-w-[58%]' : 'sm:max-w-[64%]'}`}>
+      <div className="poster-sheet relative min-w-0 max-w-[680px] px-5 pb-6 pt-5 sm:px-8 sm:pb-7 sm:pt-6">
         {eyebrow ? (
-          <p className="script fade-in text-[1.35rem] leading-tight text-ink sm:text-2xl" style={{ animationDuration: '700ms' }}>
+          <p className="eyebrow fade-in" style={{ animationDuration: '700ms' }}>
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="display display-sunset mt-2 text-[2.6rem] leading-[0.98] sm:text-5xl lg:text-[3.6rem]">
-          <WordReveal>{title}</WordReveal>
+        <h1 className="display display-poster mt-1.5 text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.4rem]">
+          <WordReveal glyphs>{title}</WordReveal>
         </h1>
         {children ? (
-          <div className="page-enter mt-4 max-w-2xl text-[1.02rem] font-medium leading-relaxed text-ink" style={{ animationDelay: '260ms' }}>
+          <div className="page-enter mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-2" style={{ animationDelay: '260ms' }}>
             {children}
           </div>
         ) : null}
         {actions ? (
-          <div className={`page-enter mt-5 flex flex-wrap gap-2 ${poster ? 'justify-center' : ''}`} style={{ animationDelay: '340ms' }}>
+          <div className="page-enter mt-5 flex flex-wrap gap-2" style={{ animationDelay: '340ms' }}>
             {actions}
           </div>
         ) : null}
@@ -172,7 +169,7 @@ export function SectionHeader({ title, href, linkLabel = 'See all', children }: 
         ) : null}
       </div>
       {href ? (
-        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-sea-deep">
+        <Link href={href} className="group inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-sea-ink">
           <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-[var(--ease-soft)] group-hover:bg-[length:100%_1px]">
             {linkLabel}
           </span>

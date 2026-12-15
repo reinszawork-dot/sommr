@@ -21,12 +21,18 @@ export const PHOTOS = {
   coffee: { src: '/photos/coffee.jpg', alt: 'Friends clinking cups of coffee', place: null, w: 1600, h: 1067, unsplash: '1495474472287-4d71bcdd2085' },
   market: { src: '/photos/market.jpg', alt: 'Market stalls under striped awnings', place: null, w: 1600, h: 1068, unsplash: '1533900298318-6b8da08a523e' },
   concert: { src: '/photos/concert.jpg', alt: 'A crowd with hands raised at a concert', place: null, w: 1600, h: 1067, unsplash: '1459749411175-04bf5292ceea' },
+  // Kéoma Oran on Unsplash (Unsplash License): the What's On banner.
+  'festival-dusk': { src: '/photos/festival-dusk.jpg', alt: 'A crowd gathered at an outdoor music festival at dusk', place: null, w: 1600, h: 1067, unsplash: '1757281504806-f146e59bdd29' },
+  // Jefferson Sees on Unsplash (Unsplash License): the Day plans banner.
+  'sunset-picnic': { src: '/photos/sunset-picnic.jpg', alt: 'A couple enjoying a sunset picnic by their car', place: null, w: 1600, h: 2395, unsplash: '1753458518225-e412ffbea215' },
   festival: { src: '/photos/festival.jpg', alt: 'Confetti falling over a festival crowd', place: null, w: 1600, h: 1068, unsplash: '1533174072545-7a4b6ad7a6c3' },
   camping: { src: '/photos/camping.jpg', alt: 'The view from inside a tent towards the forest', place: null, w: 1600, h: 1068, unsplash: '1504280390367-361c6d9f38f4' },
   unwind: { src: '/photos/unwind.jpg', alt: 'A person sitting peacefully in warm evening light', place: null, w: 1100, h: 1279, unsplash: '1506126613408-eca07ce68773' },
   'party-lights': { src: '/photos/party-lights.jpg', alt: 'A crowd gathered under festoon lights at night', place: null, w: 1600, h: 1068, unsplash: '1517457373958-b7bdd4587205' },
   dining: { src: '/photos/dining.jpg', alt: 'A table set for a long restaurant dinner', place: null, w: 1600, h: 1067, unsplash: '1414235077428-338989a2e8c0' },
   'friends-table': { src: '/photos/friends-table.jpg', alt: 'Friends sharing a meal at a long table', place: null, w: 1600, h: 1067, unsplash: '1528605248644-14dd04022da1' },
+  // Kaitlynn Sorondo on Unsplash (Unsplash License): the Challenges banner.
+  'surf-golden': { src: '/photos/surf-golden.jpg', alt: 'Surfers in the waves under a golden sunset over the ocean', place: null, w: 1600, h: 1066, unsplash: '1779226005578-d917115463ad' },
   surf: { src: '/photos/surf.jpg', alt: 'A surfer riding inside a turquoise wave', place: null, w: 1600, h: 1067, unsplash: '1502680390469-be75c86b636f' },
   'waves-aerial': { src: '/photos/waves-aerial.jpg', alt: 'Waves washing onto white sand, seen from above', place: null, w: 1600, h: 899, unsplash: '1505228395891-9a51e7e86bf6' },
   'park-friends': { src: '/photos/park-friends.jpg', alt: 'Friends laughing together on the grass in a park', place: null, w: 1600, h: 1067, unsplash: '1526976668912-1a811878dd37' },

@@ -144,7 +144,7 @@ export function ExploreMap({
             'circle-color': '#d61f69',
             'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 40, 24],
             'circle-stroke-width': 3,
-            'circle-stroke-color': '#fff6ec',
+            'circle-stroke-color': '#fff7ea',
           },
         });
         map.addLayer({
@@ -153,14 +153,14 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 12 },
-          paint: { 'text-color': '#fff6ec' },
+          paint: { 'text-color': '#fff7ea' },
         });
         map.addLayer({
           id: 'selected-halo',
           type: 'circle',
           source: 'places',
           filter: ['==', ['get', 'id'], ''],
-          paint: { 'circle-radius': 20, 'circle-color': '#ff4f8f', 'circle-opacity': 0.28 },
+          paint: { 'circle-radius': 20, 'circle-color': '#ff4d8d', 'circle-opacity': 0.28 },
         });
         map.addLayer({
           id: 'points',
@@ -172,7 +172,7 @@ export function ExploreMap({
             'circle-color': ['get', 'color'],
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 5, 13.5, 7],
             'circle-stroke-width': 2,
-            'circle-stroke-color': '#fff6ec',
+            'circle-stroke-color': '#fff7ea',
           },
         });
         // Closer in, each dot becomes a sticker with the icon for its kind.
@@ -204,17 +204,17 @@ export function ExploreMap({
             'text-max-width': 9,
             'text-optional': true,
           },
-          paint: { 'text-color': '#3b0f2e', 'text-halo-color': '#fff6ec', 'text-halo-width': 1.8 },
+          paint: { 'text-color': '#04302f', 'text-halo-color': '#fff7ea', 'text-halo-width': 1.8 },
         });
         map.addLayer({
           id: 'events-points',
           type: 'circle',
           source: 'events',
           paint: {
-            'circle-color': '#ffd23f',
+            'circle-color': '#ffc857',
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 9],
             'circle-stroke-width': 3.5,
-            'circle-stroke-color': '#6d1d55',
+            'circle-stroke-color': '#04302f',
           },
         });
         const pointer = () => map && (map.getCanvas().style.cursor = 'pointer');
@@ -589,9 +589,9 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <div className="sunset flex h-[112px] items-start rounded-[20px] px-4 pt-3.5">
-                  <SunsetScene scene="lighthouse" />
-                  <h1 className="display display-sunset text-[2.6rem]">Explore</h1>
+                <div className="sunset flex h-[112px] items-end rounded-[20px] px-3 pb-5">
+                  <SunsetScene scene="lighthouse" priority={false} />
+                  <h1 className="display display-sunset poster-sheet px-4 pt-1 text-[2.4rem]">Explore</h1>
                 </div>
                 <LocationSearch onPick={flyTo} />
                 {chips}
@@ -726,7 +726,7 @@ export function ExploreMap({
           className="absolute bottom-[132px] right-3 z-10 grid h-11 w-11 place-items-center rounded-full border border-line bg-paper shadow-[var(--shadow-card)] transition-transform active:scale-95 lg:bottom-28 lg:right-[10px]"
           aria-label="Show places near me"
         >
-          {locating ? <Spinner /> : <LocateFixed size={19} className="text-sea-deep" aria-hidden="true" />}
+          {locating ? <Spinner /> : <LocateFixed size={19} className="text-sea-ink" aria-hidden="true" />}
         </button>
       </div>
 

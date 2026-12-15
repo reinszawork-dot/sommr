@@ -37,7 +37,7 @@ export function PlaceForm({ initial, categories }: { initial: PlaceFormValues; c
       <FormMessage state={state} />
       {initial.id ? <input type="hidden" name="id" value={initial.id} /> : null}
       {initial.source === 'osm' ? (
-        <p className="rounded-2xl bg-sea-soft px-4 py-3 text-sm text-sea-deep">
+        <p className="rounded-2xl bg-sea-soft px-4 py-3 text-sm text-sea-ink">
           This place comes from OpenStreetMap. Your corrections here are kept when it re-syncs — consider fixing it on OpenStreetMap too, so everyone benefits.
         </p>
       ) : null}

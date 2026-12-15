@@ -2,66 +2,87 @@
 
 /* ─────────────────────────────  Somer design tokens  ───────────────────────────── */
 @theme {
-  /* Sunset edition (Dec 2026): warm cream page, plum type, a pink-to-orange sunset as the
-     brand moment, lemon for dates. Matches Somer's Instagram posts. Contrast checked
-     against cream for WCAG AA (see tests/theme.test.ts). */
-  --color-cream: #fff6ec;
-  --color-paper: #fffbf6;
-  --color-sand: #ffeadb;
-  --color-sand-2: #ffdcc8;
-  --color-line: #f2d6c7;
-  --color-line-strong: #e0b4a4;
-  --color-ink: #3b0f2e;
-  --color-ink-2: #5a2148;
-  --color-ink-3: #8a4470;
+  /* Tropical palette (15 Dec 2026): Teal Green #006d6f, Turquoise #3dbca8, Sunshine Yellow #ffc857,
+     Coral #ff6f61 and Tropical Pink #ff4d8d on cream poster paper, with faint coconuts, palms and
+     tribal marks. Text is a very deep teal that reads on every palette colour. Deeper coral and pink
+     carry headlines and cream text where the bright ones are too light.
+     Contrast checked for WCAG AA (see tests/theme.test.ts). */
+  --color-cream: #fff7ea;
+  --color-paper: #fffdf7;
+  --color-sand: #e2f5f0;
+  --color-sand-2: #c9ece3;
+  --color-line: #d3ebe5;
+  --color-line-strong: #9fcdc2;
+  /* Deep teal: headings, body text, icons. */
+  --color-ink: #04302f;
+  --color-night: #04302f;
+  --color-ink-2: #1d4f4c;
+  --color-ink-3: #2c4842;
+  /* Deep coral for small painted labels and headline letters on paper. */
+  --color-brick: #b5402f;
+  --color-coral-deep: #d94a3c;
 
-  --color-plum: #6d1d55;
-  --color-berry: #a8286e;
-  --color-pink: #ff4f8f;
-  /* Deeper pink for fills that carry cream text (cream on #ff4f8f is too faint to read). */
+  --color-plum: #04302f;
+  --color-berry: #c81d62;
+  /* Tropical Pink, and a deeper pink for fills that carry cream text. */
+  --color-pink: #ff4d8d;
   --color-pink-deep: #d61f69;
-  --color-pink-soft: #ffe1ec;
-  --color-sun: #ff7a1a;
-  --color-sun-deep: #b23f08;
-  --color-sun-soft: #ffe7b8;
-  /* The blue sea: links, focus rings and cool tints. Pink stays the main colour. */
-  --color-sea: #2f7de1;
-  --color-sea-deep: #1f5fb8;
-  --color-sea-soft: #dcebff;
-  --color-leaf: #12a594;
-  --color-leaf-soft: #dcf3ee;
-  --color-coral: #ff6b6b;
-  --color-coral-soft: #ffe0cc;
-  --color-lemon: #ffd23f;
-  --color-mark: #ffd23f;
+  --color-pink-soft: #ffe0ec;
+  /* Coral stands in for orange: the palette has no orange. */
+  --color-sun: #ff6f61;
+  --color-sun-deep: #b5402f;
+  --color-sun-soft: #ffeac2;
+  /* Teal Green (links, selected filters, focus) and Turquoise (fills, shadows). */
+  --color-sea: #3dbca8;
+  --color-sea-deep: #006d6f;
+  /* Deeper teal for link text, so it stays readable over the neon glow. */
+  --color-sea-ink: #004f51;
+  --color-sea-soft: #d4f2eb;
+  --color-sky: #c9efe6;
+  --color-leaf: #3dbca8;
+  --color-leaf-soft: #dbf3ec;
+  --color-coral: #ff6f61;
+  --color-coral-soft: #ffe2dc;
+  /* Sunshine Yellow: dates and highlights. */
+  --color-lemon: #ffc857;
+  --color-mark: #ffc857;
   --color-danger: #b4432f;
   --color-danger-soft: #f9ded6;
 
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  /* Script for short accent phrases only, never for body text. */
+  /* Chunky festival capitals for headlines; hand-painted letters for labels and dates. */
+  --font-display: var(--font-luckiest), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-londrina), ui-sans-serif, system-ui, sans-serif;
+  /* Brush script for short taglines only ("The summer never stops"), never body text. */
   --font-script: var(--font-pacifico), 'Brush Script MT', cursive;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 1px 0 rgb(109 29 85 / 0.04), 0 10px 24px -18px rgb(109 29 85 / 0.35);
-  --shadow-lift: 0 18px 36px -20px rgb(109 29 85 / 0.45);
-  --shadow-float: 0 22px 54px -22px rgb(109 29 85 / 0.45);
+  --shadow-card: 0 1px 0 rgb(4 48 47 / 0.05), 0 14px 30px -20px rgb(4 48 47 / 0.35);
+  --shadow-lift: 0 24px 44px -22px rgb(4 48 47 / 0.42);
+  --shadow-float: 0 22px 54px -22px rgb(4 48 47 / 0.4);
 }
 
 :root {
   color-scheme: light;
-  --sidebar-w: 256px;
-  --bottom-nav-h: 72px;
+  --sidebar-w: 264px;
+  --bottom-nav-h: 74px;
+  /* The pastel sky used by the banners and the top of every page. */
+  --sky: linear-gradient(180deg, #b8ece0 0%, #d9f5ec 24%, #fff0c9 52%, #ffd3c8 76%, #ffc4da 100%);
 }
 
 html {
-  background: var(--color-cream);
+  /* Cream poster paper with faint coconuts, palms, waves and tribal marks, under a soft sky glow. */
+  background:
+    url('/art/kit/pattern.svg') 0 0 / 400px 400px,
+    radial-gradient(120% 60% at 50% 0%, rgb(61 188 168 / 0.18), transparent 70%),
+    var(--color-cream);
+  background-attachment: fixed;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--color-cream);
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -74,7 +95,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sea-deep);
+  outline: 2.5px solid var(--color-sea-deep);
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -83,29 +104,71 @@ body {
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-  }
-  /* Sunset headline: cream letters with a plum outline and a small offset shadow,
-     for headings set on the sunset (see .sunset). The outline keeps it readable on
-     every part of the gradient. */
-  .display-sunset {
-    color: var(--color-cream);
-    -webkit-text-stroke: 0.075em var(--color-plum);
-    paint-order: stroke fill;
-    text-shadow: 0.05em 0.06em 0 var(--color-plum);
-    letter-spacing: -0.03em;
-  }
-  /* Landing headline only: the retro script in deep pink with an orange and a blue shadow, over the blue wave. */
-  .display.retro {
-    color: var(--color-pink-deep);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
-    text-shadow: 0.035em 0.04em 0 #ffb02e, 0.07em 0.08em 0 var(--color-sea);
+    letter-spacing: 0.01em;
+    line-height: 1.04;
+    /* Luckiest Guy sits high; this keeps the caps optically centred. */
+    padding-top: 0.06em;
   }
-  /* Script accent for a few words at most (eyebrows, stickers). Body text stays plain. */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  /* Tidal headline: orange-to-pink letters with tribal marks inside, a cream outline and a
+     teal drop. The outline and drop are filters so they follow the clipped gradient. */
+  .display-poster,
+  .display-sunset {
+    color: transparent;
+    filter: drop-shadow(0.03em 0 0 #fffdf7) drop-shadow(-0.03em 0 0 #fffdf7) drop-shadow(0 0.03em 0 #fffdf7)
+      drop-shadow(0 -0.03em 0 #fffdf7) drop-shadow(0.05em 0.06em 0 var(--color-sea));
+  }
+  /* The gradient sits on each word: animated words are their own layers, so a gradient on
+     the heading itself would not reach them. */
+  :is(.display-poster, .display-sunset):not(:has(.wi)),
+  :is(.display-poster, .display-sunset) .wi {
+    color: transparent;
+    background:
+      url('/art/kit/letter-marks.svg') 0 0 / 1.6em 1.6em,
+      linear-gradient(100deg, #d94a3c 0%, #d8403f 40%, #d8305a 72%, #d61f69 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  /* Letter swaps (see <PosterGlyph>): a sun for O, a palm for I, a wave for M. */
+  .glyph {
+    display: inline-block;
+    height: 0.8em;
+    width: auto;
+    vertical-align: -0.02em;
+    overflow: visible;
+    fill: currentColor;
+    stroke: currentColor;
+  }
+  .glyph .go {
+    display: none;
+  }
+  /* In the gradient headlines the glyphs take the poster colours. */
+  /* Palms and waves in Teal Green, the sun in deep coral: both reach 3:1 on the poster paper. */
+  :is(.display-poster, .display-sunset) .glyph {
+    color: var(--color-sea-deep);
+  }
+  :is(.display-poster, .display-sunset) .glyph-o {
+    color: var(--color-coral-deep);
+  }
+  /* Torn poster paper: a cream strip with ragged ends for hand-painted labels. */
+  .paper-strip {
+    display: inline-block;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.14em 0.75em 0.1em;
+    box-shadow: 0 6px 16px -10px rgb(4 48 47 / 0.4);
+    clip-path: polygon(0 10%, 5% 0, 22% 6%, 40% 0, 58% 5%, 78% 0, 96% 4%, 100% 30%, 98% 62%, 100% 92%, 82% 100%, 60% 94%, 38% 100%, 18% 95%, 2% 100%, 1% 58%);
+  }
+  /* Photos with torn paper edges top and bottom. */
+  .torn {
+    clip-path: polygon(0 3%, 8% 0, 17% 2.5%, 29% 0.5%, 41% 3%, 55% 0, 68% 2.5%, 81% 0.5%, 92% 3%, 100% 1%, 100% 97%, 91% 100%, 79% 97.5%, 66% 99.5%, 52% 97%, 39% 100%, 26% 97.5%, 13% 99.5%, 4% 97%, 0 99%);
+  }
+  /* Script tagline under a headline. */
   .script {
     font-family: var(--font-script);
     font-weight: 400;
@@ -118,85 +181,93 @@ body {
     vertical-align: 0.12em;
   }
 
-  /* The sunset: the brand moment. A pink-to-orange sky with a striped sun, palms and
-     water (see <SunsetScene>). Text on it is cream (headings, outlined) or ink. */
+  /* The banner: a pastel sky with clouds, birds, umbrellas, palms and the page's drawing
+     (see <SunsetScene>). Text on it is navy; headlines use the Tidal style. */
   .sunset {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 28px;
+    border-radius: 30px;
     color: var(--color-ink);
-    background: linear-gradient(180deg, #ff4f8f 0%, #ff6585 34%, #ff8560 58%, #ffa043 80%, #ffc65c 100%);
+    background: var(--sky);
+    box-shadow: 0 30px 60px -40px rgb(4 48 47 / 0.55);
   }
-  .sunset-water {
+  /* Soft print grain over the banners. */
+  .sunset::after,
+  .grain::after {
+    content: '';
     position: absolute;
-    inset: auto 0 0 0;
-    z-index: -1;
-    height: 64px;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23fff6ec' stroke-opacity='.55' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-        repeat-x 0 14px / 40px 14px,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23fff6ec' stroke-opacity='.35' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-        repeat-x 20px 36px / 40px 14px,
-      linear-gradient(180deg, #2f7de1, #1a55a6);
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  /* Headlines are one colour and one style: no single highlighted word. */
+  /* The summer band: small suns, palms, coconuts, waves and surfboards along the foot of banners and as a divider. */
+  .tribal-band {
+    background: url('/art/kit/tribal.svg') repeat-x 0 0 / auto 100%;
+  }
+  /* Headlines are one style: no single highlighted word. */
   .display em {
     font-style: normal;
     color: inherit;
   }
 
+  /* Small spaced capitals in brick red, like the fine print on a beach club poster. */
   .eyebrow {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-ink-3);
-  }
-  .sunset .eyebrow {
-    color: var(--color-ink);
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brick);
   }
 
   .card {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 20px;
+    border-radius: 22px;
     box-shadow: var(--shadow-card);
   }
 
-  /* Highlighter: marks *when* something is on. */
+  /* Dates: hand-painted on a lemon block. */
   .mark {
     display: inline-block;
     align-self: flex-start;
     background: var(--color-mark);
     color: var(--color-ink);
     border-radius: 6px;
-    padding: 1px 6px;
-    font-weight: 700;
+    padding: 1px 7px;
+    font-family: var(--font-hand);
+    font-weight: 900;
+    letter-spacing: 0.03em;
   }
 
-  /* Stickers: small labels set at a slight tilt. */
+  /* Labels: hand-painted capitals on a soft pill (no tilt). */
   .sticker {
     display: inline-flex;
     align-items: center;
-    height: 1.7rem;
-    padding: 0 0.65rem;
+    height: 1.75rem;
+    padding: 0 0.75rem;
     border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 800;
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     white-space: nowrap;
-    rotate: -4deg;
   }
 
-  /* The waves from the logo, drawn as a divider: pink, orange and blue. */
+  /* Section divider: the tribal band, thin. */
   .wave-rule {
-    height: 34px;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff4f8f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 14px,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%23ff8a1f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 10px 10px / 40px 14px,
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 20px 20px / 40px 14px;
+    height: 30px;
+    border-radius: 4px;
+    background: url('/art/kit/tribal.svg') repeat-x 0 0 / auto 100%;
   }
   .wave-under {
     padding-bottom: 20px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%232f7de1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5' stroke='%233dbca8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
       repeat-x left bottom / 34px 12px;
   }
 
@@ -207,20 +278,15 @@ body {
       border-color 420ms var(--ease-soft);
   }
   .card-hover:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px) rotate(-0.4deg);
     box-shadow: var(--shadow-lift);
     border-color: var(--color-line-strong);
   }
 
-  /* Sign-up panel on the landing page: a pink sunset over the sea. The padding keeps words off the drawing. */
+  /* Sign-up panel on the landing page: the pastel sky over a tribal band. */
   .sunset-sea {
-    background: #b3145a url('/art/sunset-sea.svg') right bottom / max(100%, 694px) auto no-repeat;
-    padding-bottom: 146px;
-  }
-  @media (min-width: 1280px) {
-    .sunset-sea {
-      padding-bottom: 104px;
-    }
+    background: var(--sky);
+    padding-bottom: 64px;
   }
 
   .well {
@@ -250,23 +316,29 @@ body {
       opacity 200ms ease;
   }
   .btn:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
   .btn:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
+  /* Buttons speak in hand-painted capitals, like a beach club flyer. */
   .btn {
-    font-weight: 700;
+    font-family: var(--font-hand);
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  /* Pink pill with cream text: the main action. */
+  /* Pink to deep pink with cream letters: the main action. */
   .btn-primary {
-    background: var(--color-pink-deep);
+    background: linear-gradient(180deg, var(--color-pink-deep), #b9195a);
     color: var(--color-cream);
-    box-shadow: inset 0 -2px 0 rgb(59 15 46 / 0.18);
+    box-shadow: 0 10px 20px -10px rgb(214 31 105 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
   }
   .btn-primary:hover:not(:disabled) {
-    background: #bd1a5c;
+    box-shadow: 0 14px 26px -10px rgb(214 31 105 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transform: translateY(-1px);
   }
   .btn-sun {
     background: var(--color-sun-deep);
@@ -275,22 +347,16 @@ body {
   .btn-sun:hover:not(:disabled) {
     background: #943406;
   }
-  /* Cream pill with plum text: the second action, and the main one on the sunset. */
-  .btn-ghost {
-    background: var(--color-paper);
-    color: var(--color-plum);
-    border: 1.5px solid var(--color-plum);
-  }
-  .btn-ghost:hover:not(:disabled) {
-    background: var(--color-sand);
-  }
+  /* Paper with navy letters: the second action. */
+  .btn-ghost,
   .btn-cream {
-    background: var(--color-cream);
-    color: var(--color-plum);
-    box-shadow: 0.12rem 0.16rem 0 var(--color-plum);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
   }
+  .btn-ghost:hover:not(:disabled),
   .btn-cream:hover:not(:disabled) {
-    background: #fff;
+    background: var(--color-sky);
   }
   .btn-soft {
     background: var(--color-sand);
@@ -333,11 +399,11 @@ body {
     height: 2.25rem;
     padding: 0 0.9rem;
     border-radius: 999px;
-    border: 1px solid transparent;
-    background: var(--color-sand);
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
     transition:
       background-color 200ms ease,
@@ -346,7 +412,7 @@ body {
       transform 200ms var(--ease-soft);
   }
   .chip:hover {
-    border-color: var(--color-sea-deep);
+    border-color: var(--color-sea);
     color: var(--color-ink);
   }
   .chip:active {
@@ -411,7 +477,8 @@ body {
   .select,
   .textarea {
     width: 100%;
-    border: 1px solid var(--color-line-strong);
+    /* ink-3 gives the field edge 5.9:1, so an empty field is easy to find (WCAG 1.4.11). */
+    border: 1.5px solid var(--color-ink-3);
     background: var(--color-paper);
     border-radius: 14px;
     padding: 0 0.95rem;
@@ -440,7 +507,7 @@ body {
   .textarea:focus {
     outline: none;
     border-color: var(--color-sea-deep);
-    box-shadow: 0 0 0 4px rgb(47 125 225 / 0.2);
+    box-shadow: 0 0 0 4px rgb(25 184 176 / 0.3);
   }
   .input[aria-invalid='true'],
   .textarea[aria-invalid='true'] {
@@ -498,7 +565,7 @@ body {
   .segmented:not([data-pill]) > [aria-selected='true'] {
     background: var(--color-paper);
     color: var(--color-ink);
-    box-shadow: 0 1px 2px rgb(109 29 85 / 0.1), 0 4px 12px -6px rgb(109 29 85 / 0.3);
+    box-shadow: 0 1px 2px rgb(4 48 47 / 0.1), 0 4px 12px -6px rgb(4 48 47 / 0.3);
   }
 
   /* Loading skeletons */
@@ -536,9 +603,9 @@ body {
   }
 
   .link {
-    color: var(--color-sea-deep);
+    color: var(--color-sea-ink);
     text-decoration: underline;
-    text-decoration-color: rgb(31 95 184 / 0.35);
+    text-decoration-color: rgb(10 107 111 / 0.4);
     text-underline-offset: 3px;
     transition: text-decoration-color 160ms ease;
   }
@@ -917,7 +984,7 @@ body {
   height: 30px;
   z-index: -1;
   border-radius: 50%;
-  background: rgb(109 29 85 / 0.3);
+  background: rgb(4 48 47 / 0.3);
   filter: blur(18px);
   animation: float-shadow var(--float-dur, 8s) var(--ease-in-out) infinite;
   animation-delay: var(--float-delay, 0s);
@@ -1318,7 +1385,7 @@ textarea,
   height: 38px;
   border-radius: 999px;
   border: 3px solid #fff6ec;
-  box-shadow: 0 0 0 1.5px #6d1d55, 0 6px 12px -4px rgb(109 29 85 / 0.5);
+  box-shadow: 0 0 0 1.5px #04302f, 0 6px 12px -4px rgb(4 48 47 / 0.5);
   font-weight: 800;
   font-size: 16px;
   cursor: pointer;
@@ -1332,7 +1399,7 @@ textarea,
   margin-top: 4px;
   padding: 0 4px;
   background: var(--color-mark);
-  color: #6d1d55;
+  color: #04302f;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -1341,7 +1408,7 @@ textarea,
   width: 48px;
   height: 48px;
   font-size: 20px;
-  box-shadow: 0 0 0 2px #6d1d55, 0 0 0 9px rgb(109 29 85 / 0.12);
+  box-shadow: 0 0 0 2px #04302f, 0 0 0 9px rgb(4 48 47 / 0.12);
 }
 .plan-pin:focus-visible {
   outline: 3px solid var(--color-sea);
@@ -1482,7 +1549,7 @@ textarea,
   z-index: -2;
   background:
     radial-gradient(circle at 76% 30%, #ffb02e 0 15%, transparent 34%),
-    radial-gradient(circle at 24% 34%, #ff4f8f 0 14%, transparent 38%),
+    radial-gradient(circle at 24% 34%, #ff4d8d 0 14%, transparent 38%),
     radial-gradient(circle at 62% 80%, #5aa2f5 0 12%, transparent 36%),
     #ffd3c4;
 }
@@ -1541,7 +1608,7 @@ textarea,
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
   backdrop-filter: blur(18px) saturate(1.6);
   background: rgb(255 246 236 / 0.82);
-  box-shadow: 0 1px 0 rgb(109 29 85 / 0.1);
+  box-shadow: 0 1px 0 rgb(4 48 47 / 0.1);
 }
 @supports (animation-timeline: scroll()) {
   .glass-on-scroll {
@@ -1554,7 +1621,7 @@ textarea,
   /* No blur at the very top, so the first screen paints without a backdrop layer. */
   from {
     background: rgb(255 246 236 / 0);
-    box-shadow: 0 1px 0 rgb(109 29 85 / 0);
+    box-shadow: 0 1px 0 rgb(4 48 47 / 0);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1602,5 +1669,185 @@ textarea,
   [data-tilt]:active {
     transform: scale(0.985);
     transition-duration: 120ms;
+  }
+}
+
+/* ─────────────────────────────  Tropical tribe banners  ─────────────────────────────
+   A real photo under a pastel poster wash (aqua at the top, warm pink at the foot), the
+   title on a torn sheet of poster paper, the tribal band along the bottom. */
+.banner-drift img {
+  filter: saturate(1.25) contrast(1.04) brightness(1.08);
+}
+/* Pastel poster wash: aqua sky at the top, warm pink at the foot, screen-blended so dark photos lift. */
+.banner-wash {
+  background: linear-gradient(180deg, rgb(61 188 168 / 0.5) 0%, rgb(255 200 87 / 0.28) 50%, rgb(255 77 141 / 0.42) 100%);
+  mix-blend-mode: screen;
+}
+.poster-sheet {
+  background: var(--color-paper);
+  rotate: -0.8deg;
+  box-shadow: 0 26px 50px -28px rgb(4 48 47 / 0.6);
+  clip-path: polygon(0 4%, 6% 0, 18% 3%, 31% 0.5%, 45% 3.5%, 60% 0, 74% 2.5%, 88% 0.5%, 100% 3%, 99.2% 50%, 100% 97%, 87% 100%, 72% 97.5%, 58% 100%, 43% 97%, 28% 99.5%, 14% 97%, 2% 100%, 0.6% 52%);
+}
+/* A dab of tape holding the sheet on. */
+.poster-sheet::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: 3deg;
+  background: rgb(255 200 87 / 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The photo drifts slowly, like a camera on a warm evening. */
+  .banner-drift {
+    animation: banner-drift 26s ease-in-out infinite alternate;
+  }
+  /* The paper drops in with a little swing, then settles. */
+  .poster-sheet {
+    animation: sheet-drop 900ms var(--ease-spring) both;
+  }
+  .glyph {
+    transform-origin: 50% 90%;
+    animation: glyph-sway 4.5s ease-in-out 1.2s infinite;
+  }
+}
+@keyframes banner-drift {
+  from {
+    transform: scale(1.02) translate3d(-1%, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(1%, -1.5%, 0);
+  }
+}
+@keyframes sheet-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glyph-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -6deg;
+  }
+}
+
+/* ─────────────────────────────  Event tickets  ─────────────────────────────
+   Event cards are festival tickets: a paper body, a dashed tear line, a coloured stub,
+   and round bites out of both edges at the tear. The bites are a mask, so the shadow
+   lives on the wrapper as a drop-shadow that follows the cut shape. */
+.ticket-wrap {
+  filter: drop-shadow(0 12px 18px rgb(4 48 47 / 0.18)) drop-shadow(0 1px 1px rgb(4 48 47 / 0.12));
+  transition:
+    transform 420ms var(--ease-soft),
+    filter 420ms var(--ease-soft);
+}
+.ticket-wrap:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  filter: drop-shadow(0 22px 26px rgb(4 48 47 / 0.26)) drop-shadow(0 1px 1px rgb(4 48 47 / 0.12));
+}
+.ticket {
+  --bite: 11px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-paper);
+}
+/* Faint coconuts, palms and tribal marks printed on the ticket paper. */
+.ticket-body {
+  background: url('/art/kit/pattern.svg') 0 0 / 300px 300px, var(--color-paper);
+}
+/* Tall ticket: the tear runs across, 4.75rem above the foot. */
+.ticket-v {
+  --cut: calc(100% - 4.75rem);
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at 0 var(--cut), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% var(--cut), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at 0 var(--cut), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% var(--cut), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket-v .ticket-stub {
+  position: relative;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.85) 50%, transparent 0);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+}
+/* Wide ticket: the tear runs down, in front of the stub. */
+.ticket-h {
+  --cut: calc(100% - 5.75rem);
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--bite) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--bite) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 640px) {
+  .ticket-h {
+    --cut: calc(100% - 7rem);
+  }
+}
+.ticket-h .ticket-stub {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.85) 50%, transparent 0);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  background-position: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-wrap,
+  .ticket-wrap:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Footer links sit in running text; extra padding gives them a 24px tap height without moving the line. */
+footer a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* ─────────────────────────────  Neon glow  ─────────────────────────────
+   Soft neon pink and blue light spilling across the page, like stage lights at dusk. A fixed
+   layer behind everything; it drifts slowly and holds still for reduced motion. The peaks are
+   capped at 45%, where grey text (ink-3) and link text (sea-ink) still reach 4.5:1. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 34% at 90% 10%, rgb(255 61 150 / 0.45), transparent 72%),
+    radial-gradient(36% 32% at 30% 40%, rgb(40 170 255 / 0.45), transparent 72%),
+    radial-gradient(32% 28% at 82% 70%, rgb(70 120 255 / 0.4), transparent 72%),
+    radial-gradient(36% 30% at 40% 98%, rgb(255 61 150 / 0.42), transparent 72%);
+  filter: blur(40px) saturate(1.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: neon-drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes neon-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
   }
 }

@@ -37,8 +37,8 @@ export function warmStyle(map: MlMap) {
     if (layer.type === 'symbol') {
       try {
         const isWater = layer.id.startsWith('water');
-        map.setPaintProperty(layer.id, 'text-color', isWater ? '#3f6f99' : layer.id.startsWith('label_') ? '#3b0f2e' : '#7a4466');
-        map.setPaintProperty(layer.id, 'text-halo-color', '#fff6ec');
+        map.setPaintProperty(layer.id, 'text-color', isWater ? '#3f6f99' : layer.id.startsWith('label_') ? '#04302f' : '#56628a');
+        map.setPaintProperty(layer.id, 'text-halo-color', '#fff7ea');
       } catch {
         /* symbol layers without text */
       }

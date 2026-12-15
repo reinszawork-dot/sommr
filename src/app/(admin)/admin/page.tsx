@@ -99,7 +99,7 @@ export default async function AdminOverview() {
             </li>
           ))}
         </ul>
-        <Link href="/admin/sources" className="mt-3 inline-block text-sm font-medium text-sea-deep hover:underline">
+        <Link href="/admin/sources" className="mt-3 inline-block text-sm font-medium text-sea-ink hover:underline">
           Manage sources and import history →
         </Link>
       </section>
