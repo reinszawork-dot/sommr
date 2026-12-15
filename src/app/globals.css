@@ -3232,3 +3232,144 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
     background: radial-gradient(ellipse 48% 58% at 50% 42%, rgb(4 48 47 / 0.6), transparent 78%);
   }
 }
+
+/* ─────────────────────────────  Home: the summer countdown as a summer-pass ticket  ───────────────────────────── */
+.cdt {
+  position: relative;
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 6px 0 var(--color-ink));
+  color: var(--color-cream);
+}
+.cdt-top {
+  position: relative;
+  flex: 1;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: #0b7480;
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.cdt-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/art/painted/scene-beach.webp) center 70% / cover;
+}
+.cdt-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(4 48 47 / 0.15), rgb(4 48 47 / 0.4) 45%, rgb(4 48 47 / 0.88));
+}
+.cdt-top > * {
+  position: relative;
+  z-index: 1;
+}
+.cdt-tag {
+  align-self: flex-start;
+  font: 400 15px var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--color-lemon);
+  color: var(--color-ink);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  rotate: -2deg;
+}
+.cdt-n {
+  font: 400 clamp(7rem, 13vw, 10.5rem) / 0.82 var(--font-hand);
+  margin-top: 14px;
+  text-shadow: 0 6px 0 rgb(4 48 47 / 0.7);
+}
+.cdt-u {
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--color-lemon);
+  rotate: -4deg;
+  margin: 2px 0 0 10px;
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.7);
+}
+.cdt-clock {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.cdt-clock > span {
+  font: 400 1.35rem var(--font-hand);
+  background: rgb(4 48 47 / 0.78);
+  border: 2px solid var(--color-cream);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.cdt-clock small {
+  font-size: 0.75rem;
+  margin-left: 2px;
+}
+.cdt-tear {
+  border-top: 4px dashed var(--color-ink);
+  position: relative;
+  z-index: 2;
+}
+.cdt-stub {
+  position: relative;
+  background: var(--color-lemon);
+  color: var(--color-ink);
+  border-radius: 0 0 18px 18px;
+  padding: 18px 24px 20px;
+  -webkit-mask:
+    radial-gradient(circle 14px at 0 0, #0000 98%, #000) left top / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right top / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 14px at 0 0, #0000 98%, #000) left top / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right top / 51% 100% no-repeat;
+}
+.cdt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 400 0.85rem var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.cdt-holes {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 3px;
+  margin: 12px 0 12px;
+}
+.cdt-holes i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--color-ink);
+}
+.cdt-holes i.on {
+  background: var(--color-ink);
+}
+.cdt-ms {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.cdt-bc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.cdt-bc b {
+  font: 400 0.8rem var(--font-hand);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cdt-bars {
+  flex: 0 1 140px;
+  min-width: 60px;
+  height: 28px;
+  background: repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 4px, var(--color-ink) 4px 7px, transparent 7px 9px, var(--color-ink) 9px 10px, transparent 10px 13px);
+}

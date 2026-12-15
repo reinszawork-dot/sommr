@@ -9,7 +9,7 @@ import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
-import { Palm, Sun as SunArt } from '@/components/brand/Art';
+import { Palm } from '@/components/brand/Art';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
@@ -27,7 +27,10 @@ import { NearbySection } from './NearbySection';
 import { Recommendations } from './Recommendations';
 import { BucketPreview } from './BucketPreview';
 import { SummerCountdown } from './SummerCountdown';
-import { COUNTDOWN_SCENES } from '@/lib/photos';
+
+
+/** "1 Dec" from a YYYY-MM-DD key (en-ZA would print "01 Dec"). */
+const dayMonth = (key: string) => `${Number(key.slice(8, 10))} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(key.slice(5, 7)) - 1]}`;
 
 export async function Dashboard({ user, welcome }: { user: SessionUser; welcome: boolean }) {
   const loc = userLocation(user);
@@ -126,12 +129,9 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         </div>
 
         <Float duration={9} shadow={false} className="page-enter order-first h-full lg:order-none">
-        <div className="relative h-full min-h-[260px] text-white lg:min-h-[300px]">
-        <span className="absolute -right-2 -top-4 z-10 grid h-[70px] w-[70px] rotate-12 place-items-center rounded-full bg-lemon text-ink ring-4 ring-cream sm:h-20 sm:w-20">
-          <SunArt className="h-[42px] w-[42px]" spin={false} stripe="var(--color-coral)" />
-        </span>
+        <div className="relative h-full">
         <SummerCountdown
-          scene={COUNTDOWN_SCENES[Math.floor(Math.random() * COUNTDOWN_SCENES.length)]}
+          season={`${dayMonth(season.start)} to ${dayMonth(season.end)}`}
           target={(season.phase === 'before' ? saMidnight(season.start) : saMidnight(addDays(season.end, 1))).getTime()}
           initialDays={season.phase === 'before' ? Math.max(0, season.daysUntil - 1) : season.daysLeft}
           label={season.phase === 'before' ? 'Summer starts 1 December' : `Day ${season.day} of summer`}
@@ -139,7 +139,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
           progress={season.phase === 'before' ? undefined : season.progress}
           footer={
             milestone && milestone.label !== 'Summer starts' ? (
-              <p className="mt-3 text-sm text-white/90">
+              <p className="cdt-ms">
                 {milestone.days === 0 ? `Today: ${milestone.label} 🎉` : `${milestone.label} in ${milestone.days} day${milestone.days === 1 ? '' : 's'}`}
               </p>
             ) : null
