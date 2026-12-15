@@ -79,11 +79,11 @@ export function PageHeader({
   /** The page's poster: each menu page has its own colour and drawing. */
   scene?: Scene;
   /** A painted banner (public/art/painted/banner-<name>.webp) on its sampled colour; replaces the drawn scene. */
-  paint?: { name: 'whatson' | 'explore' | 'challenges' | 'mysummer' | 'profile' | 'plans'; color: string; ink?: boolean; centre?: boolean };
+  paint?: { name: 'whatson' | 'explore' | 'challenges' | 'mysummer' | 'profile' | 'plans'; color: string; ink?: boolean; centre?: boolean; /** A full painted scene behind centred words, with the menu over it. */ scene?: string };
 }) {
   if (paint) {
     return (
-      <header className={`pbanner -mt-6 mb-10 lg:-mt-10 lg:mb-12 ${paint.ink ? 'pbanner-ink' : ''} pbanner-${paint.name} ${paint.centre ? 'pbanner-centre' : ''}`} style={{ ['--pb-c' as string]: paint.color, ['--pb-i' as string]: `url(/art/painted/banner-${paint.name}.webp)` }}>
+      <header className={`pbanner -mt-6 mb-10 lg:-mt-10 lg:mb-12 ${paint.ink ? 'pbanner-ink' : ''} pbanner-${paint.name} ${paint.centre ? 'pbanner-centre' : ''} ${paint.scene ? 'pbanner-scene bleed-top' : ''}`} style={{ ['--pb-c' as string]: paint.color, ['--pb-i' as string]: `url(${paint.scene ?? `/art/painted/banner-${paint.name}.webp`})` }}>
         <span className="pbanner-art" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
           <div className="pbanner-text">

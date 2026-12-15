@@ -72,7 +72,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
     <Page>
       <PageHeader
         eyebrow={`in ${cityName}`}
-        paint={{ name: 'whatson', color: 'var(--color-pink-deep)', centre: true }}
+        paint={{ name: 'whatson', color: '#04302f', centre: true, scene: '/art/painted/banner-whatson-beach.webp' }}
         title="What’s on"
       >
         Gigs, markets, festivals and summer parties — from ticketing partners and our team, updated daily.
