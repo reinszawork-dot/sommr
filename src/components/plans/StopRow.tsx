@@ -193,7 +193,10 @@ export function StopRow({
                 {late ? <span className="text-danger"> · {minutesLabel(late)} late</span> : maxLeg && leg.minutes > maxLeg ? <span className="text-ink-3"> · over your {maxLeg} min</span> : null}
               </span>
             </>
-          ) : null}
+          ) : (
+            // A stop typed in by hand has no spot on the map, so there is nothing to time.
+            <span className="text-ink-3">No travel time: one of these stops isn&rsquo;t on the map</span>
+          )}
           {act && !full ? (
             <button type="button" onClick={() => act.addAt(i + 1)} aria-label={`Add a stop between ${name} and ${stopName(next)}`} className="ml-auto inline-flex h-10 items-center gap-1 rounded-full px-3 text-pink-deep hover:bg-pink-soft">
               <Plus size={15} aria-hidden="true" /> Add here
