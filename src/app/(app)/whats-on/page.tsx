@@ -74,20 +74,12 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
         eyebrow={`in ${cityName}`}
         paint={{ name: 'whatson', color: 'var(--color-pink-deep)', centre: true }}
         title="What’s on"
-        actions={
-          <span className="flex flex-wrap justify-center gap-2">
-            <Link href="/organisers" className="btn btn-ghost">Organisers: list your event</Link>
-            <Link href="/submit/event" className="btn btn-ghost">
-              <Plus size={17} aria-hidden="true" /> Suggest an event
-            </Link>
-          </span>
-        }
       >
         Gigs, markets, festivals and summer parties — from ticketing partners and our team, updated daily.
       </PageHeader>
 
       <EventFilters
-        cities={[...EVENT_CITIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 })), { slug: 'all', name: 'All', count: 0 }]}
+        cities={[{ slug: 'all', name: 'All of SA', count: 0 }, ...EVENT_CITIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))]}
         categories={categories.map((c) => categoryLite(c)!)}
         current={{ city, when: day ? '' : when, cats, price, near, view, day }}
       />
@@ -143,6 +135,16 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
         Events come from Ticketmaster, Quicket, venue calendars and the Somer team.{' '}
         {updated ? `Last refreshed ${timeAgo(updated)}. ` : ''}Past events are removed automatically. Always confirm details with the organiser before you go.
       </p>
+      {/* Kept off the banner so it reads like the poster; organisers still find it under the list. */}
+      <div className="mt-12 flex flex-col items-start gap-3 rounded-2xl border-2 border-ink bg-lemon p-5 shadow-[0_4px_0_var(--color-ink)] sm:flex-row sm:items-center sm:justify-between">
+        <p className="hand text-[1.3rem] uppercase leading-tight tracking-[0.04em]">Running an event, or know one we’re missing?</p>
+        <span className="flex flex-wrap gap-2">
+          <Link href="/organisers" className="btn btn-ghost">Organisers: list your event</Link>
+          <Link href="/submit/event" className="btn btn-ghost">
+            <Plus size={17} aria-hidden="true" /> Suggest an event
+          </Link>
+        </span>
+      </div>
       <nav aria-label="This weekend by city" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <span className="font-bold">This weekend in</span>
         {EVENT_CITIES.map((c) => (

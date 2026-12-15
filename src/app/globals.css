@@ -2726,11 +2726,30 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
   text-shadow: 0 2px 0 rgb(4 48 47 / 0.5);
 }
 
+/* Phones: What's On shows its whole painting (flowers on both sides, the sun) as a strip under the words. */
+.pbanner-centre {
+  padding-bottom: calc(100vw * 686 / 1600 + 1rem);
+}
+.pbanner-centre .pbanner-art {
+  height: calc(100vw * 686 / 1600);
+  background-size: 100% auto;
+  background-position: center bottom;
+  -webkit-mask: linear-gradient(#0000, #000 22%);
+  mask: linear-gradient(#0000, #000 22%);
+}
+
 /* What's On: the painting fills the whole band behind the centred words, and the city buttons sit on
    its foot like festival wristbands. */
 @media (min-width: 768px) {
   .pbanner-centre {
-    padding-bottom: 7rem;
+    padding: 4.4rem 0 8rem;
+    min-height: 30rem;
+  }
+  .pbanner-centre .pbanner-title {
+    font-size: clamp(6rem, 12vw, 11.5rem);
+  }
+  .pbanner-centre .pbanner-script {
+    margin-top: -0.2rem;
   }
   .pbanner-centre .pbanner-art {
     inset: 0;
