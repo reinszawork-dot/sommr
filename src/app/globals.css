@@ -2986,3 +2986,207 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
     padding-bottom: 12rem;
   }
 }
+
+/* ─────────────────────────────  Day plan as a run of tickets (Dec 2026, option A)  ───────────────────────────── */
+.pbanner-plans .pbanner-script {
+  color: var(--color-cream);
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.6);
+}
+.plan-cream {
+  background: var(--color-cream);
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+.plan-a {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 1.6rem;
+}
+.plan-map {
+  position: relative;
+  height: 340px;
+  border: 3px solid var(--color-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 var(--color-ink);
+  background: #e8e3d4;
+  scroll-margin-top: 1rem;
+}
+@media (min-width: 1024px) {
+  .plan-a {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.4rem;
+    align-items: start;
+    margin-top: 2.2rem;
+  }
+  .plan-map {
+    order: 2;
+    position: sticky;
+    top: calc(var(--top-h) + 1rem);
+    height: calc(100dvh - var(--top-h) - 2.5rem);
+    min-height: 460px;
+  }
+}
+.plan-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  filter: drop-shadow(0 5px 0 rgb(4 48 47 / 0.9));
+  --n: 84px;
+  -webkit-mask:
+    radial-gradient(circle 11px at var(--n) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at var(--n) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 11px at var(--n) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at var(--n) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 640px) {
+  .plan-ticket {
+    grid-template-columns: 110px 1fr;
+    --n: 110px;
+  }
+}
+.plan-stub {
+  background: var(--pt-stub);
+  color: var(--color-ink);
+  border-radius: 14px 0 0 14px;
+  border-right: 3px dashed rgb(4 48 47 / 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 6px;
+  text-align: center;
+}
+.plan-stub b {
+  font: 400 clamp(1.5rem, 5vw, 2.1rem) / 1 var(--font-hand);
+}
+.plan-stub small {
+  font: 400 0.72rem var(--font-hand);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.plan-face {
+  position: relative;
+  min-width: 0;
+  min-height: 124px;
+  background: var(--pt-body);
+  color: var(--color-cream);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 16px 14px 30%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.plan-face::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  aspect-ratio: 1;
+  background: var(--pt-art) left center / cover;
+  -webkit-mask: linear-gradient(90deg, #000 50%, #0000);
+  mask: linear-gradient(90deg, #000 50%, #0000);
+}
+.plan-face > * {
+  position: relative;
+}
+.plan-ticket-dark .plan-face {
+  color: var(--color-ink);
+}
+.plan-name {
+  font: 400 clamp(1.35rem, 2.3vw, 2rem) / 0.98 var(--font-hand);
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgb(4 48 47 / 0.35);
+}
+.plan-ticket-dark .plan-name {
+  text-shadow: none;
+}
+.plan-sub {
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: var(--color-lemon);
+  margin-top: 2px;
+}
+.plan-ticket-dark .plan-sub {
+  color: var(--color-pink-deep);
+}
+.plan-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.plan-tools button,
+.plan-grip {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+.plan-tools button.is-on {
+  background: var(--color-ink);
+  color: var(--color-lemon);
+}
+.plan-grip {
+  cursor: grab;
+  touch-action: none;
+}
+.plan-grip:active {
+  cursor: grabbing;
+}
+.plan-ticket-on {
+  filter: drop-shadow(0 0 0 var(--color-ink)) drop-shadow(0 7px 0 var(--color-pink-deep));
+}
+@media (min-width: 640px) {
+  .plan-face {
+    padding: 18px 18px 16px 32%;
+  }
+}
+.plan-leg {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  margin: 8px 0 8px 40px;
+  padding-left: 20px;
+  border-left: 4px dotted var(--color-ink);
+  font: 400 0.9rem var(--font-hand);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .plan-leg {
+    margin-left: 53px;
+  }
+}
+.plan-add {
+  margin-top: 1.2rem;
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 3px dashed var(--color-ink);
+  border-radius: 14px;
+  font: 400 1.05rem var(--font-hand);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.plan-add:hover {
+  background: var(--color-lemon);
+}
+.plan-ticket-link {
+  transition: translate 300ms var(--ease-spring);
+}
+.plan-ticket-link:hover {
+  translate: 0 -3px;
+}
+.plan-ticket-link .plan-face {
+  min-height: 112px;
+}

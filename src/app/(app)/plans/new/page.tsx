@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { Page, PageHeader } from '@/components/shell/AppShell';
 import { NewPlanForm } from '@/components/plans/NewPlanForm';
 import { nearestCity } from '@/lib/cities';
@@ -23,10 +21,7 @@ export default async function NewPlanPage({ searchParams }: PageProps<'/plans/ne
   const mood = getMood(typeof sp.mood === 'string' ? sp.mood : null)?.slug ?? (city.coastal ? 'beach-day' : 'braai-day');
   return (
     <Page>
-      <Link href="/plans" transitionTypes={['nav-back']} className="group mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
-        <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> Day plans
-      </Link>
-      <PageHeader eyebrow="Where to?" title="Plan a day" scene="road-trip" />
+      <PageHeader eyebrow="where to?" title="Plan a day" paint={{ name: 'plans', color: '#f16650', ink: true }} />
       <NewPlanForm date={nextSaturday()} lat={at.lat} lng={at.lng} mood={mood} near={city.name} />
     </Page>
   );

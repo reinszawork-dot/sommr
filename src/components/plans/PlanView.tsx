@@ -7,6 +7,7 @@ import { ArrowLeft, Check, Copy, Link2, MessageCircle, Navigation, Pencil, Plus,
 import { track } from '@/components/analytics/track';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
 import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
+import { Page } from '@/components/shell/AppShell';
 import { Avatar } from '@/components/ui/Avatar';
 import { useConfirm } from '@/components/ui/Confirm';
 import { Spinner } from '@/components/ui/Spinner';
@@ -72,7 +73,7 @@ export function PlanView({
   const [choices, setChoices] = useState<Choice[]>([]);
   const [picked, setPicked] = useState<Candidate | null>(null);
   const [renaming, setRenaming] = useState(false);
-  const scroller = useRef<HTMLElement>(null);
+  const mapBox = useRef<HTMLDivElement>(null);
   const { legOf, travel } = useLegs(stops);
 
   const cat = (slug: string | null) => categories.find((c) => c.slug === slug);
@@ -101,8 +102,8 @@ export function PlanView({
     setPicked(null);
     setChoices([]);
     setPanel(p);
-    // On phones the list scrolls over the map; bring the map back so the choices show on it.
-    scroller.current?.scrollTo({ top: 0 });
+    // Bring the map into view so the choices show on it.
+    mapBox.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
 
   // ── Changes ──
@@ -260,10 +261,138 @@ export function PlanView({
     />
   ));
 
+  const owner = viewer.isOwner;
+  const actions = (
+    <div className="page-enter pbanner-acts" style={{ animationDelay: '340ms' }}>
+      <a href={whatsappUrl(`${shareText} ${shareUrl}`)} target="_blank" rel="noopener noreferrer" onClick={() => track('share')} className="btn btn-primary">
+        <MessageCircle size={17} aria-hidden="true" /> Send on WhatsApp
+      </a>
+      {owner ? (
+        <>
+          {stops.some((s) => !s.locked && s.kind && !s.event_id) ? (
+            <button type="button" onClick={reshuffle} disabled={shuffling} title="Reshuffle the unlocked stops" className="btn btn-ghost plan-cream">
+              {shuffling ? <Spinner /> : <Shuffle size={16} aria-hidden="true" />} Reshuffle
+            </button>
+          ) : null}
+          {!full ? (
+            <button type="button" onClick={() => openGap(stops.length)} className="btn btn-ghost plan-cream">
+              <Plus size={17} aria-hidden="true" /> Add a stop
+            </button>
+          ) : null}
+          {day.undo ? (
+            <button type="button" onClick={day.undo} disabled={shuffling} className="btn btn-icon btn-ghost plan-cream" aria-label="Undo the last change" title="Undo">
+              <Undo2 size={17} aria-hidden="true" />
+            </button>
+          ) : null}
+        </>
+      ) : viewer.isMember ? (
+        <button type="button" disabled={pending} onClick={() => run(() => joinPlanAction(plan.id, false), 'You’re out of this one')} className="btn btn-ghost plan-cream">
+          <Check size={17} aria-hidden="true" /> You’re in · Leave
+        </button>
+      ) : (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => {
+            if (askToJoin?.('Say you’re in')) return;
+            run(() => joinPlanAction(plan.id, true), `You’re in! ${plan.ownerName} will see it.`);
+          }}
+          className="btn btn-ghost plan-cream"
+        >
+          <UserPlus size={17} aria-hidden="true" /> I’m in
+        </button>
+      )}
+      {!owner ? (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => {
+            if (askToJoin?.('Make this plan your own')) return;
+            run(() => copyPlanAction(plan.id));
+          }}
+          className="btn btn-ghost plan-cream"
+        >
+          <Copy size={16} aria-hidden="true" /> Copy to my plans
+        </button>
+      ) : null}
+    </div>
+  );
+
   return (
-    <div className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-14 overflow-hidden bg-paper lg:inset-y-0 lg:left-[var(--sidebar-w)] lg:right-0">
-      <main id="main" ref={scroller} className="absolute inset-0 overflow-y-auto overscroll-contain lg:flex lg:overflow-hidden">
-        <div className="sticky top-0 z-0 h-[46%] lg:relative lg:order-2 lg:h-full lg:min-w-0 lg:flex-1">
+    <Page wide>
+      {/* The banner: the plan's name on the painted picnic, the day in script, and what to do with it. */}
+      <header className="pbanner pbanner-ink pbanner-plans -mt-6 lg:-mt-10" style={{ ['--pb-c' as string]: '#f16650', ['--pb-i' as string]: 'url(/art/painted/banner-plans.webp)' }}>
+        <span className="pbanner-art" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
+          {viewer.signedIn ? (
+            <Link href="/plans" transitionTypes={['nav-back']} className="hand mb-4 inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+              <ArrowLeft size={16} aria-hidden="true" /> Day plans
+            </Link>
+          ) : null}
+          <div className="pbanner-text">
+            {renaming ? (
+              <form
+                className="max-w-md space-y-2"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const f = new FormData(e.currentTarget);
+                  run(async () => {
+                    const r = await updatePlanAction(plan.id, { title: String(f.get('title')), date: String(f.get('date') || '') || null });
+                    if (r.ok) setRenaming(false);
+                    return r;
+                  });
+                }}
+              >
+                <input name="title" defaultValue={plan.title} maxLength={80} required autoFocus aria-label="Plan name" className="input !h-12 text-lg font-bold" />
+                <div className="flex flex-wrap gap-2">
+                  <input name="date" type="date" defaultValue={plan.date ?? ''} aria-label="Day" className="input !h-11 !w-auto" />
+                  <button className="btn btn-primary btn-sm !h-11" disabled={pending}>
+                    Save
+                  </button>
+                  <button type="button" className="btn btn-ghost btn-sm plan-cream !h-11" onClick={() => setRenaming(false)}>
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <h1 className="pbanner-title">
+                {plan.title}
+                {owner ? (
+                  <button
+                    type="button"
+                    onClick={() => setRenaming(true)}
+                    className="ml-2 inline-grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-cream align-middle text-ink"
+                    aria-label="Rename or change the day"
+                  >
+                    <Pencil size={18} aria-hidden="true" />
+                  </button>
+                ) : null}
+                <span className="script pbanner-script">{plan.dayLabel ?? 'No day picked yet'}</span>
+              </h1>
+            )}
+            <p className="page-enter pbanner-body font-medium" style={{ animationDelay: '260ms' }}>
+              {[`${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`, around ? `${minutesLabel(around)} travel in all` : null].filter(Boolean).join(', ')}
+            </p>
+            {!owner || people.length > 1 ? (
+              <div className="mt-3 flex items-center gap-3">
+                <span className="flex -space-x-2">
+                  {people.slice(0, 6).map((n, i) => (
+                    <span key={i} className="rounded-full ring-2 ring-ink">
+                      <Avatar name={n} size={28} />
+                    </span>
+                  ))}
+                </span>
+                <span className="text-sm font-semibold">{whoLine}</span>
+              </div>
+            ) : null}
+            {actions}
+          </div>
+        </div>
+      </header>
+
+      <div className="plan-a">
+        {/* On phones the map comes first, so a tapped pin and its stop are close. */}
+        <div ref={mapBox} className="plan-map">
           <PlannerMap
             stops={pins}
             options={options}
@@ -272,7 +401,7 @@ export function PlanView({
             title={plan.title}
             current={current}
             onStop={tapPin}
-            picking={viewer.isOwner ? { kinds, categories, day: plan.date } : null}
+            picking={owner ? { kinds, categories, day: plan.date } : null}
             picked={picked}
             onPick={setPicked}
             onFind={(center) => openPanel({ mode: 'add', index: null, near: center })}
@@ -293,155 +422,37 @@ export function PlanView({
           ) : null}
         </div>
 
-        <div className="relative z-10 -mt-5 min-h-[58%] rounded-t-[24px] bg-paper px-4 pb-8 pt-5 shadow-[0_-14px_36px_-18px_rgb(59_15_46/0.5)] sm:px-6 lg:order-1 lg:mt-0 lg:h-full lg:w-[440px] lg:shrink-0 lg:overflow-y-auto lg:rounded-none lg:border-r lg:border-line lg:pt-8 lg:shadow-none">
-          {viewer.signedIn ? (
-            <Link href="/plans" transitionTypes={['nav-back']} className="mb-3 hidden items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink lg:inline-flex">
-              <ArrowLeft size={16} aria-hidden="true" /> Day plans
-            </Link>
-          ) : null}
-
-          {renaming ? (
-            <form
-              className="space-y-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = new FormData(e.currentTarget);
-                run(async () => {
-                  const r = await updatePlanAction(plan.id, { title: String(f.get('title')), date: String(f.get('date') || '') || null });
-                  if (r.ok) setRenaming(false);
-                  return r;
-                });
-              }}
-            >
-              <input name="title" defaultValue={plan.title} maxLength={80} required autoFocus aria-label="Plan name" className="input !h-12 text-lg font-bold" />
-              <div className="flex flex-wrap gap-2">
-                <input name="date" type="date" defaultValue={plan.date ?? ''} aria-label="Day" className="input !h-11 !w-auto" />
-                <button className="btn btn-primary btn-sm !h-11" disabled={pending}>
-                  Save
-                </button>
-                <button type="button" className="btn btn-ghost btn-sm !h-11" onClick={() => setRenaming(false)}>
-                  Cancel
-                </button>
-              </div>
-            </form>
-          ) : (
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <h1 className="display text-[1.75rem] leading-[1.05] lg:text-[2.1rem]">
-                  {plan.title}
-                  {viewer.isOwner ? (
-                    <button
-                      type="button"
-                      onClick={() => setRenaming(true)}
-                      className="ml-1 inline-grid h-9 w-9 place-items-center rounded-full align-middle text-ink-3 hover:bg-sand hover:text-ink"
-                      aria-label="Rename or change the day"
-                    >
-                      <Pencil size={16} aria-hidden="true" />
-                    </button>
-                  ) : null}
-                </h1>
-                <p className="mt-1 text-sm text-ink-3">
-                  {[plan.dayLabel ?? 'No day picked yet', `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`, around ? `${minutesLabel(around)} travel` : null].filter(Boolean).join(' · ')}
-                </p>
-              </div>
-              <button type="button" onClick={send} className="btn btn-primary shrink-0">
-                <Send size={16} aria-hidden="true" /> Send
-              </button>
-            </div>
-          )}
-
-          {!viewer.isOwner || people.length > 1 ? (
-            <div className="mt-3 flex items-center gap-3">
-              <span className="flex -space-x-2">
-                {people.slice(0, 6).map((n, i) => (
-                  <span key={i} className="rounded-full ring-2 ring-paper">
-                    <Avatar name={n} size={28} />
-                  </span>
-                ))}
-              </span>
-              <span className="text-sm text-ink-3">{whoLine}</span>
-            </div>
-          ) : null}
-
-          {!viewer.isOwner ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {viewer.isMember ? (
-                <button type="button" disabled={pending} onClick={() => run(() => joinPlanAction(plan.id, false), 'You’re out of this one')} className="btn btn-ghost flex-1">
-                  <Check size={17} aria-hidden="true" /> You’re in · Leave
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={pending}
-                  onClick={() => {
-                    if (askToJoin?.('Say you’re in')) return;
-                    run(() => joinPlanAction(plan.id, true), `You’re in! ${plan.ownerName} will see it.`);
-                  }}
-                  className="btn btn-primary flex-1"
-                >
-                  <UserPlus size={17} aria-hidden="true" /> I’m in
-                </button>
-              )}
-              <button
-                type="button"
-                disabled={pending}
-                onClick={() => {
-                  if (askToJoin?.('Make this plan your own')) return;
-                  run(() => copyPlanAction(plan.id));
-                }}
-                className="btn btn-ghost flex-1"
-              >
-                <Copy size={16} aria-hidden="true" /> Copy to my plans
-              </button>
-            </div>
-          ) : null}
-
+        <div className="min-w-0">
           {stops.length ? (
-            viewer.isOwner ? (
+            owner ? (
               // Reorder uses the full motion components, which the app-wide strict mode blocks.
               <LazyMotion features={domMax}>
-                <Reorder.Group as="ol" axis="y" values={stops} onReorder={day.preview} className="mt-5" aria-label="Stops">
+                <Reorder.Group as="ol" axis="y" values={stops} onReorder={day.preview} aria-label="Stops">
                   {rows}
                 </Reorder.Group>
               </LazyMotion>
             ) : (
-              <ol className="mt-5" aria-label="Stops">
-                {rows}
-              </ol>
+              <ol aria-label="Stops">{rows}</ol>
             )
-          ) : viewer.isOwner ? (
-            <div className="mt-6">
-              <p className="text-lg font-extrabold tracking-tight">Tap a pin on the map to start your day.</p>
-              <p className="mt-1 text-ink-3">Tap an empty spot to drop your own pin, like a friend’s house. Each stop you add joins up with the last.</p>
+          ) : owner ? (
+            <div className="rounded-2xl border-[3px] border-ink bg-lemon p-5 shadow-[0_5px_0_var(--color-ink)]">
+              <p className="hand text-[1.4rem] uppercase leading-tight">Tap a pin on the map to start your day.</p>
+              <p className="mt-1 text-ink-2">Tap an empty spot to drop your own pin, like a friend’s house. Each stop you add joins up with the last.</p>
             </div>
           ) : (
-            <p className="mt-6 text-ink-3">No stops yet. {plan.ownerName} is still planning.</p>
+            <p className="text-ink-3">No stops yet. {plan.ownerName} is still planning.</p>
           )}
 
-          {viewer.isOwner ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {!full ? (
-                <button type="button" onClick={() => openGap(stops.length)} className="btn btn-ghost flex-1 whitespace-nowrap">
-                  <Plus size={17} aria-hidden="true" /> Add a stop
-                </button>
-              ) : null}
-              {stops.some((s) => !s.locked && s.kind && !s.event_id) ? (
-                <button type="button" onClick={reshuffle} disabled={shuffling} aria-label="Reshuffle the unlocked stops" title="Reshuffle the unlocked stops" className="btn btn-ghost flex-1 whitespace-nowrap">
-                  {shuffling ? <Spinner /> : <Shuffle size={16} aria-hidden="true" />} Reshuffle
-                </button>
-              ) : null}
-              {day.undo ? (
-                <button type="button" onClick={day.undo} disabled={shuffling} className="btn btn-icon btn-ghost" aria-label="Undo the last change" title="Undo">
-                  <Undo2 size={17} aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
+          {owner && stops.length && !full ? (
+            <button type="button" onClick={() => openGap(stops.length)} className="plan-add">
+              <Plus size={18} aria-hidden="true" /> Add a stop at the end
+            </button>
           ) : null}
 
-          <div className="mt-8 space-y-1 border-t border-line pt-4">
-            <a href={whatsappUrl(`${shareText} ${shareUrl}`)} target="_blank" rel="noopener noreferrer" onClick={() => track('share')} className="plan-link">
-              <MessageCircle size={18} aria-hidden="true" /> Send on WhatsApp
-            </a>
+          <div className="mt-8 space-y-1 border-t-2 border-dashed border-ink/40 pt-4">
+            <button type="button" onClick={send} className="plan-link">
+              <Send size={18} aria-hidden="true" /> Share another way
+            </button>
             <button type="button" onClick={copyLink} className="plan-link">
               <Link2 size={18} aria-hidden="true" /> Copy the link
             </button>
@@ -450,7 +461,7 @@ export function PlanView({
                 <Navigation size={18} aria-hidden="true" /> Directions for the whole day
               </a>
             ) : null}
-            {viewer.isOwner ? (
+            {owner ? (
               <button
                 type="button"
                 className="plan-link !text-danger"
@@ -465,7 +476,7 @@ export function PlanView({
           </div>
           <p className="mt-4 text-xs text-ink-3">Travel times don’t include traffic. Places and roads © OpenStreetMap contributors.</p>
         </div>
-      </main>
+      </div>
 
       {panel ? (
         <PlacePanel
@@ -487,6 +498,6 @@ export function PlanView({
           onClose={closePanel}
         />
       ) : null}
-    </div>
+    </Page>
   );
 }

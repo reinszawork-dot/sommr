@@ -126,7 +126,7 @@ export function PlacePanel({
       onKeyDown={(e) => {
         if (e.key === 'Escape') onClose();
       }}
-      className="plan-panel absolute inset-x-0 bottom-0 z-20 flex h-[58%] flex-col rounded-t-[24px] bg-paper shadow-[0_-14px_36px_-18px_rgb(59_15_46/0.5)] outline-none lg:right-auto lg:top-0 lg:h-full lg:w-[440px] lg:rounded-none lg:shadow-none"
+      className="plan-panel fixed inset-x-0 bottom-[var(--bottom-nav-h)] z-40 flex h-[60dvh] flex-col rounded-t-[24px] border-t-[3px] border-ink bg-paper shadow-[0_-14px_36px_-18px_rgb(4_48_47/0.5)] outline-none lg:bottom-0 lg:right-auto lg:top-[var(--top-h)] lg:h-auto lg:w-[460px] lg:rounded-none lg:border-r-[3px] lg:border-t-0"
     >
       <div className="flex items-start gap-2 px-4 pt-4 lg:pt-8">
         <button type="button" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-sand" aria-label="Back to the day">
