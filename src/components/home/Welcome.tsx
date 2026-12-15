@@ -27,11 +27,11 @@ export function Welcome() {
     <div>
       <main id="main">
         {/* ── The poster: a painted Ibiza-ticket scene with the wordmark across it. ── */}
-        <section className="phero relative isolate overflow-hidden" aria-labelledby="hero-title">
+        <section className="phero bleed-top relative isolate overflow-hidden" aria-labelledby="hero-title">
           <div className="phero-art absolute inset-x-0 bottom-0 -z-10 h-[62%] sm:h-full" aria-hidden="true">
             <Image src="/art/painted/hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-[22%_100%] sm:object-center" />
           </div>
-          <div className="relative mx-auto flex min-h-[min(100svh,860px)] max-w-[1320px] flex-col items-center px-4 pb-[58vh] pt-14 text-center text-cream sm:min-h-[min(92vh,880px)] sm:justify-center sm:pb-16 sm:pt-10">
+          <div className="relative mx-auto flex min-h-[min(100svh,860px)] max-w-[1320px] flex-col items-center px-4 pb-[58vh] pt-[calc(var(--top-h)+2rem)] text-center text-cream sm:min-h-[min(92vh,880px)] sm:justify-center sm:pb-16 sm:pt-[calc(var(--top-h)+1rem)]">
             <h1 id="hero-title" className="relative">
               <span className="phero-word block" aria-label="Somer">
                 {'SOMER'.split('').map((ch, i) => (

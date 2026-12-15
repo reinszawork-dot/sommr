@@ -2630,30 +2630,29 @@ footer a {
   }
 }
 
-/* Event page poster: the event's painting on its own colour, name in tall Anton capitals. */
+/* Event page poster: a painted scene for the kind of event, edge to edge under the menu, the name in
+   tall Anton capitals. A dark wash on the left keeps cream words at AA over any painting. */
 .eposter {
   position: relative;
   overflow: hidden;
-  background: var(--pt-body);
+  background: var(--color-ink);
   color: var(--color-cream);
-  padding: 1.4rem 0 2.6rem;
-}
-.eposter-ink {
-  color: var(--color-ink);
+  padding: calc(var(--top-h) + 1.2rem) 0 2.6rem;
 }
 .eposter-art {
   position: absolute;
-  top: 0;
-  right: -10%;
-  width: 80%;
-  aspect-ratio: 1;
-  background: var(--pt-art) center / cover no-repeat;
-  -webkit-mask: radial-gradient(closest-side, #000 55%, #0000);
-  mask: radial-gradient(closest-side, #000 55%, #0000);
+  inset: 0;
+  background: var(--pt-art) 70% center / cover no-repeat;
+}
+.eposter-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(4 48 47 / 0.35), rgb(4 48 47 / 0.78));
 }
 .eposter-text {
   position: relative;
-  margin-top: 15rem;
+  margin-top: 9rem;
   max-width: 46rem;
 }
 .eposter-tag {
@@ -2675,13 +2674,10 @@ footer a {
   font-size: clamp(3.2rem, 13vw, 6.4rem);
   line-height: 0.88;
   overflow-wrap: break-word;
-  text-shadow: 0 4px 0 rgb(4 48 47 / 0.35);
+  text-shadow: 0 4px 0 rgb(4 48 47 / 0.45);
 }
 .eposter-title-long {
   font-size: clamp(2.6rem, 9.5vw, 4.6rem);
-}
-.eposter-ink .eposter-title {
-  text-shadow: none;
 }
 .eposter-city {
   font-size: clamp(2.4rem, 8vw, 4rem);
@@ -2690,32 +2686,100 @@ footer a {
   margin: -0.2rem 0 0 1rem;
   rotate: -5deg;
   transform-origin: left;
-}
-.eposter-ink .eposter-city {
-  color: var(--color-pink-deep);
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.4);
 }
 @media (min-width: 768px) {
   .eposter {
-    padding: 2rem 0 3.6rem;
-    min-height: 34rem;
+    min-height: min(82vh, 760px);
+    padding-top: calc(var(--top-h) + 2rem);
   }
-  /* Desktop: the painting fills the right of the poster, flipped so its flowers sit at the edge. */
-  .eposter {
-    min-height: 34rem;
-  }
-  .eposter-art {
-    inset: 0 0 0 auto;
-    width: 62%;
-    aspect-ratio: auto;
-    scale: -1 1;
-    background-position: left center;
-    -webkit-mask: linear-gradient(270deg, #0000, #000 40%);
-    mask: linear-gradient(270deg, #0000, #000 40%);
+  .eposter-art::after {
+    background: linear-gradient(90deg, rgb(4 48 47 / 0.8), rgb(4 48 47 / 0.45) 55%, rgb(4 48 47 / 0.05));
   }
   .eposter-text {
-    margin-top: 3.5rem;
-    max-width: 56%;
+    margin-top: 4rem;
+    max-width: 60%;
   }
+}
+
+/* Painted bands run edge to edge, as in the approved previews; their text stays in the page column. */
+.pbanner,
+.eposter {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Pages that open on a full-bleed painting (home hero, event poster) carry the menu over the art. */
+body:has(.bleed-top) .masthead {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:has(.bleed-top) .masthead::after {
+  display: none;
+}
+body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
+  color: var(--color-cream);
+  text-shadow: 0 2px 0 rgb(4 48 47 / 0.5);
+}
+
+/* What's On: the painting fills the whole band behind the centred words, and the city buttons sit on
+   its foot like festival wristbands. */
+@media (min-width: 768px) {
+  .pbanner-centre {
+    padding-bottom: 7rem;
+  }
+  .pbanner-centre .pbanner-art {
+    inset: 0;
+    aspect-ratio: auto;
+    background-position: center;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .wo-top {
+    flex-direction: column;
+    margin-top: -4.6rem;
+    position: relative;
+  }
+}
+.wo-cities {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.3rem 0.2rem 0.5rem;
+  background: none;
+  justify-content: flex-start;
+}
+@media (min-width: 768px) {
+  .wo-cities {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+.wo-cities > :is(button, a) {
+  flex: none;
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+.wo-cities > [aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+.wo-cities > [aria-pressed='true'] .text-ink-3 {
+  color: var(--color-lemon);
+}
+.wo-cities > * > span[aria-hidden='true'] {
+  display: none;
 }
 
 /* Explore on desktop: the map app sits in a printed frame under the banner and filters. */
@@ -2750,6 +2814,6 @@ footer a {
 @media (min-width: 1024px) {
   /* Room for the booking ticket, which rides up over the poster's foot. */
   .eposter {
-    padding-bottom: 17rem;
+    padding-bottom: 12rem;
   }
 }

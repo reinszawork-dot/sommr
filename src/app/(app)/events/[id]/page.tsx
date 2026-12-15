@@ -80,8 +80,8 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
         // schema.org Event, so Google can show this in its event listings.
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
       ) : null}
-      {/* The poster: the event's painting full-bleed, the name in tall capitals, the city in script. */}
-      <header className={`eposter -mt-6 mb-10 lg:-mt-10 ${paint.ink === 'dark' ? 'eposter-ink' : ''}`} style={{ ['--pt-body' as string]: paint.body, ['--pt-art' as string]: `url(${paint.art})` }}>
+      {/* The poster: a painted scene for the kind of event, edge to edge under the menu, the name in tall capitals. */}
+      <header className="eposter bleed-top -mt-6 mb-10 lg:-mt-10" style={{ ['--pt-art' as string]: `url(${paint.scene})` }}>
         <span className="eposter-art" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
           <Link href="/whats-on" transitionTypes={['nav-back']} className="group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">

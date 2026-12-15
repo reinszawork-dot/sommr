@@ -74,11 +74,11 @@ export function EventFilters({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="wo-top flex flex-wrap items-center justify-between gap-3">
         <Segmented
           id="city"
           label="City"
-          className="max-w-full overflow-x-auto"
+          className="wo-cities max-w-full overflow-x-auto"
           value={city}
           onChange={(v) => {
             setOptimistic((o) => ({ ...o, city: v }));
