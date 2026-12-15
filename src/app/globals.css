@@ -2699,14 +2699,57 @@ footer a {
     padding: 2rem 0 3.6rem;
     min-height: 34rem;
   }
+  /* Desktop: the painting fills the right of the poster, flipped so its flowers sit at the edge. */
+  .eposter {
+    min-height: 34rem;
+  }
   .eposter-art {
-    top: 50%;
-    right: 2%;
-    width: min(46%, 34rem);
-    translate: 0 -50%;
+    inset: 0 0 0 auto;
+    width: 62%;
+    aspect-ratio: auto;
+    scale: -1 1;
+    background-position: left center;
+    -webkit-mask: linear-gradient(270deg, #0000, #000 40%);
+    mask: linear-gradient(270deg, #0000, #000 40%);
   }
   .eposter-text {
     margin-top: 3.5rem;
     max-width: 56%;
+  }
+}
+
+/* Explore on desktop: the map app sits in a printed frame under the banner and filters. */
+.explore-frame {
+  height: min(78vh, 820px);
+  min-height: 560px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
+  box-shadow: 4px 6px 0 var(--color-ink);
+  background: var(--color-cream);
+}
+.explore-filters .mood-chip {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+  rotate: -1deg;
+}
+.explore-filters .mood-chip:nth-child(even) {
+  rotate: 1deg;
+}
+.explore-filters .chip {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+@media (min-width: 1024px) {
+  /* Room for the booking ticket, which rides up over the poster's foot. */
+  .eposter {
+    padding-bottom: 17rem;
   }
 }

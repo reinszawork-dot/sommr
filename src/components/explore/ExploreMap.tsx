@@ -62,6 +62,8 @@ export function ExploreMap({
 }) {
   const toast = useToast();
   const desktop = useIsDesktop();
+  // Desktop frames the map inside the page, phones fill the screen: the map box moves, so the map is made again when this changes.
+  const layout = desktop === null ? 'wait' : desktop ? 'framed' : 'full';
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const userMarker = useRef<Marker | null>(null);
@@ -103,7 +105,7 @@ export function ExploreMap({
     let map: MlMap | null = null;
     // Read the box now: React empties the ref while a page transition hides this page, which can be just when the import lands.
     const box = mapEl.current;
-    if (!box) return;
+    if (!box || layout === 'wait') return;
     (async () => {
       const ml = await import('maplibre-gl');
       if (cancelled) return;
@@ -252,10 +254,11 @@ export function ExploreMap({
       cancelled = true;
       map?.remove();
       mapRef.current = null;
+      setReady(false);
     };
-    // The map is created once; later centre changes use flyTo.
+    // The map is created once per layout; later centre changes use flyTo.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [layout]);
 
   // ── Load places for the visible area ──
   const load = useCallback(async () => {
@@ -568,11 +571,11 @@ export function ExploreMap({
     </div>
   );
 
-  return (
-    <div id="main" className="fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-[var(--top-h)] flex lg:bottom-0">
+  const app = (
+    <div id={desktop ? undefined : 'main'} className={desktop ? 'explore-frame relative flex' : 'fixed inset-x-0 bottom-[var(--bottom-nav-h)] top-[var(--top-h)] flex lg:bottom-0'}>
       {desktop ? (
         <aside
-          className="relative z-10 flex w-[400px] shrink-0 flex-col border-r border-line bg-cream"
+          className="relative z-10 flex w-[380px] shrink-0 flex-col border-r-2 border-ink bg-cream"
           aria-label="Places"
           onScrollCapture={(e) => setListScrolled((e.target as HTMLElement).scrollTop > 24)}
           // The filters can fill most of a laptop screen, so a wheel down anywhere in the sidebar folds them first.
@@ -588,13 +591,7 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <div className="relative flex h-[112px] flex-col justify-end overflow-hidden rounded-[14px] border-2 border-ink bg-[#0d482f] px-4 pb-2.5 text-cream shadow-[3px_4px_0_var(--color-ink)]">
-                  <span className="absolute inset-y-0 right-0 aspect-[1600/686] bg-[url(/art/painted/banner-explore.webp)] bg-cover bg-right [mask-image:linear-gradient(90deg,transparent,#000_35%)]" aria-hidden="true" />
-                  <h1 className="hand relative text-[3rem] uppercase leading-[0.85]">Explore</h1>
-                  <p className="script relative -mt-1 ml-3 -rotate-3 text-[1.7rem] leading-none text-lemon">your summer map</p>
-                </div>
                 <LocationSearch onPick={flyTo} />
-                {chips}
               </div>
             </div>
             <p className="flex items-center gap-2 text-xs text-ink-3" role="status" aria-live="polite">
@@ -798,6 +795,25 @@ export function ExploreMap({
           ) : null}
         </section>
       ) : null}
+    </div>
+  );
+
+  if (!desktop) return app;
+  // Desktop: a page like the other menu pages. The painted banner, the moods and categories, then the map in a frame.
+  return (
+    <div id="main" className="-mt-6 pb-16 lg:-mt-10">
+      <div className="pbanner" style={{ ['--pb-c' as string]: '#0d482f', ['--pb-i' as string]: 'url(/art/painted/banner-explore.webp)' }}>
+        <span className="pbanner-art" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-[1240px] px-10">
+          <div className="pbanner-text" aria-hidden="true">
+            <p className="pbanner-title">Explore</p>
+            <p className="script pbanner-script">your summer map</p>
+            <p className="pbanner-body">Beaches, braai spots, markets and sundowner views near you, from OpenStreetMap.</p>
+          </div>
+        </div>
+      </div>
+      <div className="explore-filters relative mx-auto -mt-6 max-w-[1240px] px-10">{chips}</div>
+      <div className="mx-auto mt-6 max-w-[1240px] px-10">{app}</div>
     </div>
   );
 }

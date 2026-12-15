@@ -62,14 +62,12 @@ export default async function ChallengesPage() {
       </dl>
 
       <section className="mt-14" aria-labelledby="badges-heading">
-        <div className="mb-5 flex items-end justify-between">
-          <h2 id="badges-heading" className="display text-[2.1rem]">
-            <WordReveal trigger="scroll">Badges</WordReveal>
-          </h2>
-          <p className="text-sm text-ink-3">
+        <h2 id="badges-heading" className="poster-h2 mb-6">
+          <WordReveal trigger="scroll">Badges</WordReveal>
+          <span className="script">
             {earnedCount} of {ACHIEVEMENTS.length} earned
-          </p>
-        </div>
+          </span>
+        </h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {ACHIEVEMENTS.map((a, i) => (
             <Badge key={a.slug} a={a} earnedAt={earned.get(a.slug)} progress={stats[a.stat]} index={i} />

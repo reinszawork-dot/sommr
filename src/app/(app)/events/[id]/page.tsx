@@ -11,14 +11,14 @@ import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
-import { Barcode, DatePanel, StubDate } from '@/components/events/EventCard';
+import { Barcode, DatePanel, StubDate, startTime } from '@/components/events/EventCard';
 import { PAINTED, paintedKind } from '@/components/events/PaintedTicket';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
 import { directionsLinks } from '@/components/explore/mapStyle';
 import { getCity } from '@/lib/cities';
-import { hasEnded, isMultiDay, lastDay } from '@/lib/event-dates';
+import { dateRangeLabel, hasEnded, isMultiDay, lastDay } from '@/lib/event-dates';
 import { formatLongDate, formatTime, timeAgo } from '@/lib/time';
 import { saveEventAction } from '@/server/actions/activity';
 import { optionalUser } from '@/server/auth';
@@ -142,19 +142,35 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
               {e.featured_note}
             </p>
           ) : null}
-          <h2 className="display display-print mt-10 text-[2.2rem] sm:text-[2.6rem]">About the event</h2>
+          <h2 className="hand mt-10 text-[2.4rem] uppercase leading-none sm:text-[2.8rem]">About the event</h2>
           {e.description ? (
             <ExpandableText text={e.description} className="prose-sommr mt-4 max-w-2xl" />
           ) : (
             <p className="mt-4 text-ink-3">The organiser hasn’t shared a description. Check the ticket page for details.</p>
           )}
+          {/* The facts at a glance, printed like a ticket's fine print. */}
+          <dl className="mt-8 grid grid-cols-1 overflow-hidden rounded-[12px] border-2 border-ink shadow-[3px_4px_0_var(--color-ink)] sm:grid-cols-3">
+            {[
+              { k: 'Runs', v: multiDay ? dateRangeLabel(e) : formatLongDate(e.starts_at) },
+              { k: 'Starts', v: e.all_day ? 'All day' : e.time_tbc ? 'To be confirmed' : startTime(e) },
+              { k: 'Where', v: [e.venue_name, city?.name].filter(Boolean).join(', ') || 'Venue to be confirmed' },
+            ].map((f, i) => (
+              <div key={f.k} className={`bg-paper px-4 py-3 ${i ? 'border-t-2 border-ink sm:border-l-2 sm:border-t-0' : ''}`}>
+                <dt className="hand text-[0.8rem] uppercase tracking-[0.14em] text-pink-deep">{f.k}</dt>
+                <dd className="hand mt-0.5 text-[1.25rem] uppercase leading-tight">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <aside className="stagger space-y-4" style={{ ['--stagger' as string]: '120ms' }}>
+        <aside className="stagger relative z-10 space-y-4 lg:-mt-64" style={{ ['--stagger' as string]: '120ms' }}>
           <div className="ticket-wrap" style={{ ['--i' as string]: 2 }}>
           <div className="ticket ticket-v flex flex-col bg-paper">
           <div className="space-y-4 p-6 pb-7">
-            <p className="hand text-[1.05rem] uppercase tracking-[0.14em] text-brick">{ended ? 'This one’s done' : 'Admit one'}</p>
+            <div>
+              <p className="hand text-[2.6rem] uppercase leading-[0.9]">{ended ? 'This one’s done' : 'Admit one'}</p>
+              {!ended ? <p className="script -mt-0.5 ml-2 -rotate-2 text-[1.9rem] leading-none text-pink-deep">see you there</p> : null}
+            </div>
             <div className="flex items-start gap-3">
               <Clock size={19} className="mt-0.5 text-brick" aria-hidden="true" />
               <div>
@@ -210,7 +226,14 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
             ) : null}
           </div>
           <div className="ticket-stub flex h-[4.75rem] items-center justify-between gap-4 bg-lemon px-6 text-ink">
-            <StubDate event={e} />
+            {price && !ended ? (
+              <span className="leading-none">
+                <span className="hand block text-[0.85rem] uppercase tracking-[0.14em]">Tickets</span>
+                <span className="hand block text-[2rem] uppercase">{price}</span>
+              </span>
+            ) : (
+              <StubDate event={e} />
+            )}
             <Barcode className="h-8 !w-24" />
           </div>
           </div>
