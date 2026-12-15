@@ -137,6 +137,16 @@ function StubDate({ event, row = false }: { event: EventRow; row?: boolean }) {
       </span>
     );
   }
+  // Runs across two months: on the narrow row stub, stack the dates so neither gets cut off.
+  if (row && b.from.month !== b.to.month) {
+    return (
+      <span className="flex flex-col items-center whitespace-nowrap leading-none">
+        <span className="hand text-[1.25rem] uppercase sm:text-[1.45rem]">{b.from.day} {b.from.month}</span>
+        <span className="hand my-0.5 text-[0.85rem] uppercase tracking-[0.12em] opacity-90">to</span>
+        <span className="hand text-[1.25rem] uppercase sm:text-[1.45rem]">{b.to.day} {b.to.month}</span>
+      </span>
+    );
+  }
   return (
     <span className={`flex ${row ? 'flex-col items-center' : 'items-baseline gap-2'} whitespace-nowrap leading-none`}>
       <span className="hand text-[0.95rem] uppercase tracking-[0.12em] opacity-90">Runs</span>
