@@ -32,8 +32,8 @@ export default async function ChallengesPage() {
 
   return (
     <Page>
-      <PageHeader scene="surfer" eyebrow="Challenges" title={<>One small adventure <em>a day.</em></>}>
-        A new challenge every morning and a bigger one each week — mostly free, always doable. Swap any that don’t suit you.
+      <PageHeader paint={{ name: 'challenges', color: '#fdc42a', ink: true }} eyebrow="one small adventure a day" title="Challenges">
+        A new challenge every morning and a bigger one each week. Mostly free, always doable. Swap any that don’t suit you.
       </PageHeader>
 
 

@@ -19,6 +19,7 @@
   /* Deep teal: headings, body text, icons. */
   --color-ink: #04302f;
   --color-night: #04302f;
+  --color-plum: #150013;
   --color-ink-2: #1d4f4c;
   --color-ink-3: #2c4842;
   /* Deep coral for small painted labels and headline letters on paper. */
@@ -2163,4 +2164,549 @@ footer a {
 }
 .scene-dark .btn-primary:hover {
   background: color-mix(in srgb, var(--color-lemon) 88%, white);
+}
+
+/* ─────────────────────────────  Painted tickets  ─────────────────────────────
+   The approved Dec 2026 look: a painting (public/art/painted) fading into a coloured body, the
+   name in tall Anton capitals with the city in script across it, a dashed tear and a stub.
+   The ticket lays itself out from its own width: stacked under 36rem, wide above. */
+.pt-wrap {
+  container-type: inline-size;
+  position: relative;
+  filter: drop-shadow(0 5px 0 rgb(4 48 47 / 0.9));
+  transition: transform 420ms var(--ease-soft);
+}
+.pt-wrap:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+}
+.pt {
+  --bite: 14px;
+  --stub-h: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-cream);
+  -webkit-mask:
+    radial-gradient(circle var(--bite) at 0 calc(100% - var(--stub-h)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% calc(100% - var(--stub-h)), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--bite) at 0 calc(100% - var(--stub-h)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--bite) at 100% calc(100% - var(--stub-h)), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.pt[data-ink='dark'] {
+  color: var(--color-ink);
+}
+.pt-body {
+  position: relative;
+  flex: 1;
+  background: var(--pt-body);
+  border-radius: 16px 16px 0 0;
+  padding: 11rem 1.4rem 1.3rem;
+  overflow: hidden;
+}
+.pt-art {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13rem;
+  background: var(--pt-art) left 70% / cover no-repeat;
+  -webkit-mask: linear-gradient(#000 55%, #0000);
+  mask: linear-gradient(#000 55%, #0000);
+}
+.pt-text {
+  position: relative;
+}
+.pt-kicker,
+.pt-venue {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.85rem;
+}
+.pt-title {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  font-size: 2.9rem;
+  line-height: 0.9;
+  margin-top: 0.3rem;
+  overflow-wrap: break-word;
+}
+.pt-title-long {
+  font-size: 2.3rem;
+}
+.pt[data-ink='light'] .pt-title,
+.pt[data-ink='coral'] .pt-title {
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.5);
+}
+.pt-city {
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--color-lemon);
+  margin: -0.2rem 0 0 18%;
+  rotate: -5deg;
+  transform-origin: left;
+}
+.pt[data-ink='coral'] .pt-city {
+  text-shadow: 0 2px 0 rgb(4 48 47 / 0.55);
+}
+.pt[data-ink='dark'] .pt-city {
+  color: var(--color-pink-deep);
+}
+/* On the coral painting small cream words would fall under AA, so they are printed in ink. */
+.pt[data-ink='coral'] .pt-kicker,
+.pt[data-ink='coral'] .pt-venue {
+  color: var(--color-ink);
+}
+.pt-venue {
+  margin-top: 0.7rem;
+  letter-spacing: 0.12em;
+}
+.pt-save {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  z-index: 2;
+}
+.pt-stub {
+  position: relative;
+  height: var(--stub-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0 1.4rem;
+  background: var(--pt-stub);
+  color: var(--color-ink);
+  border-radius: 0 0 16px 16px;
+  border-top: 3px dashed rgb(4 48 47 / 0.55);
+}
+.pt-date {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+.pt-date small {
+  display: block;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+}
+.pt-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  text-align: right;
+}
+.pt-time {
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+.pt-price {
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.pt-barcode {
+  display: none;
+}
+.pt-pick {
+  position: absolute;
+  top: -1px;
+  right: 1rem;
+  translate: 0 -100%;
+  background: var(--color-pink-deep);
+  color: var(--color-cream);
+  font-family: var(--font-hand);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem 0.4rem;
+  border-radius: 6px 6px 0 0;
+}
+@container (min-width: 36rem) {
+  .pt {
+    --stub-w: 13rem;
+    flex-direction: row;
+    min-height: 15rem;
+    -webkit-mask:
+      radial-gradient(circle var(--bite) at calc(100% - var(--stub-w)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--bite) at calc(100% - var(--stub-w)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--bite) at calc(100% - var(--stub-w)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--bite) at calc(100% - var(--stub-w)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .pt-body {
+    border-radius: 16px 0 0 16px;
+    padding: 1.6rem 3.5rem 1.5rem 36%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pt-art {
+    inset: 0 auto 0 0;
+    height: auto;
+    aspect-ratio: 1;
+    background-position: left center;
+    -webkit-mask: linear-gradient(90deg, #000 62%, #0000);
+    mask: linear-gradient(90deg, #000 62%, #0000);
+  }
+  .pt-title {
+    font-size: clamp(2.4rem, 6.2cqi, 4.2rem);
+  }
+  .pt-title-long {
+    font-size: clamp(2.2rem, 5.2cqi, 3.6rem);
+  }
+  .pt-city {
+    font-size: clamp(2.4rem, 5cqi, 3.5rem);
+    margin-left: 26%;
+  }
+  .pt-stub {
+    width: var(--stub-w);
+    height: auto;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-radius: 0 16px 16px 0;
+    border-top: 0;
+    border-left: 3px dashed rgb(4 48 47 / 0.55);
+  }
+  .pt-date {
+    font-size: 2.9rem;
+  }
+  .pt-meta {
+    align-items: center;
+    text-align: center;
+  }
+  .pt-barcode {
+    display: block;
+    width: 7.5rem;
+    height: 2rem;
+    opacity: 0.85;
+  }
+  .pt-pick {
+    top: 0;
+    translate: 0 0;
+    border-radius: 0 0 6px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-wrap,
+  .pt-wrap:hover {
+    transition: none;
+    transform: none;
+  }
+}
+.day-rule::after {
+  content: '';
+  flex: 1;
+  align-self: center;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--color-ink) 0 10px, transparent 10px 16px);
+}
+
+/* ─────────────────────────────  Painted home (Dec 2026)  ───────────────────────────── */
+.btn-teal,
+.btn-lemon {
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+.btn-teal {
+  background: var(--color-sea-deep);
+  color: var(--color-cream);
+}
+.btn-lemon {
+  background: var(--color-lemon);
+  color: var(--color-ink);
+}
+.btn-teal:hover:not(:disabled),
+.btn-lemon:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-ink);
+}
+.btn-teal:active:not(:disabled),
+.btn-lemon:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+/* The hero's coral is sampled from the painting so the phone layout (words on colour, art below) has no seam. */
+.phero {
+  background: #ff6849;
+}
+.phero-art {
+  -webkit-mask: linear-gradient(transparent, #000 18%);
+  mask: linear-gradient(transparent, #000 18%);
+}
+@media (min-width: 640px) {
+  .phero-art {
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+.phero-word {
+  font-family: var(--font-hand);
+  font-size: clamp(6.6rem, 30vw, 18.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0.04em 0 rgb(4 48 47 / 0.28);
+}
+.phero-word .wordmark-letter {
+  display: inline-block;
+}
+.phero-script {
+  font-size: clamp(2.3rem, 9.4vw, 6.4rem);
+  line-height: 1;
+  color: var(--color-lemon);
+  margin-top: clamp(-4.6rem, -4.4vw, -1.4rem);
+  rotate: -6deg;
+  white-space: nowrap;
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.3);
+}
+.phero-stamp {
+  position: absolute;
+  right: 1rem;
+  bottom: 1.2rem;
+  display: grid;
+  place-content: center;
+  width: 6.8rem;
+  height: 6.8rem;
+  border-radius: 50%;
+  background: var(--color-lemon);
+  color: var(--color-ink);
+  border: 3px dashed var(--color-ink);
+  outline: 6px solid var(--color-lemon);
+  rotate: 10deg;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+}
+.phero-stamp b {
+  display: block;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+@media (min-width: 640px) {
+  .phero-stamp {
+    right: 6%;
+    bottom: 9%;
+    width: 9.5rem;
+    height: 9.5rem;
+    font-size: 0.95rem;
+  }
+  .phero-stamp b {
+    font-size: 3.4rem;
+  }
+}
+/* Section headings: tall Anton capitals with a script line tucked under them. */
+.poster-h2 {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  font-size: clamp(3.3rem, 8vw, 5.8rem);
+  line-height: 0.9;
+  color: var(--color-ink);
+}
+.poster-h2 .script {
+  display: block;
+  text-transform: none;
+  font-size: clamp(2.3rem, 5vw, 3.9rem);
+  line-height: 1;
+  color: var(--color-pink-deep);
+  margin: -0.4rem 0 0 0.4rem;
+  rotate: -3deg;
+  transform-origin: left;
+}
+.poster-h2-light {
+  color: var(--color-cream);
+}
+.poster-h2-light .script {
+  color: var(--color-lemon);
+}
+
+/* ─────────────────────────────  Painted page banners (Dec 2026)  ─────────────────────────────
+   A block of the painting's own colour with the painting fading in from the right (from the foot on
+   phones), the page name in tall Anton capitals and a script line under it. */
+.pbanner {
+  position: relative;
+  overflow: hidden;
+  background: var(--pb-c);
+  color: var(--color-cream);
+  padding: 2.4rem 0 14.5rem;
+}
+.pbanner-ink {
+  color: var(--color-ink);
+}
+.pbanner-art {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14rem;
+  background: var(--pb-i) right bottom / cover no-repeat;
+  -webkit-mask: linear-gradient(#0000, #000 28%);
+  mask: linear-gradient(#0000, #000 28%);
+}
+.pbanner-text {
+  position: relative;
+  max-width: 40rem;
+}
+.pbanner-title {
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  font-size: clamp(3.6rem, 16vw, 8rem);
+  line-height: 0.86;
+  overflow-wrap: break-word;
+  text-shadow: 0 4px 0 rgb(4 48 47 / 0.35);
+}
+.pbanner-ink .pbanner-title {
+  text-shadow: none;
+}
+.pbanner-title em {
+  font-style: normal;
+}
+.pbanner-script {
+  display: block;
+  text-transform: none;
+  font-size: clamp(1.9rem, 7.4vw, 4.2rem);
+  line-height: 1;
+  color: var(--color-lemon);
+  margin: 0.35rem 0 0 0.9rem;
+  rotate: -5deg;
+  transform-origin: left;
+  text-shadow: 0 3px 0 rgb(4 48 47 / 0.4);
+}
+.pbanner-ink .pbanner-script {
+  color: var(--color-pink-deep);
+  text-shadow: none;
+}
+.pbanner-body {
+  margin-top: 1.6rem;
+  max-width: 30rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.pbanner-acts {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+@media (min-width: 768px) {
+  .pbanner {
+    padding: 4rem 0 4.6rem;
+    min-height: 22rem;
+  }
+  .pbanner-art {
+    inset: 0 0 0 auto;
+    height: auto;
+    aspect-ratio: 1600 / 686;
+    background-position: right center;
+    -webkit-mask: linear-gradient(90deg, #0000, #000 24%);
+    mask: linear-gradient(90deg, #0000, #000 24%);
+  }
+  .pbanner-text {
+    max-width: 48rem;
+  }
+  .pbanner-script {
+    white-space: nowrap;
+  }
+  .pbanner-centre .pbanner-text {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .pbanner-centre .pbanner-script {
+    margin-left: 0;
+    transform-origin: center;
+  }
+  .pbanner-centre .pbanner-body {
+    margin-inline: auto;
+  }
+  .pbanner-centre .pbanner-acts {
+    justify-content: center;
+  }
+  /* Centred text sits over the middle of the band, so the painting is held to the right edge and faded. */
+  .pbanner-centre .pbanner-art {
+    -webkit-mask: linear-gradient(90deg, #0000 30%, #000 70%);
+    mask: linear-gradient(90deg, #0000 30%, #000 70%);
+  }
+}
+
+/* Event page poster: the event's painting on its own colour, name in tall Anton capitals. */
+.eposter {
+  position: relative;
+  overflow: hidden;
+  background: var(--pt-body);
+  color: var(--color-cream);
+  padding: 1.4rem 0 2.6rem;
+}
+.eposter-ink {
+  color: var(--color-ink);
+}
+.eposter-art {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 80%;
+  aspect-ratio: 1;
+  background: var(--pt-art) center / cover no-repeat;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, #0000);
+  mask: radial-gradient(closest-side, #000 55%, #0000);
+}
+.eposter-text {
+  position: relative;
+  margin-top: 15rem;
+  max-width: 46rem;
+}
+.eposter-tag {
+  display: inline-block;
+  background: var(--color-lemon);
+  color: var(--color-ink);
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  rotate: -2deg;
+}
+.eposter-title {
+  margin-top: 0.8rem;
+  font-family: var(--font-hand);
+  text-transform: uppercase;
+  font-size: clamp(3.2rem, 13vw, 6.4rem);
+  line-height: 0.88;
+  overflow-wrap: break-word;
+  text-shadow: 0 4px 0 rgb(4 48 47 / 0.35);
+}
+.eposter-title-long {
+  font-size: clamp(2.6rem, 9.5vw, 4.6rem);
+}
+.eposter-ink .eposter-title {
+  text-shadow: none;
+}
+.eposter-city {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  line-height: 1;
+  color: var(--color-lemon);
+  margin: -0.2rem 0 0 1rem;
+  rotate: -5deg;
+  transform-origin: left;
+}
+.eposter-ink .eposter-city {
+  color: var(--color-pink-deep);
+}
+@media (min-width: 768px) {
+  .eposter {
+    padding: 2rem 0 3.6rem;
+    min-height: 34rem;
+  }
+  .eposter-art {
+    top: 50%;
+    right: 2%;
+    width: min(46%, 34rem);
+    translate: 0 -50%;
+  }
+  .eposter-text {
+    margin-top: 3.5rem;
+    max-width: 56%;
+  }
 }

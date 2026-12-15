@@ -19,17 +19,17 @@ export function EventDayList({ events, categories, showDistance = false, from = 
         const d = new Date(`${key}T12:00:00+02:00`);
         return (
           <section key={key} aria-labelledby={`day-${key}`}>
-            <h2 id={`day-${key}`} className="sticky top-[calc(var(--top-h)+6px)] z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-cream px-1 py-2">
+            <h2 id={`day-${key}`} className="day-rule sticky top-[calc(var(--top-h)+6px)] z-10 -mx-1 mb-4 flex items-baseline gap-3 bg-cream px-1 py-2">
               {['Today', 'Tomorrow'].includes(relativeDay(d)) ? (
                 <>
-                  <span className="display text-[1.8rem]">{relativeDay(d)}</span>
+                  <span className="hand text-[1.6rem] uppercase tracking-[0.1em]">{relativeDay(d)}</span>
                   <span className="text-sm text-ink-3">{formatLongDate(d)}</span>
                 </>
               ) : (
-                <span className="display text-[1.8rem]">{formatLongDate(d)}</span>
+                <span className="hand text-[1.6rem] uppercase tracking-[0.1em]">{formatLongDate(d)}</span>
               )}
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-7">
               {list.map((e, i) => (
                 <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }}>
                   <EventRowItem event={e} category={categoryLite(catMap.get(e.category_slug))} showDistance={showDistance} />

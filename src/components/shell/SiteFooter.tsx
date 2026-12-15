@@ -1,19 +1,15 @@
 import Link from 'next/link';
-import { Hibiscus, Palm, WaveBand } from '@/components/brand/Art';
 
-/** Deep-teal footer with the big wordmark, used on public pages. Links are real pages only. */
+/** Plum footer (the logo’s icon colour) with the big pink wordmark, used on public pages. Links are real pages only. */
 export function SiteFooter() {
   return (
-    <footer className="relative mt-16 overflow-hidden bg-sea-deep pb-[calc(var(--bottom-nav-h,0px)+1rem)] text-cream lg:pb-0">
-      <WaveBand className="absolute inset-x-0 top-0 h-8 w-full sm:h-10" fill="var(--color-cream)" crest="var(--color-sea)" flip />
-      <Palm className="pointer-events-none absolute -right-10 bottom-0 h-[320px] opacity-90" leaf="var(--color-jungle)" leafBack="var(--color-sea)" />
-      <Hibiscus className="pointer-events-none absolute -bottom-8 right-40 hidden w-36 md:block" leaves={false} />
-      <div className="relative mx-auto max-w-[1240px] px-5 pb-10 pt-16 sm:px-8">
-        <p className="display text-[4.5rem] leading-none text-lemon sm:text-[7rem]" aria-hidden="true">
+    <footer className="relative overflow-hidden bg-plum pb-[calc(var(--bottom-nav-h,0px)+1rem)] text-cream lg:pb-0">
+      <div className="relative mx-auto max-w-[1240px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
+        <p className="hand text-[7rem] uppercase leading-[0.8] text-pink sm:text-[15rem]" aria-hidden="true">
           Somer
         </p>
-        <p className="script mt-1 text-[1.9rem] leading-none text-cream">make this summer count</p>
-        <nav aria-label="Footer" className="hand mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[1.05rem] uppercase tracking-[0.12em]">
+        <p className="script -mt-3 ml-4 inline-block -rotate-3 text-[2.2rem] leading-none text-lemon sm:-mt-8 sm:ml-8 sm:text-[3.2rem]">make this summer count</p>
+        <nav aria-label="Footer" className="hand mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t-2 border-cream/25 pt-6 text-[1.05rem] uppercase tracking-[0.12em]">
           <Link href="/whats-on" className="underline-offset-4 hover:underline">What’s On</Link>
           <Link href="/explore" className="underline-offset-4 hover:underline">Explore</Link>
           <Link href="/organisers" className="underline-offset-4 hover:underline">List your event</Link>

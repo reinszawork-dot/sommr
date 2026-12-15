@@ -25,9 +25,9 @@ export default async function ProfilePage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Your profile"
+        eyebrow="your profile"
         title={user.displayName}
-        scene="penguins"
+        paint={{ name: 'profile', color: '#c9412c' }}
         actions={
           <>
             {user.role === 'admin' ? (

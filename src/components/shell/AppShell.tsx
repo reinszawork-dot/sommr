@@ -70,6 +70,7 @@ export function PageHeader({
   children,
   actions,
   scene = 'palms',
+  paint,
 }: {
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
@@ -77,7 +78,34 @@ export function PageHeader({
   actions?: React.ReactNode;
   /** The page's poster: each menu page has its own colour and drawing. */
   scene?: Scene;
+  /** A painted banner (public/art/painted/banner-<name>.webp) on its sampled colour; replaces the drawn scene. */
+  paint?: { name: 'whatson' | 'explore' | 'challenges' | 'mysummer' | 'profile'; color: string; ink?: boolean; centre?: boolean };
 }) {
+  if (paint) {
+    return (
+      <header className={`pbanner -mt-6 mb-10 lg:-mt-10 lg:mb-12 ${paint.ink ? 'pbanner-ink' : ''} ${paint.centre ? 'pbanner-centre' : ''}`} style={{ ['--pb-c' as string]: paint.color, ['--pb-i' as string]: `url(/art/painted/banner-${paint.name}.webp)` }}>
+        <span className="pbanner-art" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
+          <div className="pbanner-text">
+            <h1 className="pbanner-title">
+              <WordReveal>{title}</WordReveal>
+              {eyebrow ? <span className="script pbanner-script">{eyebrow}</span> : null}
+            </h1>
+            {children ? (
+              <div className="page-enter pbanner-body" style={{ animationDelay: '260ms' }}>
+                {children}
+              </div>
+            ) : null}
+            {actions ? (
+              <div className="page-enter pbanner-acts" style={{ animationDelay: '340ms' }}>
+                {actions}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </header>
+    );
+  }
   // A full-width poster band in the page's colour, its drawing on the right, rolling into the paper below.
   return (
     <header className={`sunset banner ${sceneTone(scene)} -mt-6 mb-10 flex min-h-[440px] items-end pb-16 pt-[13.5rem] sm:min-h-[400px] sm:pb-20 sm:pt-24 lg:-mt-10 lg:mb-12 lg:min-h-[440px]`}>

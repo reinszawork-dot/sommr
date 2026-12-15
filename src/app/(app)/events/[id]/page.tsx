@@ -11,8 +11,8 @@ import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
-import { Barcode, DatePanel, StubDate, TicketArt, artFor, toneFor } from '@/components/events/EventCard';
-import { WaveBand } from '@/components/brand/Art';
+import { Barcode, DatePanel, StubDate } from '@/components/events/EventCard';
+import { PAINTED, paintedKind } from '@/components/events/PaintedTicket';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
@@ -70,11 +70,8 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
   const photos = [e.image_url, ...e.gallery].filter((p): p is string => !!p);
   const linkLabel = !ticketLink ? 'Event info' : e.is_free ? 'Event details' : 'Get tickets';
   const photoHost = (() => { try { return new URL(e.image_url ?? '').hostname.replace(/^www\./, ''); } catch { return null; } })();
-  const tone = toneFor(e.id);
-  const art = artFor(e);
+  const paint = PAINTED[paintedKind(e)];
   // Paper is the page colour, so a paper ticket gets a turquoise poster instead.
-  const posterBg = tone.body.startsWith('bg-paper') ? 'bg-sea' : tone.body.split(' ')[0];
-  const dark = tone.body.includes('text-cream');
   const location = [e.venue_name, e.address && e.address !== e.venue_name ? e.address : null, !e.address ? city?.name : null].filter(Boolean).join(', ');
 
   return (
@@ -83,33 +80,30 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
         // schema.org Event, so Google can show this in its event listings.
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
       ) : null}
-      {/* The poster: the event's colourway, its drawing, the name in brush capitals. */}
-      <header className={`sunset banner ${posterBg} ${dark ? 'scene-dark' : 'scene-light'} -mt-6 mb-10 pb-16 pt-6 sm:pb-20 lg:-mt-10`}>
-        <span className="scene-dots absolute inset-0" aria-hidden="true" />
-        <div className="pointer-events-none absolute right-[-6%] top-4 flex h-[9.5rem] w-[55%] items-end justify-end sm:bottom-10 sm:top-auto sm:h-[78%] sm:w-[38%] lg:right-[4%]" aria-hidden="true">
-          <TicketArt kind={art} className={art === 'camper' ? 'w-full' : 'h-full'} />
-        </div>
+      {/* The poster: the event's painting full-bleed, the name in tall capitals, the city in script. */}
+      <header className={`eposter -mt-6 mb-10 lg:-mt-10 ${paint.ink === 'dark' ? 'eposter-ink' : ''}`} style={{ ['--pt-body' as string]: paint.body, ['--pt-art' as string]: `url(${paint.art})` }}>
+        <span className="eposter-art" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
-          <Link href="/whats-on" transitionTypes={['nav-back']} className="banner-text group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+          <Link href="/whats-on" transitionTypes={['nav-back']} className="group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
             <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
           </Link>
-          <div className="mt-[7.5rem] max-w-[700px] sm:mt-10 lg:mt-14">
-            {cat ? <p className="banner-tag">{cat.label}</p> : null}
-            <h1 className={`display display-poster mt-4 leading-[0.95] ${e.title.length > 42 ? 'text-[2.1rem] sm:text-[2.9rem] lg:text-[3.4rem]' : 'text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem]'}`}>
+          <div className="eposter-text">
+            {cat ? <p className="eposter-tag">{cat.label}</p> : null}
+            <h1 className={`eposter-title ${e.title.length > 30 ? 'eposter-title-long' : ''}`}>
               <WordReveal delay={120}>{e.title}</WordReveal>
             </h1>
-            <p className="banner-text hand page-enter mt-4 text-[1.15rem] uppercase leading-snug tracking-[0.06em] sm:text-[1.3rem]" style={{ animationDelay: '260ms' }}>
+            {city ? <p className="script eposter-city">{city.name}</p> : null}
+            <p className="hand page-enter mt-5 text-[1.1rem] uppercase leading-snug tracking-[0.08em] sm:text-[1.25rem]" style={{ animationDelay: '260ms' }}>
               {eventDateLine(e)}
-              {e.venue_name || city ? <span className="block">{[e.venue_name, city?.name].filter(Boolean).join(', ')}</span> : null}
+              {e.venue_name ? <span className="block">{e.venue_name}</span> : null}
             </p>
-            <div className="banner-text page-enter mt-4 flex flex-wrap gap-2" style={{ animationDelay: '320ms' }}>
+            <div className="page-enter mt-4 flex flex-wrap gap-2" style={{ animationDelay: '320ms' }}>
               {price ? <span className="ticket-chip">{price}</span> : null}
               {e.sold_out ? <span className="ticket-chip">Sold out</span> : null}
               {e.featured ? <span className="ticket-chip">Editor’s pick</span> : null}
             </div>
           </div>
         </div>
-        <WaveBand className="absolute inset-x-0 -bottom-px h-7 w-full sm:h-10" fill="var(--color-cream)" crest="color-mix(in srgb, var(--color-cream) 45%, transparent)" />
       </header>
 
       {e.status === 'cancelled' ? (
@@ -215,7 +209,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
               </div>
             ) : null}
           </div>
-          <div className={`ticket-stub flex h-[4.75rem] items-center justify-between gap-4 px-6 ${tone.stub}`}>
+          <div className="ticket-stub flex h-[4.75rem] items-center justify-between gap-4 bg-lemon px-6 text-ink">
             <StubDate event={e} />
             <Barcode className="h-8 !w-24" />
           </div>

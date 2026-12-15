@@ -11,7 +11,6 @@ import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
 import { inkOn } from '@/lib/colors';
 import { MOODS, type Mood } from '@/lib/moods';
 import { distanceLabel } from '@/components/places/PlaceCard';
-import { Frond, Protea } from '@/components/brand/Art';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
@@ -589,11 +588,10 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <div className="relative flex h-[104px] items-end overflow-hidden rounded-[14px] border-2 border-ink bg-jungle-deep px-4 pb-3 shadow-[3px_4px_0_var(--color-ink)]">
-                  <span className="scene-dots absolute inset-0" aria-hidden="true" />
-                  <Protea className="absolute -bottom-3 right-2 h-[120%]" />
-                  <Frond className="absolute -top-4 right-24 h-20 rotate-[160deg]" fill="var(--color-jungle)" />
-                  <h1 className="display display-poster relative text-[2.6rem] leading-none">Explore</h1>
+                <div className="relative flex h-[112px] flex-col justify-end overflow-hidden rounded-[14px] border-2 border-ink bg-[#0d482f] px-4 pb-2.5 text-cream shadow-[3px_4px_0_var(--color-ink)]">
+                  <span className="absolute inset-y-0 right-0 aspect-[1600/686] bg-[url(/art/painted/banner-explore.webp)] bg-cover bg-right [mask-image:linear-gradient(90deg,transparent,#000_35%)]" aria-hidden="true" />
+                  <h1 className="hand relative text-[3rem] uppercase leading-[0.85]">Explore</h1>
+                  <p className="script relative -mt-1 ml-3 -rotate-3 text-[1.7rem] leading-none text-lemon">your summer map</p>
                 </div>
                 <LocationSearch onPick={flyTo} />
                 {chips}

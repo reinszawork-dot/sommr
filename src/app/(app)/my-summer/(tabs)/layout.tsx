@@ -14,15 +14,11 @@ export default async function MySummerLayout({ children }: { children: React.Rea
   return (
     <Page>
       <PageHeader
-        scene="beach-huts"
-        eyebrow="My Summer"
-        title={
-          <>
-            Your summer, <em>so far</em>.
-          </>
-        }
+        paint={{ name: 'mysummer', color: 'var(--color-sea-deep)' }}
+        eyebrow="your summer, so far"
+        title="My Summer"
         actions={
-          <Link href="/my-summer/new" className="btn btn-primary">
+          <Link href="/my-summer/new" className="btn btn-lemon">
             <Plus size={18} aria-hidden="true" /> Add a memory
           </Link>
         }

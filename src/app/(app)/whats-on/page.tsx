@@ -71,13 +71,9 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
   return (
     <Page>
       <PageHeader
-        eyebrow="What’s On?"
-        scene="beach-party"
-        title={
-          <>
-            What’s on in <em>{cityName}</em>
-          </>
-        }
+        eyebrow={`in ${cityName}`}
+        paint={{ name: 'whatson', color: 'var(--color-pink-deep)', centre: true }}
+        title="What’s on"
         actions={
           <span className="flex flex-wrap justify-center gap-2">
             <Link href="/organisers" className="btn btn-ghost">Organisers: list your event</Link>

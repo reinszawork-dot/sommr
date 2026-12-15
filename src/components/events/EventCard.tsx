@@ -10,6 +10,7 @@ import { dateBlock, dateRangeLabel, effectiveEnd, isMultiDay, relativeLastDay, t
 import { formatDayNumber, formatMonthShort, formatTime, relativeDay } from '@/lib/time';
 import { saveEventAction } from '@/server/actions/activity';
 import { priceLabel, type EventRow } from '@/server/events/service';
+import { PaintedTicket } from '@/components/events/PaintedTicket';
 
 /** Start time as people should read it: never a made-up time when the organiser hasn't announced one. */
 export function startTime(e: Pick<EventRow, 'starts_at' | 'all_day' | 'time_tbc'>): string {
@@ -196,107 +197,18 @@ function Barcode({ className = '' }: { className?: string }) {
   return <span className={`barcode ${className}`} aria-hidden="true" />;
 }
 
-/** Event card for scrollers and grids: a festival ticket. The poster (photo or drawing) up top, the name in tall capitals, a tear line and a stub with the date. */
+/** Event card for scrollers and grids: the painted ticket, which stacks itself in a narrow column. */
 export function EventCard({ event, category, className = '' }: { event: EventRow; category?: CategoryLite; className?: string }) {
-  const price = priceLabel(event);
-  const city = getCity(event.city_slug);
-  const tone = toneFor(event.id);
   return (
-    <article className={`ticket-wrap group relative ${className}`}>
-      <div className={`ticket ticket-v flex h-full flex-col ${tone.body}`}>
-        <ViewTransition name={`event-media-${event.id}`} share="morph" default="none">
-          <div className="relative m-2 mb-0 aspect-[16/10] overflow-hidden rounded-[8px] bg-sand">
-            {event.image_url ? (
-              // Provider images (Ticketmaster, Quicket, organisers), resized by Next so phones get small files.
-              <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} tall />} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-            ) : (
-              <DatePanel event={event} category={category} tall />
-            )}
-            <div className="absolute right-2 top-2 z-10">
-              <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
-            </div>
-            {event.featured ? <span className="sticker absolute left-2 top-2 -rotate-3 bg-lemon text-ink">Editor’s pick</span> : null}
-          </div>
-        </ViewTransition>
-        <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
-          {category ? <p className="hand text-[0.92rem] uppercase tracking-[0.1em] opacity-85">{category.label}</p> : null}
-          <h3 className="hand mt-0.5 line-clamp-2 text-[1.6rem] uppercase leading-[1.02] tracking-[0.01em]">
-            <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
-              {event.title}
-            </Link>
-          </h3>
-          {event.venue_name || city ? (
-            <p className="mt-2 flex items-center gap-1 truncate text-sm font-semibold">
-              <MapPin size={14} className="shrink-0" aria-hidden="true" />
-              <span className="truncate">{[event.venue_name, city?.name].filter(Boolean).join(', ')}</span>
-            </p>
-          ) : null}
-        </div>
-        <div className={`ticket-stub flex h-[4.75rem] items-center justify-between gap-3 px-4 ${tone.stub}`}>
-          <StubDate event={event} />
-          <span className="flex items-center gap-3 text-right leading-tight">
-            <span>
-              <span className="hand block text-[1.05rem] uppercase tracking-[0.08em]">{isMultiDay(event) ? (event.all_day || event.time_tbc ? '' : startTime(event)) : startTime(event)}</span>
-              {price ? <span className="block text-[0.8rem] font-bold opacity-90">{price}</span> : null}
-            </span>
-          </span>
-        </div>
-      </div>
-    </article>
+    <div className={className}>
+      <PaintedTicket event={event} category={category} />
+    </div>
   );
 }
 
-/** Row for the What's On list: a wide festival ticket with the poster, the name in tall capitals, the city in script, and a stub with the date. */
+/** Row for the What's On list: a painted festival ticket (see PaintedTicket). */
 export function EventRowItem({ event, category, showDistance }: { event: EventRow; category?: CategoryLite; showDistance?: boolean }) {
-  const price = priceLabel(event);
-  const city = getCity(event.city_slug);
-  const tone = toneFor(event.id);
-  return (
-    <article className="ticket-wrap group relative">
-      <div className={`ticket ticket-h flex items-stretch ${tone.body}`}>
-        <div className="relative m-2 mr-0 hidden w-44 shrink-0 overflow-hidden rounded-[8px] sm:block lg:w-56">
-          {event.image_url ? (
-            <FallbackImage src={event.image_url} alt="" fallback={<DatePanel event={event} category={category} />} fill sizes="224px" className="object-cover transition-[scale] duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.05]" />
-          ) : (
-            <DatePanel event={event} category={category} />
-          )}
-        </div>
-        <div className="relative min-w-0 flex-1 px-4 py-3.5 sm:px-6 sm:py-4">
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <p className="hand text-[0.95rem] uppercase tracking-[0.1em] opacity-90">
-                {rowWhen(event)}
-                {category ? <span className="opacity-80"> · {category.label}</span> : null}
-              </p>
-              <h3 className="hand mt-1 line-clamp-2 text-[1.55rem] uppercase leading-[1.02] sm:text-[2rem]">
-                <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0">
-                  {event.title}
-                </Link>
-              </h3>
-            </div>
-            <div className="relative z-10 shrink-0">
-              <SaveButton saved={event.saved} onToggle={saveEventAction.bind(null, event.id)} label={event.title} size="sm" />
-            </div>
-          </div>
-          <p className="mt-1.5 flex items-center gap-1 truncate text-sm font-semibold">
-            <MapPin size={14} className="shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {[event.venue_name, city?.name].filter(Boolean).join(', ') || 'Venue to be confirmed'}
-              {showDistance && event.distance_km != null ? ` · ${event.distance_km < 1 ? '<1' : Math.round(event.distance_km)} km` : ''}
-            </span>
-          </p>
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            {price ? <span className="ticket-chip">{price}</span> : null}
-            {event.featured ? <span className="ticket-chip">Editor’s pick</span> : null}
-          </div>
-        </div>
-        <div className={`ticket-stub relative grid w-[5.75rem] shrink-0 place-items-center px-2 sm:w-[8rem] ${tone.stub}`}>
-          <StubDate event={event} row />
-          <Barcode className="absolute bottom-2.5 left-1/2 hidden -translate-x-1/2 sm:block" />
-        </div>
-      </div>
-    </article>
-  );
+  return <PaintedTicket event={event} category={category} showDistance={showDistance} />;
 }
 
 export { DatePanel, toneFor, TicketArt, StubDate, Barcode };
