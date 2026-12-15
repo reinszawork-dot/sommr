@@ -7,6 +7,8 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, CalendarPlus, Clock, ExternalLink, MapPin, Navigation, Ticket, User } from 'lucide-react';
 import { Page } from '@/components/shell/AppShell';
 import { MiniMap } from '@/components/common/MiniMap';
+import { AddToPlan } from '@/components/plans/AddToPlan';
+import { eventTime } from '@/server/services/plans';
 import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
@@ -18,8 +20,8 @@ import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
 import { directionsLinks } from '@/components/explore/mapStyle';
 import { getCity } from '@/lib/cities';
-import { dateRangeLabel, hasEnded, isMultiDay, lastDay } from '@/lib/event-dates';
-import { formatLongDate, formatTime, timeAgo } from '@/lib/time';
+import { dateRangeLabel, hasEnded, isMultiDay, lastDay, lastDayKey } from '@/lib/event-dates';
+import { dateKey, formatLongDate, formatTime, timeAgo } from '@/lib/time';
 import { saveEventAction } from '@/server/actions/activity';
 import { optionalUser } from '@/server/auth';
 import { getEvent, priceLabel } from '@/server/events/service';
@@ -260,6 +262,23 @@ Who’s keen?`}
                 <TrackedLink event="calendar_add" eventId={e.id} href={`/api/events/${e.id}/ics`} className="btn btn-ghost btn-sm">
                   <CalendarPlus size={16} aria-hidden="true" /> Add to calendar
                 </TrackedLink>
+              ) : null}
+              {!ended && e.status === 'published' ? (
+                <AddToPlan
+                  item={{
+                    type: 'event',
+                    id: e.id,
+                    name: e.title,
+                    category: e.category_slug,
+                    lat: e.lat,
+                    lng: e.lng,
+                    time: eventTime(e, dateKey(e.starts_at)),
+                    firstDay: dateKey(e.starts_at),
+                    lastDay: lastDayKey(e),
+                  }}
+                  area={city?.name ?? null}
+                  className="btn btn-soft btn-sm"
+                />
               ) : null}
               <ShareButton title={e.title} eventId={e.id} className="btn btn-ghost btn-sm" />
               {e.lat != null && e.lng != null ? (

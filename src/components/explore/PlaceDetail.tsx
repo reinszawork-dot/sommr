@@ -7,6 +7,7 @@ import { CategoryPill, type CategoryLite } from '@/components/common/CategoryGly
 import { Spinner } from '@/components/ui/Spinner';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { useSignUpPrompt } from '@/components/shell/SignUpPrompt';
+import { AddToPlan } from '@/components/plans/AddToPlan';
 import { useToast } from '@/components/ui/Toast';
 import { prettyOpeningHours } from '@/lib/opening-hours';
 import { addBucketAction, markPlaceAction } from '@/server/actions/activity';
@@ -115,6 +116,11 @@ export function PlaceDetail({
       {place.description ? <p className="prose-sommr mt-3 text-[0.95rem]">{place.description}</p> : null}
 
       <div className="mt-5 grid grid-cols-2 gap-2">
+        <AddToPlan
+          item={{ type: 'place', id: place.id, name: place.name, category: place.category, lat: place.lat, lng: place.lng, suburb: place.suburb }}
+          area={place.suburb ?? place.city}
+          className="btn btn-soft col-span-2"
+        />
         <button type="button" aria-pressed={saved} onClick={() => mark('saved', !saved)} disabled={pending} className={`btn ${saved ? 'btn-soft' : 'btn-ghost'}`}>
           {busy === 'saved' ? <Spinner /> : <Heart size={17} className={saved ? 'fill-sun text-sun' : ''} aria-hidden="true" />}
           {saved ? 'Saved' : 'Save'}

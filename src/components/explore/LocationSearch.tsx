@@ -14,7 +14,7 @@ export interface GeoResult {
 }
 
 /** Search towns, suburbs and landmarks in South Africa (accessible combobox). */
-export function LocationSearch({ onPick, className = '' }: { onPick: (r: GeoResult) => void; className?: string }) {
+export function LocationSearch({ onPick, className = '', autoFocus }: { onPick: (r: GeoResult) => void; className?: string; autoFocus?: boolean }) {
   const id = useId();
   const [q, setQ] = useState('');
   const [results, setResults] = useState<GeoResult[]>([]);
@@ -71,6 +71,7 @@ export function LocationSearch({ onPick, className = '' }: { onPick: (r: GeoResu
         <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-3" aria-hidden="true" />
         <input
           ref={inputRef}
+          autoFocus={autoFocus}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => results.length && setOpen(true)}
