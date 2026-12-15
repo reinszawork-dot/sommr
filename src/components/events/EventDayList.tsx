@@ -13,6 +13,8 @@ export function EventDayList({ events, categories, showDistance = false, from = 
     const key = dateKey(e.starts_at) < from ? from : dateKey(e.starts_at);
     groups.set(key, [...(groups.get(key) ?? []), e]);
   }
+  // Count down the whole list, across days, so ticket colourways never repeat next to each other.
+  let n = 0;
   return (
     <div className="space-y-10">
       {[...groups.entries()].map(([key, list]) => {
@@ -32,7 +34,7 @@ export function EventDayList({ events, categories, showDistance = false, from = 
             <div className="space-y-7">
               {list.map((e, i) => (
                 <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }}>
-                  <EventRowItem event={e} category={categoryLite(catMap.get(e.category_slug))} showDistance={showDistance} />
+                  <EventRowItem event={e} category={categoryLite(catMap.get(e.category_slug))} showDistance={showDistance} index={n++} />
                 </div>
               ))}
             </div>

@@ -8,32 +8,41 @@ import { priceLabel, type EventRow } from '@/server/events/service';
 import { startTime } from '@/components/events/EventCard';
 
 /**
- * The three painted ticket colourways (art in public/art/painted). Body colours are sampled from each
- * painting's background (the disco one darkened so cream words pass WCAG AA); the art fades into it.
+ * The painted ticket colourways (art in public/art/painted). Body colours come from each painting's
+ * background, darkened where needed so cream words pass WCAG AA; the art fades into it.
  */
 export const PAINTED = {
   lights: { art: '/art/painted/ticket-lights.webp', body: '#004d54', ink: 'light', stub: 'var(--color-lemon)' },
+  braai: { art: '/art/painted/ticket-braai.webp', body: '#fbcd6b', ink: 'dark', stub: 'var(--color-sea)' },
+  wave: { art: '/art/painted/ticket-wave.webp', body: '#0b7480', ink: 'light', stub: 'var(--color-cream)' },
   disco: { art: '/art/painted/ticket-disco.webp', body: '#c9412c', ink: 'light', stub: '#ffd6e5' },
-  palm: { art: '/art/painted/ticket-palm.webp', body: '#fff2d0', ink: 'dark', stub: 'var(--color-sea)' },
+  palm: { art: '/art/painted/ticket-palm.webp', body: '#fff2d0', ink: 'dark', stub: 'var(--color-coral)' },
+  night: { art: '/art/painted/ticket-night.webp', body: '#3f1538', ink: 'light', stub: 'var(--color-pink)' },
+  surf: { art: '/art/painted/ticket-surf.webp', body: '#c41c5e', ink: 'light', stub: 'var(--color-lemon)' },
+  protea: { art: '/art/painted/ticket-protea.webp', body: '#056b5c', ink: 'light', stub: 'var(--color-cream)' },
 } as const;
 export type PaintedKind = keyof typeof PAINTED;
 
-/** Which painting an event gets: nightlife gets the disco ball, shows and festivals the lights, daytime things the palm. */
+/** Order used down a list: each ticket differs in painting, body and stub colour from the ones next to it. */
+const KINDS = Object.keys(PAINTED) as PaintedKind[];
+
+/** The painting for a single event on its own page: its kind of event first, then its id. */
 const KIND_BY_CATEGORY: Record<string, PaintedKind> = {
-  djs: 'disco',
+  djs: 'night',
   party: 'disco',
   music: 'lights',
   live: 'lights',
-  festival: 'lights',
+  festival: 'surf',
   'christmas-market': 'lights',
-  'food-market': 'palm',
-  outdoor: 'palm',
-  sport: 'palm',
+  'food-market': 'braai',
+  outdoor: 'protea',
+  sport: 'wave',
   community: 'palm',
 };
-const KINDS: PaintedKind[] = ['lights', 'disco', 'palm'];
 
-export function paintedKind(e: Pick<EventRow, 'id' | 'category_slug'>): PaintedKind {
+/** In a list (index given), tickets take the colourways in turn so no two neighbours match. */
+export function paintedKind(e: Pick<EventRow, 'id' | 'category_slug'>, index?: number): PaintedKind {
+  if (index != null) return KINDS[index % KINDS.length];
   const k = KIND_BY_CATEGORY[e.category_slug];
   if (k) return k;
   let h = 0;
@@ -64,8 +73,8 @@ export function TicketDate({ event }: { event: EventRow }) {
  * tall capitals and the city in script, a tear line, and a stub with the date, price and a barcode.
  * It lays itself out from its own width (container query): wide in lists, stacked in narrow columns.
  */
-export function PaintedTicket({ event, category, showDistance, headingLevel = 3 }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3 }) {
-  const kind = PAINTED[paintedKind(event)];
+export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number }) {
+  const kind = PAINTED[paintedKind(event, index)];
   const city = getCity(event.city_slug);
   const price = priceLabel(event);
   const time = isMultiDay(event) ? (event.all_day || event.time_tbc ? null : `From ${startTime(event)}`) : startTime(event);

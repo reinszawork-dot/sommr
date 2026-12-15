@@ -50,8 +50,8 @@ export default async function SavedPage() {
             Upcoming events
           </h2>
           <div className="space-y-3">
-            {events.map((e) => (
-              <EventRowItem key={e.id} event={e} category={categoryLite(categories.get(e.category_slug))} />
+            {events.map((e, i) => (
+              <EventRowItem key={e.id} event={e} category={categoryLite(categories.get(e.category_slug))} index={i} />
             ))}
           </div>
         </section>

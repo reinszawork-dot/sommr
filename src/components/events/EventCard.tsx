@@ -198,17 +198,17 @@ function Barcode({ className = '' }: { className?: string }) {
 }
 
 /** Event card for scrollers and grids: the painted ticket, which stacks itself in a narrow column. */
-export function EventCard({ event, category, className = '' }: { event: EventRow; category?: CategoryLite; className?: string }) {
+export function EventCard({ event, category, className = '', index }: { event: EventRow; category?: CategoryLite; className?: string; index?: number }) {
   return (
     <div className={className}>
-      <PaintedTicket event={event} category={category} />
+      <PaintedTicket event={event} category={category} index={index} />
     </div>
   );
 }
 
 /** Row for the What's On list: a painted festival ticket (see PaintedTicket). */
-export function EventRowItem({ event, category, showDistance }: { event: EventRow; category?: CategoryLite; showDistance?: boolean }) {
-  return <PaintedTicket event={event} category={category} showDistance={showDistance} />;
+export function EventRowItem({ event, category, showDistance, index }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; index?: number }) {
+  return <PaintedTicket event={event} category={category} showDistance={showDistance} index={index} />;
 }
 
 export { DatePanel, toneFor, TicketArt, StubDate, Barcode };

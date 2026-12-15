@@ -151,7 +151,7 @@ async function ComingUp() {
       <div className="grid gap-7">
         {events.slice(0, 4).map((e, i) => (
           <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 4) }}>
-            <PaintedTicket event={e} category={categoryLite(categories.get(e.category_slug))} />
+            <PaintedTicket event={e} category={categoryLite(categories.get(e.category_slug))} index={i} />
           </div>
         ))}
       </div>

@@ -40,7 +40,7 @@ export async function EventsSection({ user }: { user: SessionUser }) {
     <div className="scroller -mx-4 px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
       {events.map((e, i) => (
         <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }} className="w-[78vw] max-w-[300px] sm:w-[280px]">
-          <EventCard event={e} category={categoryLite(categories.get(e.category_slug))} className="h-full" />
+          <EventCard event={e} category={categoryLite(categories.get(e.category_slug))} className="h-full" index={i} />
         </div>
       ))}
     </div>
