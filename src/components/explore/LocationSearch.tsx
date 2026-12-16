@@ -11,6 +11,8 @@ export interface GeoResult {
   lng: number;
   type: string;
   bbox: [number, number, number, number] | null;
+  /** Set on a "show every place of this kind" row instead of a location. */
+  kinds?: string[];
 }
 
 /** Search towns, suburbs and landmarks in South Africa (accessible combobox). */
@@ -19,13 +21,18 @@ export function LocationSearch({
   className = '',
   autoFocus,
   near,
+  extra,
 }: {
   onPick: (r: GeoResult) => void;
   className?: string;
   autoFocus?: boolean;
   /** Put matches close to this point first (the person's location, or the map's centre). */
   near?: { lat: number; lng: number } | null;
+  /** A row to put first for this text, such as "Show all bars near you" when someone types "bar". */
+  extra?: (text: string) => GeoResult | null;
 }) {
+  const extraRef = useRef(extra);
+  extraRef.current = extra;
   const nearRef = useRef(near);
   nearRef.current = near;
   const id = useId();
@@ -52,9 +59,11 @@ export function LocationSearch({
         const at = n ? `&near=${n.lat.toFixed(3)},${n.lng.toFixed(3)}` : '';
         const r = await fetch(`/api/geocode?q=${encodeURIComponent(text)}${at}`, { signal: ctrl.signal });
         const d = await r.json();
-        if (!r.ok) throw new Error(d.error);
-        setResults(d.results);
-        setMessage(d.results.length ? null : 'No matching places in South Africa.');
+        const first = extraRef.current?.(text);
+        if (!r.ok && !first) throw new Error(d.error);
+        const list: GeoResult[] = [...(first ? [first] : []), ...(r.ok ? d.results : [])];
+        setResults(list);
+        setMessage(list.length ? null : 'No matching places in South Africa. Check the spelling, or try a nearby town.');
         setActive(-1);
         setOpen(true);
       } catch (err) {
@@ -148,10 +157,10 @@ export function LocationSearch({
               }}
               className={`flex cursor-pointer items-start gap-3 px-4 py-2.5 text-sm transition-colors duration-200 ${i === active ? 'bg-sand' : 'hover:bg-sand'}`}
             >
-              <MapPin size={16} className="mt-0.5 shrink-0 text-sun-deep" aria-hidden="true" />
+              {r.kinds ? <Search size={16} className="mt-0.5 shrink-0 text-sea-deep" aria-hidden="true" /> : <MapPin size={16} className="mt-0.5 shrink-0 text-sun-deep" aria-hidden="true" />}
               <span className="min-w-0">
                 <span className="block truncate font-medium">{r.label.split(',')[0]}</span>
-                <span className="block truncate text-xs text-ink-3">{r.label.split(',').slice(1).join(',').trim() || r.type}</span>
+                <span className="block truncate text-xs text-ink-3">{r.kinds ? 'Shows them all on the map' : r.label.split(',').slice(1).join(',').trim() || r.type}</span>
               </span>
             </m.li>
           ))}

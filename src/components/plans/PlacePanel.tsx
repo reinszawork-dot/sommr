@@ -2,7 +2,7 @@
 
 import { wheelSideways } from '@/lib/wheel-sideways';
 import { useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, Heart, PenLine, Search, Waypoints } from 'lucide-react';
+import { ArrowLeft, Heart, MapPin, PenLine, Search, Waypoints } from 'lucide-react';
 import { CategoryDot, type CategoryLite } from '@/components/common/CategoryGlyph';
 import { Spinner } from '@/components/ui/Spinner';
 import { addedMinutes, type TravelFn } from '@/lib/planner';
@@ -58,6 +58,8 @@ export function PlacePanel({
   const [saved, setSaved] = useState(false);
   const [q, setQ] = useState('');
   const [found, setFound] = useState<PlaceDto[] | null>(null);
+  /** Map matches outside Somer's places (a Woolworths, a friend's street), added as pins. */
+  const [spots, setSpots] = useState<{ label: string; lat: number; lng: number }[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const text = q.trim();
@@ -89,6 +91,12 @@ export function PlacePanel({
           if (!r.ok) throw new Error(d.error ?? 'Couldn’t load places.');
           setFound(d.places);
           if (d.error) setError('Some places nearby couldn’t load just now.');
+          setSpots([]);
+          if (!saved && !kind && text && d.places.length < 3) {
+            const g = await fetch(`/api/geocode?q=${encodeURIComponent(text)}&near=${anchor.lat.toFixed(3)},${anchor.lng.toFixed(3)}`, { signal: ctrl.signal });
+            const gd = await g.json().catch(() => ({ results: [] }));
+            if (g.ok) setSpots(gd.results);
+          }
         } catch (err) {
           if (!ctrl.signal.aborted) setError((err as Error).message);
         } finally {
@@ -213,6 +221,33 @@ export function PlacePanel({
               );
             })}
           </ul>
+        ) : null}
+        {spots.length && text && !loading ? (
+          <>
+            <p className="pb-1 pt-3 text-sm text-ink-3">More on the map, added as a pin</p>
+            <ul className="space-y-1">
+              {spots.map((s) => {
+                const [name, ...rest] = s.label.split(', ');
+                return (
+                  <li key={`${s.lat},${s.lng}`}>
+                    <button
+                      type="button"
+                      onClick={() => onChoose({ type: 'pin', name, lat: s.lat, lng: s.lng })}
+                      className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-left transition-colors hover:bg-pink-soft"
+                      aria-label={`${action} ${name}, ${rest.slice(0, 2).join(', ')}`}
+                    >
+                      <MapPin size={18} className="ml-2 shrink-0 text-sea-deep" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-bold">{name}</span>
+                        <span className="block truncate text-[13px] text-ink-3">{rest.slice(0, 3).join(', ')}</span>
+                      </span>
+                      <span className="shrink-0 rounded-full bg-pink-deep px-3 py-1.5 text-[13px] font-bold text-cream">{action}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         ) : null}
         {onNote && text && !loading ? (
           <button type="button" onClick={() => onNote(text)} className="mt-3 flex min-h-12 w-full items-center gap-3 rounded-2xl px-2 py-2 text-left font-bold text-sea-deep hover:bg-sea-soft">

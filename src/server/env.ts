@@ -40,6 +40,8 @@ export const env = {
     .map((u) => u.trim())
     .filter(Boolean),
   NOMINATIM_URL: str('NOMINATIM_URL') || 'https://nominatim.openstreetmap.org',
+  /** Photon (komoot), a typo-forgiving place search used when Nominatim finds nothing. */
+  PHOTON_URL: str('PHOTON_URL') || 'https://photon.komoot.io',
   /** Optional contact address for the OSM Nominatim usage policy. */
   NOMINATIM_EMAIL: str('NOMINATIM_EMAIL'),
   /** Road routes between plan stops when there's no Geoapify key (OpenStreetMap's public OSRM server). */

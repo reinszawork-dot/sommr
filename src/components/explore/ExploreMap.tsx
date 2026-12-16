@@ -15,6 +15,7 @@ import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
 import { haversineKm } from '@/lib/cities';
+import { kindsForWords } from '@/lib/place-words';
 import type { PlaceDto } from '@/server/api';
 import { LocationSearch, type GeoResult } from './LocationSearch';
 import { addCategoryMarkers } from './markerImages';
@@ -363,10 +364,23 @@ export function ExploreMap({
     return () => ctrl.abort();
   }, [selection, toast]);
 
+  // "bar", "braai", "trails": show every place of that kind on the map, not places named that.
+  const kindRow = (text: string): GeoResult | null => {
+    const kinds = kindsForWords(text)?.filter((s) => catMap.has(s));
+    if (!kinds?.length) return null;
+    const names = kinds.map((s) => catMap.get(s)!.label.toLowerCase()).join(' and ');
+    return { label: `Show all ${names} near you`, lat: 0, lng: 0, type: 'kind', bbox: null, kinds };
+  };
+
   const flyTo = (r: GeoResult) => {
     const map = mapRef.current;
     if (!map) return;
     setSelection(null);
+    if (r.kinds) {
+      setMood(null);
+      setSelectedCats(r.kinds);
+      return;
+    }
     if (r.bbox && r.type !== 'city') {
       const [s, n, w, e] = r.bbox;
       map.fitBounds(
@@ -618,7 +632,7 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <LocationSearch onPick={flyTo} near={me ?? viewCenter} />
+                <LocationSearch onPick={flyTo} near={me ?? viewCenter} extra={kindRow} />
               </div>
             </div>
             <p className="flex items-center gap-2 text-xs text-ink-3" role="status" aria-live="polite">
@@ -653,7 +667,7 @@ export function ExploreMap({
 
         {desktop === false ? (
           <div className="absolute inset-x-0 top-0 z-10 space-y-2 bg-gradient-to-b from-cream via-cream/80 to-transparent px-3 pb-6 pt-3">
-            <LocationSearch onPick={flyTo} near={me ?? viewCenter} />
+            <LocationSearch onPick={flyTo} near={me ?? viewCenter} extra={kindRow} />
             {chips}
           </div>
         ) : null}

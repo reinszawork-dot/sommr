@@ -1,4 +1,5 @@
 import 'server-only';
+import { searchWords } from '@/lib/search-match';
 import { maybeOne, query, sql } from '../db';
 import { SqlFragment } from '../sql';
 import { getCategories, type Category } from '../services/categories';
@@ -273,7 +274,7 @@ export async function placesInBbox(opts: {
       and p.lat between ${bbox.south} and ${bbox.north}
       and p.lng between ${bbox.west} and ${bbox.east}
       and p.category_slug = any(${categories})
-      ${q ? sql`and p.name ilike ${'%' + q.replace(/[%_\\]/g, '\\$&') + '%'}` : sql.empty}
+      ${q ? sql`and regexp_replace(lower(p.name), ${"['’`]"}, '', 'g') like ${'%' + searchWords(q).join(' ').replace(/[%_\\]/g, '\\$&') + '%'}` : sql.empty}
     order by ${RANK}, ${distanceExpr(centerLat, centerLng)}
     limit ${opts.limit ?? 400}`);
 }

@@ -3,6 +3,7 @@ import { apiError, apiRateLimit, apiUser, json, num, placeDto } from '@/server/a
 import { nearbyPlaces, placesInBbox, savedPlaces } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
 import { kindsForWords } from '@/lib/place-words';
+import { nameMatches } from '@/lib/search-match';
 
 export const maxDuration = 60;
 
@@ -33,13 +34,21 @@ export async function GET(req: Request) {
   }
   if (q) {
     const d = 0.25;
-    const rows = await placesInBbox({
-      bbox: { south: lat - d, north: lat + d, west: lng - d * 1.2, east: lng + d * 1.2 },
-      categories: cat ? [cat.slug] : cats.map((c) => c.slug),
-      userId: user.id,
-      q,
-      limit: 20,
-    });
+    const bbox = { south: lat - d, north: lat + d, west: lng - d * 1.2, east: lng + d * 1.2 };
+    const categories = cat ? [cat.slug] : cats.map((c) => c.slug);
+    const search = (text?: string, limit = 20) => placesInBbox({ bbox, categories, userId: user.id, q: text, limit });
+    let rows = await search(q);
+    if (rows.length < 3) {
+      // This area may not be fetched yet (Spurs come with restaurants): fetch it, then look again.
+      const kinds = cat ? [cat.slug] : cats.filter((c) => c.osm_filters.length > 0).map((c) => c.slug);
+      await nearbyPlaces({ lat, lng, categories: kinds, userId: user.id, radiusKm: 15, limit: 1, sync: true, defer: after });
+      rows = await search(q);
+    }
+    if (rows.length < 3) {
+      // Typos ("Nandso", "Sandtn"): forgiving match over the area's places.
+      const have = new Set(rows.map((p) => p.id));
+      rows = [...rows, ...(await search(undefined, 3000)).filter((p) => !have.has(p.id) && nameMatches(q, p.name))].slice(0, 20);
+    }
     return json({ places: rows.map(placeDto) });
   }
   if (!cat) return apiError(400, 'Choose what kind of stop it is.');
