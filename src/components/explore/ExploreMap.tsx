@@ -380,6 +380,7 @@ export function ExploreMap({
   };
 
   const watch = useRef<number | null>(null);
+  const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
   /** Keep a "you are here" dot on the map, moving with the person. `fly` centres on the first fix. */
   const followMe = useCallback((fly: boolean) => {
     if (!('geolocation' in navigator)) return toast('Your browser can’t share its location.', { tone: 'error' });
@@ -389,6 +390,7 @@ export function ExploreMap({
     watch.current = navigator.geolocation.watchPosition(
       async (pos) => {
         const { latitude: lat, longitude: lng } = pos.coords;
+        setMe({ lat, lng });
         const map = mapRef.current;
         if (!map) return;
         if (userMarker.current) userMarker.current.setLngLat([lng, lat]);
@@ -616,7 +618,7 @@ export function ExploreMap({
               inert={listScrolled}
             >
               <div className={`min-h-0 space-y-3 ${listScrolled ? 'overflow-hidden' : ''}`}>
-                <LocationSearch onPick={flyTo} />
+                <LocationSearch onPick={flyTo} near={me ?? viewCenter} />
               </div>
             </div>
             <p className="flex items-center gap-2 text-xs text-ink-3" role="status" aria-live="polite">
@@ -651,7 +653,7 @@ export function ExploreMap({
 
         {desktop === false ? (
           <div className="absolute inset-x-0 top-0 z-10 space-y-2 bg-gradient-to-b from-cream via-cream/80 to-transparent px-3 pb-6 pt-3">
-            <LocationSearch onPick={flyTo} />
+            <LocationSearch onPick={flyTo} near={me ?? viewCenter} />
             {chips}
           </div>
         ) : null}

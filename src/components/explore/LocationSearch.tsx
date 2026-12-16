@@ -14,7 +14,20 @@ export interface GeoResult {
 }
 
 /** Search towns, suburbs and landmarks in South Africa (accessible combobox). */
-export function LocationSearch({ onPick, className = '', autoFocus }: { onPick: (r: GeoResult) => void; className?: string; autoFocus?: boolean }) {
+export function LocationSearch({
+  onPick,
+  className = '',
+  autoFocus,
+  near,
+}: {
+  onPick: (r: GeoResult) => void;
+  className?: string;
+  autoFocus?: boolean;
+  /** Put matches close to this point first (the person's location, or the map's centre). */
+  near?: { lat: number; lng: number } | null;
+}) {
+  const nearRef = useRef(near);
+  nearRef.current = near;
   const id = useId();
   const [q, setQ] = useState('');
   const [results, setResults] = useState<GeoResult[]>([]);
@@ -35,7 +48,9 @@ export function LocationSearch({ onPick, className = '', autoFocus }: { onPick: 
     const t = setTimeout(async () => {
       setLoading(true);
       try {
-        const r = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`, { signal: ctrl.signal });
+        const n = nearRef.current;
+        const at = n ? `&near=${n.lat.toFixed(3)},${n.lng.toFixed(3)}` : '';
+        const r = await fetch(`/api/geocode?q=${encodeURIComponent(text)}${at}`, { signal: ctrl.signal });
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
         setResults(d.results);

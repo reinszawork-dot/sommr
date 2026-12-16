@@ -11,11 +11,33 @@ export interface GeoResult {
   bbox: [number, number, number, number] | null; // south, north, west, east
 }
 
-/** Search South African places (towns, suburbs, landmarks) via OpenStreetMap Nominatim. */
-export async function searchLocations(q: string): Promise<GeoResult[]> {
+/**
+ * Search South African places (towns, suburbs, landmarks) via OpenStreetMap Nominatim.
+ * With `near`, matches within about 50 km come first (closest first); nationwide only when nothing is near.
+ */
+export async function searchLocations(q: string, near?: { lat: number; lng: number }): Promise<GeoResult[]> {
+  if (near) {
+    const local = await searchNominatim(q, near);
+    if (local.length) return local;
+  }
+  return searchNominatim(q);
+}
+
+const NEAR_DEG = 0.45; // about 50 km
+
+function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const r = Math.PI / 180;
+  const x = (b.lng - a.lng) * r * Math.cos(((a.lat + b.lat) / 2) * r);
+  const y = (b.lat - a.lat) * r;
+  return 6371 * Math.hypot(x, y);
+}
+
+async function searchNominatim(q: string, near?: { lat: number; lng: number }): Promise<GeoResult[]> {
   const text = q.trim().slice(0, 120);
   if (text.length < 2) return [];
-  const cacheKey = `search:${text.toLowerCase()}`;
+  // Near searches share a cache cell of about 10 km.
+  const cell = near ? `@${near.lat.toFixed(1)},${near.lng.toFixed(1)}` : '';
+  const cacheKey = `search:${text.toLowerCase()}${cell}`;
   const cached = await maybeOne<{ label: string; found: boolean }>(sql`
     select label, found from geocode_cache where query = ${cacheKey} and created_at > now() - interval '30 days'`);
   if (cached) return cached.found ? (JSON.parse(cached.label) as GeoResult[]) : [];
@@ -23,8 +45,13 @@ export async function searchLocations(q: string): Promise<GeoResult[]> {
   url.searchParams.set('q', text);
   url.searchParams.set('format', 'jsonv2');
   url.searchParams.set('countrycodes', 'za');
-  url.searchParams.set('limit', '6');
+  url.searchParams.set('limit', near ? '10' : '6');
   url.searchParams.set('addressdetails', '1');
+  if (near) {
+    const { lat, lng } = near;
+    url.searchParams.set('viewbox', `${lng - NEAR_DEG},${lat + NEAR_DEG},${lng + NEAR_DEG},${lat - NEAR_DEG}`);
+    url.searchParams.set('bounded', '1');
+  }
   const res = await nominatimFetch(url);
   if (!res.ok) throw new Error(`Location search failed (HTTP ${res.status})`);
   const rows = (await res.json()) as {
@@ -43,6 +70,10 @@ export async function searchLocations(q: string): Promise<GeoResult[]> {
     type: r.addresstype ?? r.type,
     bbox: r.boundingbox ? (r.boundingbox.map(Number) as [number, number, number, number]) : null,
   }));
+  if (near) {
+    results.sort((a, b) => km(near, a) - km(near, b));
+    results.splice(6);
+  }
   await query(sql`
     insert into geocode_cache (query, found, label) values (${cacheKey}, ${results.length > 0}, ${JSON.stringify(results)})
     on conflict (query) do update set found = excluded.found, label = excluded.label, created_at = now()`);
