@@ -108,7 +108,8 @@ export function PlacePanel({
     found
       ?.filter((p) => !exclude.includes(p.id) && (!saved || !text || p.name.toLowerCase().includes(text.toLowerCase())))
       .map((p) => ({ ...p, minutes: hasRoute ? addedMinutes(prev, next, p, travel) : travel(anchor, p) }))
-      .sort((a, b) => a.minutes - b.minutes)
+      // Places Somer people love most go first, then the least extra travel.
+      .sort((a, b) => b.loved - a.loved || a.minutes - b.minutes)
       .slice(0, LETTERS.length) ?? null;
 
   const key = choices?.map((c) => c.id).join() ?? '';
@@ -178,7 +179,7 @@ export function PlacePanel({
             'Pick a kind of place, search by name, or tap a pin on the map.'
           ) : choices.length ? (
             <>
-              <Waypoints size={15} aria-hidden="true" /> {saved ? 'Your saved places' : text ? 'Matches' : label}, {hasRoute ? 'least extra travel first' : 'closest first'}
+              <Waypoints size={15} aria-hidden="true" /> {saved ? 'Your saved places' : text ? 'Matches' : label}, {hasRoute ? 'most loved first, then least extra travel' : 'most loved first, then closest'}
             </>
           ) : saved ? (
             'No saved places to add. Tap the heart on a place to save it.'

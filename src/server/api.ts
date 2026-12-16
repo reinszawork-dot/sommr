@@ -47,6 +47,7 @@ export function placeDto(p: PlaceRow) {
     saved: !!p.saved_at,
     visited: !!p.visited_at,
     saves: p.saves,
+    loved: p.loved ?? 0,
     distanceKm: p.distance_km ?? null,
   };
 }

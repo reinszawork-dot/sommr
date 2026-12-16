@@ -42,6 +42,8 @@ export interface PlaceRow {
   featured: boolean;
   featured_note: string | null;
   saves: number;
+  /** Saves, visits and day plans it's in, from everyone: Somer's own measure of a good place. */
+  loved: number;
   saved_at: Date | null;
   visited_at: Date | null;
   distance_km?: number;
@@ -240,12 +242,14 @@ export async function ensureCells(
 const SELECT_PLACE = (userId: string | null) => sql`
   select p.*,
     (select count(*) from place_marks s where s.place_id = p.id and s.saved_at is not null)::int as saves,
+    ((select count(*) from place_marks s where s.place_id = p.id and (s.saved_at is not null or s.visited_at is not null))
+      + (select count(*) from day_plan_stops ps where ps.place_id = p.id))::int as loved,
     m.saved_at, m.visited_at
   from places p
   left join place_marks m on m.place_id = p.id and m.user_id = ${userId}`;
 
 const RANK = sql.raw(
-  `p.featured desc, saves desc, ((p.website is not null)::int + (p.opening_hours is not null)::int + (p.description is not null)::int) desc`,
+  `p.featured desc, loved desc, ((p.website is not null)::int + (p.opening_hours is not null)::int + (p.description is not null)::int) desc`,
 );
 
 function distanceExpr(lat: number, lng: number): SqlFragment {
@@ -299,6 +303,8 @@ export async function nearbyPlaces(opts: {
     select q.* from (
       select p.*, ${dist} as distance_km,
         (select count(*) from place_marks s where s.place_id = p.id and s.saved_at is not null)::int as saves,
+        ((select count(*) from place_marks s where s.place_id = p.id and (s.saved_at is not null or s.visited_at is not null))
+      + (select count(*) from day_plan_stops ps where ps.place_id = p.id))::int as loved,
         m.saved_at, m.visited_at,
         row_number() over (partition by p.category_slug order by p.featured desc, ${dist}) as rank_in_cat
       from places p
@@ -309,7 +315,7 @@ export async function nearbyPlaces(opts: {
         and p.lng between ${lng - span * 1.3} and ${lng + span * 1.3}
     ) q
     where q.distance_km <= ${radiusKm}
-    order by q.featured desc, q.saves desc, q.rank_in_cat, q.distance_km
+    order by q.featured desc, q.loved desc, q.rank_in_cat, q.distance_km
     limit ${limit}`);
   return { places: rows, error };
 }
@@ -331,7 +337,7 @@ export async function markPlace(userId: string, placeId: string, field: 'saved' 
 export async function savedPlaces(userId: string, field: 'saved' | 'visited' = 'saved', limit = 100): Promise<PlaceRow[]> {
   const col = field === 'saved' ? sql.raw('m.saved_at') : sql.raw('m.visited_at');
   return query<PlaceRow & Record<string, unknown>>(sql`
-    select p.*, m.saved_at, m.visited_at, 0 as saves
+    select p.*, m.saved_at, m.visited_at, 0 as saves, 0 as loved
     from place_marks m join places p on p.id = m.place_id
     where m.user_id = ${userId} and ${col} is not null and p.status = 'published'
     order by ${col} desc limit ${limit}`);
