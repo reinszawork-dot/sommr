@@ -379,30 +379,55 @@ export function ExploreMap({
     } else map.flyTo({ center: [r.lng, r.lat], zoom: r.type === 'city' ? 12.5 : 14, duration: 1100 });
   };
 
-  const nearMe = () => {
+  const watch = useRef<number | null>(null);
+  /** Keep a "you are here" dot on the map, moving with the person. `fly` centres on the first fix. */
+  const followMe = useCallback((fly: boolean) => {
     if (!('geolocation' in navigator)) return toast('Your browser can’t share its location.', { tone: 'error' });
-    setLocating(true);
-    navigator.geolocation.getCurrentPosition(
+    if (watch.current != null) navigator.geolocation.clearWatch(watch.current);
+    if (fly) setLocating(true);
+    let first = true;
+    watch.current = navigator.geolocation.watchPosition(
       async (pos) => {
-        setLocating(false);
         const { latitude: lat, longitude: lng } = pos.coords;
         const map = mapRef.current;
         if (!map) return;
-        const ml = await import('maplibre-gl');
-        const el = document.createElement('div');
-        el.className = 'h-4 w-4 rounded-full border-[3px] border-cream bg-sea-deep shadow-[0_0_0_6px_rgba(31,95,184,0.25)]';
-        el.setAttribute('aria-label', 'You are here');
-        userMarker.current?.remove();
-        userMarker.current = new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
-        map.flyTo({ center: [lng, lat], zoom: 14.5, duration: 1100 });
+        if (userMarker.current) userMarker.current.setLngLat([lng, lat]);
+        else {
+          const ml = await import('maplibre-gl');
+          const el = document.createElement('div');
+          el.className = 'me-dot';
+          el.setAttribute('role', 'img');
+          el.setAttribute('aria-label', 'You are here');
+          el.innerHTML = '<span class="me-dot-ring" aria-hidden="true"></span><span class="me-dot-core" aria-hidden="true"></span><span class="me-dot-tag" aria-hidden="true">You</span>';
+          userMarker.current = new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
+        }
+        if (first && fly) {
+          setLocating(false);
+          map.flyTo({ center: [lng, lat], zoom: 14.5, duration: 1100 });
+        }
+        first = false;
       },
       (err) => {
         setLocating(false);
-        toast(err.code === err.PERMISSION_DENIED ? 'Location permission was declined.' : 'Couldn’t get your location.', { tone: 'error' });
+        if (fly) toast(err.code === err.PERMISSION_DENIED ? 'Location permission was declined.' : 'Couldn’t get your location.', { tone: 'error' });
       },
-      { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
+      { enableHighAccuracy: true, timeout: 12_000, maximumAge: 30_000 },
     );
-  };
+  }, [toast]);
+  const nearMe = () => followMe(true);
+
+  // Already allowed on this device? Show the dot straight away, without asking again.
+  useEffect(() => {
+    if (!ready) return;
+    navigator.permissions
+      ?.query({ name: 'geolocation' })
+      .then((p) => p.state === 'granted' && followMe(false))
+      .catch(() => {});
+    return () => {
+      if (watch.current != null) navigator.geolocation.clearWatch(watch.current);
+      watch.current = null;
+    };
+  }, [ready, followMe]);
 
   const toggleCat = (slug: string | null) => {
     setSelection(null);
