@@ -94,9 +94,10 @@ export function toSessionUser(r: UserRow): SessionUser {
   };
 }
 
-export async function createSession(userId: string): Promise<void> {
+/** `remember: false` ends the sign-in when the browser closes (and within a day at most). */
+export async function createSession(userId: string, remember = true): Promise<void> {
   const token = randomBytes(32).toString('base64url');
-  const expires = new Date(Date.now() + SESSION_DAYS * 86_400_000);
+  const expires = new Date(Date.now() + (remember ? SESSION_DAYS : 1) * 86_400_000);
   const ua = (await headers()).get('user-agent')?.slice(0, 300) ?? null;
   await query(sql`
     insert into sessions (user_id, token_hash, user_agent, expires_at)
@@ -106,7 +107,7 @@ export async function createSession(userId: string): Promise<void> {
     secure: env.isProduction,
     sameSite: 'lax',
     path: '/',
-    expires,
+    ...(remember ? { expires } : {}),
   });
 }
 

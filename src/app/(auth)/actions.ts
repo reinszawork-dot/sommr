@@ -91,7 +91,7 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
   const ok = await verifyPassword(pw, user?.password_hash ?? (await dummyPasswordHash()));
   if (!user || !ok) return { fields, error: 'That email and password don’t match an account.' };
 
-  await createSession(user.id);
+  await createSession(user.id, form.get('remember') === 'on');
   const next = safeNext(form.get('next'));
   redirect(user.onboarded_at ? next : next !== '/' ? `/onboarding?next=${encodeURIComponent(next)}` : '/onboarding');
 }

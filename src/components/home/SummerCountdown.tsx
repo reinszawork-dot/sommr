@@ -9,6 +9,9 @@ import { saParts } from '@/lib/time';
  */
 
 /** Sun position and light colour for the hour in South Africa. */
+
+/** Painted South African scenes behind the countdown (public/art/painted/countdown). */
+const SCENES = ['capetown', 'safari', 'waterfall', 'kzn', 'drakensberg', 'winelands', 'gardenroute', 'baobab'];
 function lightFor(hour: number) {
   if (hour >= 5 && hour < 8) return { phase: 'dawn', x: '18%', y: '62%', glow: '255 170 150' };
   if (hour >= 8 && hour < 16) return { phase: 'day', x: '72%', y: '12%', glow: '255 236 170' };
@@ -60,11 +63,19 @@ export function SummerCountdown({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [now, setNow] = useState<number | null>(null);
+  const [shift, setShift] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     let timer = 0;
-    const tick = () => setNow(Date.now());
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // With motion off, a different painting each visit instead of the fade.
+    if (still) setShift(Math.floor(Math.random() * SCENES.length));
+    let ticks = 0;
+    const tick = () => {
+      setNow(Date.now());
+      if (!still && ++ticks % 8 === 0) setShift((n) => n + 1);
+    };
     const start = () => {
       if (timer) return;
       tick();
@@ -96,6 +107,8 @@ export function SummerCountdown({
   const days = t?.d ?? initialDays;
 
   const holes = 30;
+  // Today's painting first (the same on server and phone), then a new one every 8 seconds on screen.
+  const scene = (initialDays + shift) % SCENES.length;
   const punched = progress === undefined ? 0 : Math.round(progress * holes);
 
   return (
@@ -106,6 +119,11 @@ export function SummerCountdown({
     >
       {/* The ticket face: the painted beach, the days left and the clock. */}
       <div className="cdt-top">
+        {SCENES.map((name, i) => {
+          // Only the painting showing and the next one are loaded.
+          const load = i === scene || i === (scene + 1) % SCENES.length;
+          return <span key={name} className={`cdt-scene ${i === scene ? 'on' : ''}`} style={load ? { backgroundImage: `url(/art/painted/countdown/${name}.webp)` } : undefined} aria-hidden="true" />;
+        })}
         <p className="cdt-tag">{label}</p>
         <p className="cdt-n tabular-nums">
           <Digits value={days} pad={1} />

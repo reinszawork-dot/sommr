@@ -3254,15 +3254,26 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
   flex-direction: column;
   justify-content: flex-end;
 }
-.cdt-top::before {
-  content: '';
+.cdt-top > .cdt-scene {
   position: absolute;
   inset: 0;
-  background: url(/art/painted/scene-beach.webp) center 70% / cover;
+  z-index: 0 !important;
+  background: center 60% / cover no-repeat;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.cdt-scene.on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cdt-scene {
+    transition: none;
+  }
 }
 .cdt-top::after {
   content: '';
   position: absolute;
+  z-index: 0;
   inset: 0;
   background: linear-gradient(rgb(4 48 47 / 0.15), rgb(4 48 47 / 0.4) 45%, rgb(4 48 47 / 0.88));
 }
