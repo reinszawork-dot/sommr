@@ -62,6 +62,10 @@ export const CITIES: City[] = [
   { slug: 'dullstroom', name: 'Dullstroom', province: 'Mpumalanga', lat: -25.4167, lng: 30.1, coastal: false, events: false },
   { slug: 'graskop', name: 'Graskop', province: 'Mpumalanga', lat: -24.9333, lng: 30.85, coastal: false, events: false },
   { slug: 'hoedspruit', name: 'Hoedspruit', province: 'Limpopo', lat: -24.3553, lng: 30.958, coastal: false, events: false },
+  // Added 2026-12-16: Vaal and North West towns the owner asked to cover.
+  { slug: 'vereeniging', name: 'Vereeniging', province: 'Gauteng', lat: -26.6731, lng: 27.9261, coastal: false, events: false },
+  { slug: 'potchefstroom', name: 'Potchefstroom', province: 'North West', lat: -26.7145, lng: 27.097, coastal: false, events: false },
+  { slug: 'klerksdorp', name: 'Klerksdorp', province: 'North West', lat: -26.8521, lng: 26.6667, coastal: false, events: false },
 ];
 
 export const EVENT_CITIES = CITIES.filter((c) => c.events);
