@@ -1,5 +1,6 @@
 'use client';
 
+import { wheelSideways } from '@/lib/wheel-sideways';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Marker } from 'maplibre-gl';
@@ -388,7 +389,7 @@ export function PlannerMap({
 
       {picking ? (
         <div className="absolute inset-x-0 top-3 z-10">
-          <div className="scroller !gap-2 px-3 pb-2" role="group" aria-label="Show on the map">
+          <div className="scroller !gap-2 px-3 pb-2" role="group" aria-label="Show on the map" onWheel={wheelSideways}>
             <button
               type="button"
               onClick={() => {

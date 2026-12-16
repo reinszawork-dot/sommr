@@ -2,6 +2,7 @@ import { after } from 'next/server';
 import { apiError, apiRateLimit, apiUser, json, num, placeDto } from '@/server/api';
 import { nearbyPlaces, placesInBbox, savedPlaces } from '@/server/places/service';
 import { getCategories } from '@/server/services/categories';
+import { kindsForWords } from '@/lib/place-words';
 
 export const maxDuration = 60;
 
@@ -24,6 +25,12 @@ export async function GET(req: Request) {
   const cat = cats.find((c) => c.slug === kind);
   const q = (u.searchParams.get('q') ?? '').trim().slice(0, 80);
 
+  // "bar", "trails", "restaurant": every place of that kind nearby, not names containing the word.
+  const meant = q && !cat ? kindsForWords(q)?.filter((s) => cats.some((c) => c.slug === s)) : null;
+  if (meant?.length) {
+    const { places, error } = await nearbyPlaces({ lat, lng, categories: meant, userId: user.id, radiusKm: 15, limit: 24, sync: true, defer: after });
+    return json({ places: places.map(placeDto), error: error ?? null });
+  }
   if (q) {
     const d = 0.25;
     const rows = await placesInBbox({

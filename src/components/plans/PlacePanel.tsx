@@ -1,5 +1,6 @@
 'use client';
 
+import { wheelSideways } from '@/lib/wheel-sideways';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, Heart, PenLine, Search, Waypoints } from 'lucide-react';
 import { CategoryDot, type CategoryLite } from '@/components/common/CategoryGlyph';
@@ -142,9 +143,9 @@ export function PlacePanel({
 
       <div className="relative mx-4 mt-3">
         <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" aria-hidden="true" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search places by name" aria-label="Search places by name" maxLength={80} className="input !h-11 !rounded-full !pl-10" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a name, or a kind like bar or trail" aria-label="Search places by name or kind" maxLength={80} className="input !h-11 !rounded-full !pl-10" />
       </div>
-      <div className="scroller mt-2.5 shrink-0 !gap-2 px-4 pb-2" role="group" aria-label="Kind of place">
+      <div className="scroller mt-2.5 shrink-0 !gap-2 px-4 pb-2 lg:flex-wrap" role="group" aria-label="Kind of place" onWheel={wheelSideways}>
         <button type="button" className="chip" aria-pressed={saved} onClick={() => setSaved(!saved)}>
           <Heart size={14} aria-hidden="true" /> My saved
         </button>
