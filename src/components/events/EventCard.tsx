@@ -207,8 +207,8 @@ export function EventCard({ event, category, className = '', index }: { event: E
 }
 
 /** Row for the What's On list: a painted festival ticket (see PaintedTicket). */
-export function EventRowItem({ event, category, showDistance, index }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; index?: number }) {
-  return <PaintedTicket event={event} category={category} showDistance={showDistance} index={index} />;
+export function EventRowItem({ event, category, showDistance, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; index?: number; returnTo?: string }) {
+  return <PaintedTicket event={event} category={category} showDistance={showDistance} index={index} returnTo={returnTo} />;
 }
 
 export { DatePanel, toneFor, TicketArt, StubDate, Barcode };

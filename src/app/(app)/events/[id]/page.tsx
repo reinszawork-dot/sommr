@@ -55,8 +55,10 @@ const SOURCE_LABEL: Record<string, string> = {
   community: 'a Somer member, reviewed by our team',
 };
 
-export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
+export default async function EventPage({ params, searchParams }: PageProps<'/events/[id]'>) {
   const { id } = await params;
+  const { from } = await searchParams;
+  const backHref = typeof from === 'string' && from.startsWith('/whats-on?') ? from : '/whats-on';
   const user = await optionalUser();
   const e = await getEvent(id, user?.id ?? null);
   const visible = e && (['published', 'cancelled', 'archived'].includes(e.status) || user?.role === 'admin');
@@ -86,7 +88,7 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
       <header className="eposter bleed-top -mt-6 mb-10 lg:-mt-10" style={{ ['--pt-art' as string]: `url(${paint.scene})` }}>
         <span className="eposter-art" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
-          <Link href="/whats-on" transitionTypes={['nav-back']} className="group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+          <Link href={backHref} transitionTypes={['nav-back']} className="group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
             <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
           </Link>
           <div className="eposter-text">
@@ -104,6 +106,18 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
               {e.sold_out ? <span className="ticket-chip">Sold out</span> : null}
               {e.featured ? <span className="ticket-chip">Editor’s pick</span> : null}
             </div>
+            {!ended && e.status === 'published' ? (
+              <div className="mt-4 inline-block rounded-xl bg-cream px-3 py-2 text-ink">
+                <WhatsAppButton
+                  text={`${e.title}
+${eventDateLine(e)}${eventWhere(e) ? ` · ${eventWhere(e)}` : ''}
+${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
+                  url={absoluteUrl(`/events/${e.id}`)}
+                  eventId={e.id}
+                  className="btn w-full border-[1.5px] border-ink bg-[#25d366] font-bold text-ink hover:bg-[#1fc15c]"
+                />
+              </div>
+            ) : null}
           </div>
         </div>
       </header>
@@ -241,19 +255,6 @@ export default async function EventPage({ params }: PageProps<'/events/[id]'>) {
           </div>
           </div>
           <div className="space-y-4">
-            {!ended && e.status === 'published' ? (
-              <div className="rounded-[12px] border-2 border-ink bg-sea-soft p-4">
-                <p className="mb-3 text-sm font-medium text-ink-2">Going with friends? Send it to the group chat.</p>
-                <WhatsAppButton
-                  text={`${e.title}
-${eventDateLine(e)}${eventWhere(e) ? ` · ${eventWhere(e)}` : ''}
-Who’s keen?`}
-                  url={absoluteUrl(`/events/${e.id}`)}
-                  eventId={e.id}
-                  className="btn w-full border-[1.5px] border-ink bg-[#25d366] font-bold text-ink hover:bg-[#1fc15c]"
-                />
-              </div>
-            ) : null}
             <div className="flex flex-wrap items-center gap-2">
               {!(e.ticket_url && !ended && e.status === 'published') ? (
                 <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null, e.id)} label={e.title} size="sm" />

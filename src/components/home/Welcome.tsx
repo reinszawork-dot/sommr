@@ -31,7 +31,7 @@ export function Welcome() {
           <div className="phero-art absolute inset-x-0 bottom-0 -z-10 h-[62%] sm:h-full" aria-hidden="true">
             <Image src="/art/painted/hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-[22%_100%] sm:object-center" />
           </div>
-          <div className="relative mx-auto flex min-h-[min(100svh,860px)] max-w-[1320px] flex-col items-center px-4 pb-[58vh] pt-[calc(var(--top-h)+2rem)] text-center text-cream sm:min-h-[min(92vh,880px)] sm:justify-center sm:pb-16 sm:pt-[calc(var(--top-h)+1rem)]">
+          <div className="relative mx-auto flex min-h-[530px] max-w-[1320px] flex-col items-center px-4 pb-44 pt-[calc(var(--top-h)+2rem)] text-center text-cream sm:min-h-[min(72vh,680px)] sm:justify-center sm:pb-16 sm:pt-[calc(var(--top-h)+1rem)]">
             <h1 id="hero-title" className="relative">
               <span className="phero-word block" aria-label="Somer">
                 {'SOMER'.split('').map((ch, i) => (
@@ -46,12 +46,12 @@ export function Welcome() {
               South Africa’s summer, all in one place
             </p>
             <div className="hero-line mt-7 flex flex-wrap justify-center gap-3" style={{ animationDelay: '1400ms' }}>
-              <Link href="/register" className="group btn btn-lg btn-teal" data-magnetic="">
-                <span>Start your summer</span>
+              <Link href="/whats-on?when=weekend" className="group btn btn-lg btn-teal" data-magnetic="">
+                <span>Find weekend events</span>
                 <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-              <Link href="/whats-on" className="btn btn-lg btn-lemon" data-magnetic="0.2">
-                <span>See what’s on</span>
+              <Link href="/explore" className="btn btn-lg btn-lemon" data-magnetic="0.2">
+                <span>Explore places</span>
               </Link>
             </div>
           </div>
@@ -69,7 +69,7 @@ export function Welcome() {
         </section>
 
         {/* ── Real upcoming events, as painted tickets ── */}
-        <section aria-labelledby="coming-up" className="mx-auto max-w-[1240px] px-5 pb-10 pt-20 sm:px-8 lg:pt-24">
+        <section aria-labelledby="coming-up" className="mx-auto max-w-[1240px] px-5 pb-10 pt-9 sm:px-8 lg:pt-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="coming-up" className="poster-h2">
               <WordReveal trigger="scroll">Coming up</WordReveal>
@@ -80,7 +80,7 @@ export function Welcome() {
               <span>All events</span>
             </Link>
           </div>
-          <div className="mt-9">
+          <div className="mt-5">
             <Suspense fallback={<EventsSkeleton />}>
               <ComingUp />
             </Suspense>

@@ -14,7 +14,7 @@ import { distanceLabel } from '@/components/places/PlaceCard';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
-import { haversineKm } from '@/lib/cities';
+import { haversineKm, nearestCity } from '@/lib/cities';
 import type { PlaceDto } from '@/server/api';
 import { LocationSearch, type GeoResult } from './LocationSearch';
 import { addCategoryMarkers } from './markerImages';
@@ -491,13 +491,14 @@ export function ExploreMap({
     </div>
   );
 
+  const area = nearestCity(viewCenter.lat, viewCenter.lng);
   const status = zoomedOut
     ? 'Zoom in to discover more places'
     : loading
       ? 'Finding places…'
       : error
         ? error
-        : `${places.length} place${places.length === 1 ? '' : 's'}${events.length ? ` · ${events.length} event${events.length === 1 ? '' : 's'}` : ''} in view`;
+        : `${area.km <= 25 ? `Near ${area.city.name} · ` : ''}${places.length} place${places.length === 1 ? '' : 's'}${events.length ? ` · ${events.length} event${events.length === 1 ? '' : 's'}` : ''} in view`;
 
   const panelKey =
     selection?.kind === 'place' ? (detailLoading || !detail ? 'loading' : `place-${detail.id}`) : selectedEvent ? `event-${selectedEvent.id}` : 'list';

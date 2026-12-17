@@ -61,7 +61,7 @@ export function TicketDate({ event }: { event: EventRow }) {
  * tall capitals and the city in script, a tear line, and a stub with the date, price and a barcode.
  * It lays itself out from its own width (container query): wide in lists, stacked in narrow columns.
  */
-export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number }) {
+export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number; returnTo?: string }) {
   const kind = PAINTED[paintedKind(event, index)];
   const city = getCity(event.city_slug);
   const price = priceLabel(event);
@@ -76,7 +76,7 @@ export function PaintedTicket({ event, category, showDistance, headingLevel = 3,
           <div className="pt-text">
             {category ? <p className="pt-kicker">{category.label}</p> : null}
             <H className={`pt-title ${long ? 'pt-title-long' : ''}`}>
-              <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0 focus-visible:outline-none">
+              <Link href={returnTo ? `/events/${event.id}?${new URLSearchParams({ from: `${returnTo}#event-${event.id}` })}` : `/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0 focus-visible:outline-none">
                 {event.title}
               </Link>
             </H>

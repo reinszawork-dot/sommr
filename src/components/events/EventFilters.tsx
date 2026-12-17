@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { Segmented } from '@/components/ui/Segmented';
 import { List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
 import { CategoryIcon } from '@/components/ui/Icon';
@@ -51,6 +51,15 @@ export function EventFilters({
   useEffect(() => setOptimistic({}), [current.city, current.view]);
   const city = optimistic.city ?? current.city;
   const view = optimistic.view ?? current.view;
+  const cityRail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = cityRail.current?.querySelector('.wo-cities');
+    const selected = rail?.querySelector('[aria-pressed="true"]');
+    if (!rail || !selected) return;
+    const bounds = selected.getBoundingClientRect();
+    const frame = rail.getBoundingClientRect();
+    rail.scrollLeft += bounds.left - frame.left - (frame.width - bounds.width) / 2;
+  }, [city]);
 
   // Let the results area dim softly while new ones load (see .event-results in globals.css).
   useEffect(() => {
@@ -74,7 +83,7 @@ export function EventFilters({
 
   return (
     <div className="space-y-4">
-      <div className="wo-top flex flex-wrap items-center justify-between gap-3">
+      <div ref={cityRail} className="wo-top flex flex-wrap items-center justify-between gap-3">
         <Segmented
           id="city"
           label="City"
@@ -132,7 +141,9 @@ export function EventFilters({
         </label>
       </div>
 
-      <div className="scroller !gap-2" role="group" aria-label="Event type">
+      <details>
+        <summary className="cursor-pointer text-sm font-bold">More filters{active ? ' · active' : ''}</summary>
+      <div className="scroller mt-3 !gap-2" role="group" aria-label="Event type">
         {categories.map((c) => (
           <button key={c.slug} type="button" className="chip" aria-pressed={current.cats.includes(c.slug)} onClick={() => toggleCat(c.slug)}>
             <CategoryIcon name={c.icon} size={15} />
@@ -141,7 +152,7 @@ export function EventFilters({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <SlidersHorizontal size={16} className="text-ink-3" aria-hidden="true" />
         <label className="sr-only" htmlFor="ev-price">
           Price
@@ -164,11 +175,12 @@ export function EventFilters({
           ))}
         </select>
         {active ? (
-          <button type="button" className="btn btn-sm text-ink-3 hover:text-ink" onClick={() => set({ cat: null, price: null, near: null, day: null })}>
+          <button type="button" className="btn btn-sm text-ink-3 hover:text-ink" onClick={() => set({ cat: null, price: null, near: null })}>
             <X size={14} aria-hidden="true" /> Clear filters
           </button>
         ) : null}
       </div>
+      </details>
     </div>
   );
 }

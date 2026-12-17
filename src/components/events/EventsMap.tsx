@@ -18,7 +18,7 @@ export interface EventPinData {
 }
 
 /** All mappable events for the current filters; tap a pin for a summary. */
-export function EventsMap({ events, center }: { events: EventPinData[]; center: { lat: number; lng: number } }) {
+export function EventsMap({ events, center, returnTo }: { events: EventPinData[]; center: { lat: number; lng: number }; returnTo?: string }) {
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import('maplibre-gl').Map | null>(null);
   const [ready, setReady] = useState(false);
@@ -97,7 +97,7 @@ export function EventsMap({ events, center }: { events: EventPinData[]; center: 
           <p className="text-xs font-semibold text-sun-deep">{selected.when}</p>
           <p className="mt-1 pr-6 font-semibold leading-snug">{selected.title}</p>
           {selected.venue ? <p className="mt-0.5 text-sm text-ink-3">{selected.venue}</p> : null}
-          <Link href={`/events/${selected.id}`} className="btn btn-primary btn-sm mt-3 w-full">
+          <Link href={returnTo ? `/events/${selected.id}?${new URLSearchParams({ from: returnTo })}` : `/events/${selected.id}`} className="btn btn-primary btn-sm mt-3 w-full">
             View event
           </Link>
         </div>
