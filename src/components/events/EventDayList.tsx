@@ -35,7 +35,7 @@ export function EventDayList({ events, categories, showDistance = false, from = 
             </h2>
             <div className="space-y-7">
               {list.map((e, i) => (
-                <div key={e.id} id={returnTo ? `event-${e.id}` : undefined} className="scroll-mt-[calc(var(--top-h)+4rem)]" data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }}>
+                <div key={e.id} id={returnTo ? `event-${e.id}` : undefined} className="scroll-mt-[calc(var(--top-h)+4rem)]" data-reveal={returnTo ? undefined : ''} style={{ ['--i' as string]: Math.min(i, 5) }}>
                   <EventRowItem event={e} category={categoryLite(catMap.get(e.category_slug))} showDistance={showDistance} index={n++} returnTo={returnTo} />
                 </div>
               ))}

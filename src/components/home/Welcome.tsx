@@ -40,12 +40,12 @@ export function Welcome() {
                   </span>
                 ))}
               </span>
-              <span className="script hero-line phero-script block">make this summer count</span>
+              <span className="script phero-script block">make this summer count</span>
             </h1>
-            <p className="hero-line hand mt-3 max-w-[40rem] text-balance text-ink text-[0.95rem] uppercase tracking-[0.2em] sm:text-[1.3rem]" style={{ animationDelay: '1250ms' }}>
+            <p className="hand mt-3 max-w-[40rem] text-balance text-ink text-[0.95rem] uppercase tracking-[0.2em] sm:text-[1.3rem]">
               South Africa’s summer, all in one place
             </p>
-            <div className="hero-line mt-7 flex flex-wrap justify-center gap-3" style={{ animationDelay: '1400ms' }}>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/whats-on?when=weekend" className="group btn btn-lg btn-teal" data-magnetic="">
                 <span>Find weekend events</span>
                 <ArrowRight size={18} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function Welcome() {
               </Link>
             </div>
           </div>
-          <p className="hero-stamp phero-stamp hand" aria-label={season.phase === 'before' ? `${season.daysUntil} days to summer` : `Day ${season.day} of summer`}>
+          <p className="phero-stamp hand" aria-label={season.phase === 'before' ? `${season.daysUntil} days to summer` : `Day ${season.day} of summer`}>
             {season.phase === 'before' ? (
               <>
                 <b>{season.daysUntil}</b>days to summer
