@@ -44,13 +44,13 @@ function Deck({current, children,member,admin}: {current:number; children:React.
   const [direction,setDirection] = useState(1);
   const start = useRef<{x:number;y:number}|null>(null);
   const stage=useRef<HTMLDivElement>(null);
-  const [release,setRelease]=useState(0);
   const block = useRef(0);
   const [href,name,top,bottom,label,background,color] = slides[index];
   function move(d:number) {
     if(leaving || pending) return;
     if(!open) window.scrollTo({top:0,behavior:'instant'});
-    setRelease(Number.parseFloat(stage.current?.style.getPropertyValue('--pan') || '0'));
+    stage.current?.removeAttribute('data-panning');
+    stage.current?.style.removeProperty('--pan');
     setDirection(d);
     setIndex(i=>wrap(i+d));
     setOpen(true);
@@ -127,16 +127,21 @@ function Deck({current, children,member,admin}: {current:number; children:React.
         </svg>
       </div>}
       <div onPointerMove={e=>{
-        if(e.pointerType!=='mouse'||leaving)return;
+        if(e.pointerType!=='mouse'||leaving||start.current)return;
         const el=e.currentTarget, box=el.getBoundingClientRect();
         el.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*14+'px');
         el.style.setProperty('--my',Math.max(-5,Math.min(5,(e.clientY-box.top-box.height/2)*.04))+'px');
-      }} ref={stage} className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction,['--release' as string]:release+'px'}}>
-        <h1>{top} <span>{bottom}</span></h1>
+      }} ref={stage} className={styles.stage} onClick={enter} style={{['--dir' as string]:direction}}>
+        <h1 key={name}>{top} <span>{bottom}</span></h1>
         <div className={styles.track} aria-hidden="true">
-          {[-2,-1,0,1,2].map(n=><div key={n} style={{backgroundImage:'url(/summer-deck/'+themes[wrap(index+n)]+'-0.webp)'}}/>)}
+          {[-2,-1,0,1,2].map(offset=>{
+            const slide=wrap(index+offset);
+            return <div key={slide} data-depth={Math.abs(offset)} style={{['--offset' as string]:offset}}>
+              <div style={{backgroundImage:'url(/summer-deck/'+themes[slide]+'-0.webp)'}}/>
+            </div>;
+          })}
         </div>
-        <div className={styles.prop} style={{backgroundImage:'url(/summer-deck/'+themes[index]+'-prop.webp)'}}/>
+        <div key={href} className={styles.prop} style={{backgroundImage:'url(/summer-deck/'+themes[index]+'-prop.webp)'}}/>
       </div>
       <div className={styles.row}>
         <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>
@@ -146,7 +151,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     </section>}
     <div hidden={open} className={styles.content}>
       <div className={styles.tools}>
-        <button ref={returning} onClick={()=>{setRelease(0);setIndex(current);setOpen(true);window.scrollTo({top:0,behavior:'instant'})}}>← {slides[current][1]} cover</button>
+        <button ref={returning} onClick={()=>{setIndex(current);setOpen(true);window.scrollTo({top:0,behavior:'instant'})}}>← {slides[current][1]} cover</button>
         {admin && <Link href="/admin">Admin</Link>}
         <Link href={member?'/profile':'/login'}>{member?'Profile':'Sign in'}</Link>
         <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>
