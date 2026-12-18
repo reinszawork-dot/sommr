@@ -1,18 +1,27 @@
 .deck,.tools{touch-action:pan-y pinch-zoom}
 .content main:not(:has(:global(.maplibregl-map))){touch-action:pan-y pinch-zoom}
 .shell :global(.masthead),.shell :global(.bottom-bar){display:none}
-.deck{--w:min(76vw,64svh);--h:min(41vw,28svh);height:100svh;min-height:390px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;padding:3svh 5% 9svh;transition:background-color .55s,color .55s;user-select:none}
+.deck{--w:min(79vw,124svh);--h:min(49vw,32svh);height:100svh;min-height:390px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;padding:3svh 5% 9svh;transition:background-color .75s cubic-bezier(.45,0,.2,1),color .6s;user-select:none}
 .row{width:min(100%,840px);display:flex;align-items:center;justify-content:space-between;gap:6px}
 .row button,.return{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border:1px solid;border-radius:40px;font-weight:750;cursor:pointer}
 .row:first-child button:first-child{font:24px var(--font-knewave);border:none}
 .row:first-child button:last-child,.row button:nth-child(2),.return{padding:10px 17px;font-size:14px}
 .row:last-child button:not(:nth-child(2)){font-size:22px}
 .deck small{text-transform:uppercase;font-weight:800;letter-spacing:.14em}
-.stage{width:var(--w);height:var(--h);position:relative;margin-block:min(21vw,13svh)}
-.stage h1{position:absolute;inset:0;text-align:center;font: min(21vw,13svh)/1 var(--font-anton);text-transform:uppercase;letter-spacing:-.035em;transform:translateY(-104%);height:1em;animation:words .56s .09s both}
+.stage{width:var(--w);height:var(--h);position:relative;margin-block:min(22vw,14svh)}
+.stage h1{position:absolute;inset:0;text-align:center;font: min(22vw,14svh)/1 var(--font-anton);text-transform:uppercase;letter-spacing:-.035em;transform:translateY(-104%);height:1em;animation:words .56s .09s both}
 .stage span{display:block;margin-top:calc(var(--h) + .08em)}
-.track{position:absolute;inset:0;display:flex;gap:9%;left:-218%;width:100%;animation:roll .7s cubic-bezier(.22,.75,.16,1) both}
-.track div{flex:none;width:100%;background:center/cover}
+.track{position:absolute;inset:0}
+.track>div{
+  position:absolute;inset:0;
+  transform:translateX(calc(var(--offset)*92%)) scale(.76);
+  filter:blur(2px);opacity:.54;
+  transition:transform .75s cubic-bezier(.45,0,.2,1),filter .6s,opacity .6s
+}
+.track>[data-depth="0"]{transform:none;opacity:1;filter:none;z-index:1}
+.track>[data-depth="2"]{opacity:0;transform:translateX(calc(var(--offset)*92%)) scale(.58)}
+.track>div>div{height:100%;width:100%;background:center/cover}
+.prop{z-index:2}
 .prop{position:absolute;inset:-14% 0;margin:auto;background:center/contain no-repeat;filter:drop-shadow(0 8px 9px #26090030);animation:lift .62s .06s both}
 .return{margin:10px auto}
 .tools{height:60px;display:flex;gap:10px;align-items:center;padding:0 4%;max-width:1220px;margin:auto;font-size:14px;font-weight:700}
@@ -34,7 +43,6 @@
 @keyframes reveal{from{opacity:0;clip-path:inset(0 6% 0 6% round 32px)}to{opacity:1;clip-path:inset(0 round 0)}}
 .loading{position:absolute;inset:45% 0 auto;text-align:center;font-weight:800;animation:words .2s .42s both}
 @keyframes arrive{from{opacity:0;transform:translateY(28px)}}
-@keyframes roll{from{transform:translateX(calc(var(--dir)*109%))}}
 @keyframes words{from{opacity:0}}
 .tvStage{position:relative;height:min(58svh,600px);aspect-ratio:1051/1496;max-width:88vw;background:url('/summer-deck/3-0.webp') center/100% 100% no-repeat;border-radius:15px;overflow:hidden;animation:tvIn .55s both}
 .tvStage .track{display:none}
@@ -42,8 +50,7 @@
 .tvStage h1 span{display:block;color:#fff4df}
 .deck[data-leaving=true] .tvStage{animation:unfold .4s cubic-bezier(.6,.02,.4,1) forwards;transform-origin:50% 52%}
 @keyframes tvIn{from{opacity:0;transform:translateX(calc(var(--dir)*36px)) scale(.96)}}
-.stage h1{animation:headline .76s .06s cubic-bezier(.19,1,.22,1) both}
-.track{animation:roll .8s cubic-bezier(.53,.02,.17,1) both}
+.stage h1{animation:headline .67s .14s cubic-bezier(.19,1,.22,1) both}
 .prop{animation:objectSwing .665s .175s cubic-bezier(.22,.8,.13,1) both}
 @keyframes headline{from{opacity:0}to{opacity:1}}
 @keyframes objectSwing{from{opacity:0;transform:translate(calc(var(--dir)*40%),18%) scale(.86)}to{opacity:1;transform:none}}
@@ -52,11 +59,11 @@
 
 .stage{cursor:pointer}
 .track{pointer-events:none}
-.stage::before{content:"";position:absolute;inset:calc(-1 * min(21vw,13svh)) 0}
+.stage::before{content:"";position:absolute;inset:calc(-1 * min(22vw,14svh)) 0}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.stage h1,.prop,.track div:nth-child(3){position:relative;top:0;transition:top .55s ease,translate .38s ease,border-radius .5s ease}
+.stage h1,.prop,.track>div>div{position:relative;top:0;transition:top .55s ease,translate .38s ease,border-radius .5s ease}
 .stage h1,.prop{position:absolute}
-.stage:hover h1,.stage:hover .prop,.stage:hover .track div:nth-child(3){top:calc(-1 * min(1.5svh,14px) + var(--drift,0px))}
+.stage:hover h1,.stage:hover .prop,.stage:hover .track>[data-depth="0"]>div{top:calc(-1 * min(1.5svh,14px) + var(--drift,0px))}
 .prop{height:128%;top:0;bottom:auto;margin:0 auto;translate:0 -10.9375%}
 }
 
@@ -65,8 +72,14 @@
 .paint svg{position:absolute;top:calc(100% - 1px);width:100%;height:30svh}
 @keyframes pour{from{transform:translateY(-131%)}to{transform:translateY(0)}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .stage:hover h1,.stage:hover .track div:nth-child(3){translate:var(--mx,0px) var(--my,0px)}
-  .stage:hover .track div:nth-child(3){border-radius:6% 12% 6% 12% / 16% 12% 16% 12%}
+  .stage:hover h1,.stage:hover .track>[data-depth="0"]>div{translate:var(--mx,0px) var(--my,0px)}
+  .stage:hover .track>[data-depth="0"]>div{border-radius:6% 12% 6% 12% / 16% 12% 16% 12%}
   .stage:hover .prop{translate:calc(var(--mx,0px)*1.5) calc(-10.9375% + var(--my,0px)*1.5)}
 }
 @media(prefers-reduced-motion:reduce){.paint{display:none}}
+
+.track{translate:var(--pan,0px) 0;transition:translate .75s cubic-bezier(.45,0,.2,1)}
+.stage[data-panning] .track{transition:none}
+.stage[data-panning] .prop{opacity:.78;pointer-events:none}
+.stage h1{pointer-events:none}
+@media(min-aspect-ratio: 3/2){.deck{--w:64vw}}

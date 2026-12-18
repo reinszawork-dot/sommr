@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { CalendarDays } from 'lucide-react';
-import { EventCard } from '@/components/events/EventCard';
+import { rowWhen } from '@/components/events/EventCard';
+import { SaveButton } from '@/components/common/SaveButton';
+import { saveEventAction } from '@/server/actions/activity';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { SessionUser } from '@/server/auth';
 import { eventsForDashboard } from '@/server/events/service';
@@ -37,10 +39,17 @@ export async function EventsSection({ user }: { user: SessionUser }) {
     );
   }
   return (
-    <div className="scroller -mx-4 px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+    <div className="member-events">
       {events.map((e, i) => (
-        <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }} className="w-[78vw] max-w-[300px] sm:w-[280px]">
-          <EventCard event={e} category={categoryLite(categories.get(e.category_slug))} className="h-full" index={i} />
+        <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 5) }}>
+          <article className="home-event">
+            <Link href={`/events/${e.id}`}>
+              <small>{categoryLite(categories.get(e.category_slug))?.label} · {rowWhen(e)}</small>
+              <h3>{e.title}</h3>
+              {e.venue_name}
+            </Link>
+            <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null,e.id)} label={e.title} size="sm"/>
+          </article>
         </div>
       ))}
     </div>

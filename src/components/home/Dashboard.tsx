@@ -2,17 +2,15 @@ import { CoastalPicks } from './CoastalPicks';
 import Link from 'next/link';
 import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { Suspense } from 'react';
-import { ArrowUpRight, CalendarDays, Compass, Flame, Route, Sun, Sunset, Trophy } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Compass, Route, Sun, Sunset, Trophy } from 'lucide-react';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { inkOn } from '@/lib/colors';
 import { MOODS } from '@/lib/moods';
 import { Page, SectionHeader } from '@/components/shell/AppShell';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
-import { Palm } from '@/components/brand/Art';
-import { ProgressRing } from '@/components/ui/ProgressRing';
 import { sunTimes } from '@/lib/sun';
-import { EventDateBlock, rowWhen } from '@/components/events/EventCard';
+import { rowWhen } from '@/components/events/EventCard';
 import { dateKey, daysLeftInWeek, formatLongDate, formatTime } from '@/lib/time';
 import { listEvents } from '@/server/events/service';
 import type { SessionUser } from '@/server/auth';
@@ -58,8 +56,8 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
     <Page>
       <CoastalPicks />
       <section className="home-today">
-        <div>
-          <p className="page-enter w-fit rounded-full bg-white px-3 py-1 text-[0.9rem] font-bold text-ink">
+        <div className="forecast">
+          <p className="brief-label">
             {welcome ? `Welcome to Somer, ${firstName} · ` : ''}{weekday} · {loc.precise ? 'Near you' : loc.city.name}
           </p>
           <h2 className=" mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h2>
@@ -92,9 +90,9 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
             ) : null}
           </div>
         </div>
-        <div className="card p-4" data-reveal="">
+        <div className="local-agenda" data-reveal="">
             <div className="flex items-center justify-between gap-3 px-2">
-              <p className="eyebrow">{heroLabel}</p>
+              <p className="brief-label">{heroLabel}</p>
               <Link href="/whats-on" className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline-offset-4 hover:underline">
                 See all <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
@@ -103,15 +101,15 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
               <ul className="mt-2">
                 {heroEvents.map((e) => (
                   <li key={e.id}>
-                    <Link href={`/events/${e.id}`} className="flex items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-sand">
-                      <EventDateBlock event={e} size="sm" />
+                    <Link href={`/events/${e.id}`} className="agenda-line">
+
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-semibold">{e.title}</span>
-                        <span className="block truncate text-sm text-ink-3">
+                        <span className="block font-semibold">{e.title}</span>
+                        <span className="block text-sm text-ink-3">
                           <span className="text-ink">{rowWhen(e)}</span> · {e.venue_name ?? 'Venue to be confirmed'}
                         </span>
                       </span>
-                      {e.featured ? <span className="tag tag-sun shrink-0">Pick</span> : null}
+                      {e.featured ? <span className="brief-label">Pick</span> : null}
                     </Link>
                   </li>
                 ))}
@@ -124,7 +122,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
 
 
       {/* ── Challenge & your summer ── */}
-      <section className="stagger mt-10 grid gap-6 lg:grid-cols-[1.45fr_1fr]" style={{ ['--stagger' as string]: '110ms' }}>
+      <section className="home-activity stagger" style={{ ['--stagger' as string]: '110ms' }}>
         <div className="space-y-4" style={{ ['--i' as string]: 3 }}>
           {daily ? (
             <ChallengeCard c={toChallengeView(daily, categories)} />
@@ -134,50 +132,15 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
           {weekly ? <ChallengeCard c={toChallengeView(weekly, categories)} variant="compact" daysLeft={daysLeftInWeek(now)} /> : null}
         </div>
 
-        <aside className="card flex flex-col p-6" aria-label="Your summer so far" style={{ ['--i' as string]: 4 }}>
-          <div className="flex items-center justify-between">
-            <h2 className="display flex items-center gap-2 text-[1.9rem]">
-              Your summer <Palm className="inline-block h-9 w-9 align-middle" sway={false} />
-            </h2>
-            <Link href="/challenges" className="text-sm font-medium text-sea-ink hover:underline">
-              Badges
-            </Link>
-          </div>
-          <dl className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-[18px] bg-sea-soft px-4 py-3">
-              <dt className="eyebrow">Points</dt>
-              <dd className="display mt-1 text-4xl">
-                <Counter value={points} />
-              </dd>
-            </div>
-            <div className="rounded-[18px] bg-coral-soft px-4 py-3">
-              <dt className="eyebrow">Streak</dt>
-              <dd className="mt-1 flex items-baseline gap-1.5">
-                <span className="display text-4xl">
-                  <Counter value={streak.current} />
-                </span>
-                <span className="text-sm text-ink-3">day{streak.current === 1 ? '' : 's'}</span>
-                {streak.current >= 3 ? <Flame size={18} className="text-pink-deep" aria-label="On fire" /> : null}
-              </dd>
-            </div>
+        <aside className="season-summary" aria-label="Your summer so far">
+          <header><h2>My summer</h2><Link href="/challenges">Badges ↗</Link></header>
+          <dl>
+            <div><dt>Points</dt><dd><Counter value={points}/></dd></div>
+            <div><dt>Day streak</dt><dd><Counter value={streak.current}/></dd></div>
           </dl>
-          <div className="mt-6 flex items-center gap-4">
-            <ProgressRing value={progress.total ? progress.done / progress.total : 0} size={68} stroke={7} label={`${progress.done} of ${progress.total} bucket list items done`}>
-              <span className="text-sm font-semibold">
-                {progress.done}/{progress.total}
-              </span>
-            </ProgressRing>
-            <div>
-              <p className="font-semibold">Bucket list</p>
-              <p className="text-sm text-ink-3">
-                {progress.total === 0
-                  ? 'Start your summer bucket list.'
-                  : progress.done === progress.total
-                    ? 'All done — what’s next?'
-                    : `${progress.total - progress.done} still to do`}
-              </p>
-            </div>
-          </div>
+          <label>Bucket list <b>{progress.done} / {progress.total}</b>
+            <progress max={progress.total || 1} value={progress.done}/>
+          </label>
           <BucketPreview items={bucket.filter((b) => !b.completed_at).slice(0, 3).map((b) => ({ id: b.id, title: b.title }))} />
         </aside>
       </section>
@@ -185,14 +148,14 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
       {/* ── Quick navigation ── */}
       <nav aria-label="Quick links" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          { href: '/explore', label: 'Explore', text: 'Beaches, braai spots & more', icon: Compass, tint: 'bg-sea-soft text-sea-ink' },
-          { href: '/whats-on', label: 'What’s On?', text: `Events in ${loc.city.name}`, icon: CalendarDays, tint: 'bg-sun-soft text-sun-deep' },
-          { href: '/challenges', label: 'Challenges', text: 'Badges & history', icon: Trophy, tint: 'bg-coral-soft text-pink-deep' },
-          { href: '/my-summer', label: 'My Summer', text: 'Memories & bucket list', icon: Sun, tint: 'bg-pink-soft text-pink-deep' },
-        ].map(({ href, label, text, icon: Icon, tint }, i) => (
+          { href: '/explore', label: 'Explore', text: 'Beaches, braai spots & more', icon: Compass },
+          { href: '/whats-on', label: 'What’s On?', text: `Events in ${loc.city.name}`, icon: CalendarDays },
+          { href: '/challenges', label: 'Challenges', text: 'Badges & history', icon: Trophy },
+          { href: '/my-summer', label: 'My Summer', text: 'Memories & bucket list', icon: Sun },
+        ].map(({ href, label, text, icon: Icon }, i) => (
           <div key={href} data-reveal="" style={{ ['--i' as string]: i }}>
           <Link href={href} className="card card-hover group flex h-full items-center gap-3 p-4">
-            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${tint}`}>
+            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white`}>
               <Icon size={19} className="icon-wiggle" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
