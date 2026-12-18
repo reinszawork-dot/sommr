@@ -14,7 +14,7 @@ export function CoastalPicks() {
       <div>
         {ideas.map(([time, title, href], i) => (
           <Link key={title} href={href} style={{backgroundImage:'url(/summer-deck/0-'+(i+1)+'.webp)'}}>
-            <span><small>{time}</small><strong>{title} ↗</strong></span>
+            <span><small>{time}</small><strong>{title}</strong></span>
           </Link>
         ))}
       </div>

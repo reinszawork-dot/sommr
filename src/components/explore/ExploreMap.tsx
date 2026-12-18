@@ -678,7 +678,7 @@ export function ExploreMap({
         ) : null}
 
         {/* The key: every kind of place in view, its colour and icon. Tap one to show or hide it. */}
-        <div className="absolute right-3 top-[80px] z-10 flex flex-col items-end gap-2 lg:top-4">
+        <div className="absolute right-3 top-[72px] z-10 flex flex-col items-end gap-2 lg:top-4">
           <button
             type="button"
             className="h-10 rounded-full bg-paper px-4 text-sm font-bold shadow-sm transition-transform active:scale-95"

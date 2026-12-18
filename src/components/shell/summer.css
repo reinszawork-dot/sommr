@@ -131,6 +131,11 @@
 .map-options :is(summary,a,button){cursor:pointer}
 .map-options summary,.map-options>a,.map-options>button{display:flex;align-items:center;min-height:40px;padding:0 12px;background:#fffdf8;border-radius:24px;box-shadow:0 2px 8px #163f291c}
 .map-options summary{background:#163f29;color:white;max-width:42vw;overflow-wrap:anywhere}
+@media(max-width:540px){
+  .map-options summary{max-width:calc(100vw - 225px);font-size:12px;line-height:1.15;padding:4px 10px}
+  .map-options>a{font-size:12px;padding-inline:8px}
+  .map-options>button{padding-inline:9px}
+}
 .map-options-list{position:absolute;top:calc(100% + 6px);left:0;width:min(84vw,480px);max-height:42dvh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:18px;background:#fffdf8;box-shadow:0 8px 24px #163f2929}
 .outing{display:flex;gap:18px;align-items:center;background:#fffdf8;color:#474329;border-radius:20px;padding:18px;transition:background .2s}
 .outing:hover{background:#f0e5db}
