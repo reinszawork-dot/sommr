@@ -1,9 +1,8 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState, useTransition } from 'react';
-import { Segmented } from '@/components/ui/Segmented';
-import { List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
+import { useEffect, useState, useTransition } from 'react';
+import { CalendarDays, ChevronDown, MapPin, List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner } from '@/components/ui/Spinner';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
@@ -51,16 +50,6 @@ export function EventFilters({
   useEffect(() => setOptimistic({}), [current.city, current.view]);
   const city = optimistic.city ?? current.city;
   const view = optimistic.view ?? current.view;
-  const cityRail = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const rail = cityRail.current?.querySelector('.wo-cities');
-    const selected = rail?.querySelector('[aria-pressed="true"]');
-    if (!rail || !selected) return;
-    const bounds = selected.getBoundingClientRect();
-    const frame = rail.getBoundingClientRect();
-    rail.scrollLeft += bounds.left - frame.left - (frame.width - bounds.width) / 2;
-  }, [city]);
-
   // Let the results area dim softly while new ones load (see .event-results in globals.css).
   useEffect(() => {
     document.body.toggleAttribute('data-filtering', pending);
@@ -79,71 +68,54 @@ export function EventFilters({
     const cats = current.cats.includes(slug) ? current.cats.filter((c) => c !== slug) : [...current.cats, slug];
     set({ cat: cats.join(',') || null });
   };
-  const active = current.cats.length > 0 || current.price !== 'any' || current.near !== '' || current.day !== '';
-
+  const [expanded,setExpanded] = useState(false);
+  const count = current.cats.length + Number(current.price !== 'any') + Number(!!current.near) + Number(!!current.day);
+  const inMap = view === 'map';
+  const nextView = inMap ? 'list' : 'map';
   return (
-    <div className="space-y-4">
-      <div ref={cityRail} className="wo-top flex flex-wrap items-center justify-between gap-3">
-        <Segmented
-          id="city"
-          label="City"
-          className="wo-cities max-w-full overflow-x-auto"
-          value={city}
-          onChange={(v) => {
-            setOptimistic((o) => ({ ...o, city: v }));
-            set({ city: v, near: null });
-          }}
-          items={cities.map((c) => ({
-            value: c.slug,
-            label: (
-              <>
-                {c.name}
-                {c.count ? <span className="text-xs text-ink-3">{c.count}</span> : null}
-              </>
-            ),
-          }))}
-        />
-        <div className="flex items-center gap-2">
-          <span className={`transition-opacity duration-300 ${pending ? 'opacity-100' : 'opacity-0'}`} aria-hidden={!pending}>
-            <Spinner className="text-ink-3" />
-          </span>
-          <Segmented
-            id="view"
-            label="View"
-            value={view === 'map' ? 'map' : 'list'}
-            onChange={(v) => {
-              setOptimistic((o) => ({ ...o, view: v }));
-              set({ view: v === 'map' ? 'map' : null });
-            }}
-            items={[
-              { value: 'list', label: (<><List size={15} aria-hidden="true" /> List</>) },
-              { value: 'map', label: (<><MapIcon size={15} aria-hidden="true" /> Map</>) },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div className="scroller !gap-2" role="group" aria-label="When">
-        {WHEN.map((w) => (
-          <button key={w.value} type="button" className="chip" aria-pressed={!current.day && current.when === w.value} onClick={() => set({ when: w.value === 'week' ? null : w.value, day: null })}>
-            {w.label}
-          </button>
-        ))}
-        <label className={`chip relative cursor-pointer ${current.day ? '!border-sea-deep !bg-sea-deep !text-cream' : ''}`}>
-          <span className="sr-only">Pick a date</span>
-          <input
-            type="date"
-            value={current.day}
-            onChange={(e) => set({ day: e.target.value || null, when: null })}
-            className="w-[8.6rem] bg-transparent text-sm outline-none [color-scheme:light]"
-            aria-label="Pick a date"
-          />
+    <div className="lineup">
+      <header>
+        <h1>What’s on<span>?</span></h1>
+        {pending && <Spinner />}
+        <button type="button" onClick={() => {
+          setOptimistic(o => ({...o, view:nextView}));
+          set({view:inMap ? null : 'map'});
+        }}>
+          {inMap ? <List size={17}/> : <MapIcon size={17}/>}
+          {inMap ? 'List' : 'Map'}
+        </button>
+      </header>
+      <div className="lineup-controls">
+        <label>
+          <MapPin size={17}/>
+          <span>{cities.find(c=>c.slug===city)?.name ?? 'All of SA'}</span>
+          <ChevronDown size={16}/>
+          <select aria-label="City" value={city} onChange={e=>{
+            const value=e.target.value;
+            setOptimistic(o=>({...o,city:value}));
+            set({city:value,near:null});
+          }}>
+            {cities.map(c=><option key={c.slug} value={c.slug}>{c.name}{c.count ? ' ('+c.count+')' : ''}</option>)}
+          </select>
         </label>
+        <label>
+          <CalendarDays size={17}/>
+          <span>{current.day ? new Date(current.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : WHEN.find(w=>w.value===current.when)?.label ?? 'Next 7 days'}</span>
+          <ChevronDown size={16}/>
+          <select aria-label="When" value={current.day ? 'day' : current.when} onChange={e=>set({when:e.target.value==='week'?null:e.target.value,day:null})}>
+            {current.day && <option value="day">{current.day}</option>}
+            {WHEN.map(w=><option key={w.value} value={w.value}>{w.label}</option>)}
+          </select>
+        </label>
+        <button aria-label="Filters" aria-expanded={expanded} aria-controls="lineup-panel" onClick={()=>setExpanded(!expanded)}>
+          <SlidersHorizontal size={17}/><span>Filters</span>{count>0 && <b>{count}</b>}
+        </button>
       </div>
-
-      <details>
-        <summary className="cursor-pointer text-sm font-bold">More filters{active ? ' · active' : ''}</summary>
-      <div className="scroller mt-3 !gap-2" role="group" aria-label="Event type">
+      <div id="lineup-panel" hidden={!expanded}>
+      <label className="flex items-center gap-3 text-sm font-bold">Pick a date
+        <input className="rounded-lg border p-2" type="date" value={current.day} onChange={e=>set({day:e.target.value||null,when:null})}/>
+      </label>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Event type">
         {categories.map((c) => (
           <button key={c.slug} type="button" className="chip" aria-pressed={current.cats.includes(c.slug)} onClick={() => toggleCat(c.slug)}>
             <CategoryIcon name={c.icon} size={15} />
@@ -174,13 +146,13 @@ export function EventFilters({
             </option>
           ))}
         </select>
-        {active ? (
-          <button type="button" className="btn btn-sm text-ink-3 hover:text-ink" onClick={() => set({ cat: null, price: null, near: null })}>
+        {count > 0 ? (
+          <button type="button" className="btn btn-sm text-ink-3 hover:text-ink" onClick={() => set({ cat: null, price: null, near: null, day:null })}>
             <X size={14} aria-hidden="true" /> Clear filters
           </button>
         ) : null}
       </div>
-      </details>
+      </div>
     </div>
   );
 }

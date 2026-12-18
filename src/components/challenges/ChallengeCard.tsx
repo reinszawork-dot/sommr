@@ -56,6 +56,7 @@ export function ChallengeCard({ c, variant = 'hero', daysLeft }: { c: ChallengeV
 
   return (
     <article
+      data-activity={/basketball|hoops?/i.test(c.title) ? 'basketball' : /tennis|racket/i.test(c.title) ? 'tennis' : 'summer'}
       className={`relative overflow-hidden ${hero ? 'rounded-[18px] bg-sun-soft p-6 sm:p-8' : 'card p-5'}`}
       aria-labelledby={`ch-${c.id}`}
     >

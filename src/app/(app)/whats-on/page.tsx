@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendarDays, Plus, SearchX } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { EventFilters } from '@/components/events/EventFilters';
 import { EventDayList } from '@/components/events/EventDayList';
 import { eventWhen } from '@/components/events/EventCard';
@@ -78,13 +78,6 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
 
   return (
     <Page>
-      <PageHeader
-        eyebrow={`in ${cityName}`}
-        paint={{ name: 'whatson', color: '#04302f', scene: '/art/painted/somer-ticket-dispenser.webp' }}
-        title="What’s on"
-      >
-        Gigs, markets, festivals and summer parties — from ticketing partners and our team, updated daily.
-      </PageHeader>
 
       <EventFilters
         cities={[{ slug: 'all', name: 'All of SA', count: 0 }, ...EVENT_CITIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))]}
@@ -92,7 +85,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
         current={{ city, when: day ? '' : when, cats, price, near, view, day }}
       />
 
-      <div className="event-results mt-8">
+      <div className="event-results mt-5">
         {view === 'map' ? (
           <EventsMap
             returnTo={returnTo}

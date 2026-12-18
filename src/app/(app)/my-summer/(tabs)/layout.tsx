@@ -1,6 +1,9 @@
+import { Badge } from '@/components/challenges/Badge';
+import { ACHIEVEMENTS } from '@/lib/achievements';
+import { achievementStats, userAchievements } from '@/server/services/achievements';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { SummerTabs } from '@/components/summer/SummerTabs';
 import { KeyedTransition } from '@/components/motion/KeyedTransition';
 import { Counter } from '@/components/ui/Counter';
@@ -10,19 +13,17 @@ import { summerStats } from '@/server/services/memories';
 export default async function MySummerLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   if (!user) return <>{children}</>; // pages redirect to sign in
-  const stats = await summerStats(user.id);
+  const [stats, earned, progress] = await Promise.all([summerStats(user.id),userAchievements(user.id),achievementStats(user.id)]);
+  const highlights = [...ACHIEVEMENTS].sort((a,b)=>Number(earned.has(b.slug))-Number(earned.has(a.slug))).slice(0,3);
   return (
     <Page>
-      <PageHeader
-        paint={{ name: 'mysummer', color: 'var(--color-sea-deep)' }}
-        eyebrow="your summer, so far"
-        title="My Summer"
-        actions={
-          <Link href="/my-summer/new" className="btn btn-lemon">
-            <Plus size={18} aria-hidden="true" /> Add a memory
-          </Link>
-        }
-      />
+      <div className="day-intro">
+        <h1>My scrapbook</h1>
+        <Link href="/my-summer/new" className="btn btn-primary"><Plus size={18}/> Add a memory</Link>
+      </div>
+      <div className="film-roll" aria-hidden="true">{[1,2,3].map(i=><span key={i} style={{backgroundImage:'url(/summer-deck/5-'+i+'.webp)'}}/>)}</div>
+      <h2 className="mb-3 text-xl font-bold"><Link href="/challenges#badges-heading">My badges ↗</Link></h2>
+      <ul className="scrap-badges mb-6 grid grid-cols-3 gap-1">{highlights.map((a,i)=><Badge key={a.slug} a={a} earnedAt={earned.get(a.slug)} progress={progress[a.stat]} index={i}/>)}</ul>
       <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: 'Memories', value: stats.memories },

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus, Route } from 'lucide-react';
-import { PAINTED } from '@/components/events/painted';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { inkOn } from '@/lib/colors';
@@ -20,22 +19,23 @@ export default async function PlansPage() {
 
   return (
     <Page>
-      <PageHeader
-        paint={{ name: 'plans', color: '#f16650', ink: true }}
-        eyebrow="fill my day"
-        title="Day plans"
-        actions={
-          <Link href="/plans/new" className="btn btn-primary">
-            <Plus size={17} aria-hidden="true" /> New plan
+      <div className="day-intro">
+        <div><p className="eyebrow">Day plans</p><h1>Make a day of it</h1></div>
+        <Link href="/plans/new" className="btn btn-primary"><Plus size={17}/> New plan</Link>
+      </div>
+      <div className="day-route">
+        {['Coffee stop','Something sweet','Sunset chairs'].map((label,i)=>(
+          <Link key={label} href={['/moods/coffee-markets','/moods/beach-day','/moods/sundowners'][i]}>
+            <span style={{backgroundImage:'url(/summer-deck/2-'+(i+1)+'.webp)'}}/>
+            <div><small>{['Morning','Afternoon','Golden hour'][i]}</small><strong>{label}</strong></div>
+            <span aria-hidden="true">↗</span>
           </Link>
-        }
-      >
-        Coffee in the morning, a braai at lunch, a cold one later and a spot for the sunset. Put it on the map and send it to the group.
-      </PageHeader>
+        ))}
+      </div>
 
       <section aria-labelledby="ideas" className="mb-10">
         <h2 id="ideas" className="display text-2xl">
-          Start from an idea
+          More day ideas
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {MOODS.map((m) => (
@@ -55,15 +55,14 @@ export default async function PlansPage() {
           <ul className="mt-4 grid gap-6 md:grid-cols-2">
             {plans.map((p, i) => {
               const past = p.plan_date != null && p.plan_date < today;
-              const paint = Object.values(PAINTED)[i % Object.keys(PAINTED).length];
               const noon = p.plan_date ? new Date(saMidnight(p.plan_date).getTime() + 12 * 3_600_000) : null;
               const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-ZA', { ...o, timeZone: SA_TZ }).format(noon!);
               return (
                 <li key={p.id}>
                   <Link
                     href={`/plans/${p.id}`}
-                    className={`plan-ticket plan-ticket-link ${paint.ink === 'dark' ? 'plan-ticket-dark' : ''} ${past ? 'opacity-70' : ''}`}
-                    style={{ ['--pt-body' as string]: paint.body, ['--pt-art' as string]: `url(${paint.art})`, ['--pt-stub' as string]: paint.body === '#fbcd6b' ? 'var(--color-cream)' : 'var(--color-lemon)' } as React.CSSProperties}
+                    className={`plan-ticket plan-ticket-link plan-ticket-dark ${past ? 'opacity-70' : ''}`}
+                    style={{ '--pt-body':'#fff9f0','--pt-art':'url(/summer-deck/2-'+(i%3+1)+'.webp)','--pt-stub':'#ffb8b9' } as React.CSSProperties}
                   >
                     <span className="plan-stub">
                       {noon ? (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Flame, History, Trophy } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { Badge } from '@/components/challenges/Badge';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
@@ -32,12 +32,14 @@ export default async function ChallengesPage() {
 
   return (
     <Page>
-      <PageHeader paint={{ name: 'challenges', color: '#fdc42a', ink: true }} eyebrow="one small adventure a day" title="Challenges">
-        A new challenge every morning and a bigger one each week. Mostly free, always doable. Swap any that don’t suit you.
-      </PageHeader>
+      <header className="dares"><p className="eyebrow">Challenges</p><h1>Game on</h1>
+        <label>{earnedCount} of {ACHIEVEMENTS.length} badges earned
+          <progress value={earnedCount} max={ACHIEVEMENTS.length} />
+        </label>
+      </header>
 
 
-      <div className="stagger grid gap-4 lg:grid-cols-[1.4fr_1fr]" style={{ ['--stagger' as string]: '110ms' }}>
+      <div className="quests stagger grid gap-4 lg:grid-cols-[1.4fr_1fr]" style={{ ['--stagger' as string]: '110ms' }}>
         {daily ? <ChallengeCard c={toChallengeView(daily, categories)} /> : null}
         {weekly ? <ChallengeCard c={toChallengeView(weekly, categories)} variant="compact" daysLeft={daysLeftInWeek(now)} /> : null}
       </div>

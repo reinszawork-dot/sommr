@@ -62,7 +62,12 @@ export function TicketDate({ event }: { event: EventRow }) {
  * It lays itself out from its own width (container query): wide in lists, stacked in narrow columns.
  */
 export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number; returnTo?: string }) {
-  const kind = PAINTED[paintedKind(event, index)];
+  const print = (index ?? 0) % 3;
+  const kind = returnTo ? [
+    { ...PAINTED.disco, body:'#cd3028',stub:'#ffe476' },
+    { ...PAINTED.palm, body:'#fff1db',stub:'#ff929a' },
+    { ...PAINTED.protea, body:'#005331',stub:'#ff8869' },
+  ][print] : PAINTED[paintedKind(event, index)];
   const city = getCity(event.city_slug);
   const price = priceLabel(event);
   const time = isMultiDay(event) ? (event.all_day || event.time_tbc ? null : `From ${startTime(event)}`) : startTime(event);
@@ -70,7 +75,7 @@ export function PaintedTicket({ event, category, showDistance, headingLevel = 3,
   const long = event.title.length > 26;
   return (
     <article className="pt-wrap group">
-      <div className="pt" data-ink={kind.ink} style={{ ['--pt-body' as string]: kind.body, ['--pt-stub' as string]: kind.stub, ['--pt-art' as string]: `url(${kind.art})` }}>
+      <div className="pt" data-print={print} data-ink={kind.ink} style={{ ['--pt-body' as string]: kind.body, ['--pt-stub' as string]: kind.stub, ['--pt-art' as string]: `url(${kind.art})` }}>
         <div className="pt-body">
           <span className="pt-art" aria-hidden="true" />
           <div className="pt-text">
