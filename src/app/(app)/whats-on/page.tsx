@@ -79,7 +79,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
   return (
     <Page>
 
-      <EventFilters
+      <EventFilters today={dateKey()}
         cities={[{ slug: 'all', name: 'All of SA', count: 0 }, ...EVENT_CITIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))]}
         categories={categories.map((c) => categoryLite(c)!)}
         current={{ city, when: day ? '' : when, cats, price, near, view, day }}

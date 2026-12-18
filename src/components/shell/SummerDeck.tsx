@@ -9,12 +9,14 @@ import './summer.css';
 
 const slides = [
   ['/', 'Home', 'Dive', 'in', 'Find a plan', '#8ecfff', '#092f52'],
-  ['/explore', 'Explore', 'Go', 'explore', 'Explore the map', '#c7db81', '#163f29'],
-  ['/plans', 'Day plans', 'Day', 'plans', 'Build my day', '#fff0cf', '#b52340'],
   ['/whats-on', 'What’s on', 'What’s', 'on?', 'See the tickets', '#042f30', '#ff77ab'],
+  ['/plans', 'Day plans', 'Day', 'plans', 'Build my day', '#fff0cf', '#b52340'],
+  ['/explore', 'Explore', 'Go', 'explore', 'Explore the map', '#c7db81', '#163f29'],
   ['/challenges', 'Challenges', 'Game', 'on', 'Take a challenge', '#ff854a', '#58192b'],
   ['/my-summer', 'My summer', 'My', 'summer', 'Open my album', '#ff80ae', '#491635'],
 ];
+// Artwork and page themes retain their original asset numbers.
+const themes = [0,3,2,1,4,5];
 const wrap = (n: number) => (n + slides.length) % slides.length;
 
 export function SummerDeck({children, member=false, admin=false}: {children: React.ReactNode; member?:boolean; admin?:boolean}) {
@@ -74,7 +76,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     window.addEventListener('keydown',keys);
     return ()=>window.removeEventListener('keydown',keys);
   },[open,current,leaving,pending]);
-  return <div className={styles.shell} data-season={current}
+  return <div className={styles.shell} data-season={themes[current]}
     onPointerDown={e=>{
       start.current=null;
       block.current=0;
@@ -108,12 +110,22 @@ function Deck({current, children,member,admin}: {current:number; children:React.
       <button onClick={enter}>{name} ↓</button></div>
       <small aria-live="polite">{name} · 0{index+1} / 06</small>
       {leaving && <span className={styles.loading} role="status">Opening {name}…</span>}
-      <div className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction}}>
+      {leaving && <div className={styles.paint} aria-hidden="true">
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0 0H100V19Q93 30 88 14T76 12C73 19 74 28 67 28S61 6 54 6 49 18 43 18 38 9 33 9 29 25 22 25 17 4 11 4 6 20 0 18Z"/>
+        </svg>
+      </div>}
+      <div onPointerMove={e=>{
+        if(e.pointerType!=='mouse'||leaving)return;
+        const el=e.currentTarget, box=el.getBoundingClientRect();
+        el.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*14+'px');
+        el.style.setProperty('--my',Math.max(-5,Math.min(5,(e.clientY-box.top-box.height/2)*.04))+'px');
+      }} className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction}}>
         <h1>{top} <span>{bottom}</span></h1>
         <div className={styles.track} aria-hidden="true">
-          {[-2,-1,0,1,2].map(n=><div key={n} style={{backgroundImage:'url(/summer-deck/'+wrap(index+n)+'-0.webp)'}}/>)}
+          {[-2,-1,0,1,2].map(n=><div key={n} style={{backgroundImage:'url(/summer-deck/'+themes[wrap(index+n)]+'-0.webp)'}}/>)}
         </div>
-        <div className={styles.prop} style={{backgroundImage:'url(/summer-deck/'+index+'-prop.webp)'}}/>
+        <div className={styles.prop} style={{backgroundImage:'url(/summer-deck/'+themes[index]+'-prop.webp)'}}/>
       </div>
       <div className={styles.row}>
         <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>

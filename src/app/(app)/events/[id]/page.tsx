@@ -14,7 +14,7 @@ import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
 import { Barcode, DatePanel, StubDate, startTime } from '@/components/events/EventCard';
-import { PAINTED, paintedKind } from '@/components/events/PaintedTicket';
+import { nightArt } from '@/components/events/PaintedTicket';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
@@ -74,30 +74,28 @@ export default async function EventPage({ params, searchParams }: PageProps<'/ev
   const photos = [e.image_url, ...e.gallery].filter((p): p is string => !!p);
   const linkLabel = !ticketLink ? 'Event info' : e.is_free ? 'Event details' : 'Get tickets';
   const photoHost = (() => { try { return new URL(e.image_url ?? '').hostname.replace(/^www\./, ''); } catch { return null; } })();
-  const paint = PAINTED[paintedKind(e)];
-  // Paper is the page colour, so a paper ticket gets a turquoise poster instead.
   const location = [e.venue_name, e.address && e.address !== e.venue_name ? e.address : null, !e.address ? city?.name : null].filter(Boolean).join(', ');
 
   return (
     <Page>
+      <div className="night-detail">
       {e.status === 'published' || e.status === 'cancelled' ? (
         // schema.org Event, so Google can show this in its event listings.
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
       ) : null}
-      {/* The poster: a painted scene for the kind of event, edge to edge under the menu, the name in tall capitals. */}
-      <header className="eposter bleed-top -mt-6 mb-10 lg:-mt-10" style={{ ['--pt-art' as string]: `url(${paint.scene})` }}>
-        <span className="eposter-art" aria-hidden="true" />
+      <header className="night-poster">
+        <span aria-hidden="true" style={{backgroundImage:`url(${nightArt(e)})`}} />
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
-          <Link href={backHref} transitionTypes={['nav-back']} className="group hand inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+          <Link href={backHref} transitionTypes={['nav-back']} className="group inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
             <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
           </Link>
-          <div className="eposter-text">
-            {cat ? <p className="eposter-tag">{cat.label}</p> : null}
-            <h1 className={`eposter-title ${e.title.length > 30 ? 'eposter-title-long' : ''}`}>
+          <div className="night-text">
+            {cat ? <p className="night-tag">{cat.label}</p> : null}
+            <h1 className={`night-title ${e.title.length > 30 ? 'night-title-long' : ''}`}>
               <WordReveal delay={120}>{e.title}</WordReveal>
             </h1>
-            {city ? <p className="script eposter-city">{city.name}</p> : null}
-            <p className="hand page-enter mt-5 text-[1.1rem] uppercase leading-snug tracking-[0.08em] sm:text-[1.25rem]" style={{ animationDelay: '260ms' }}>
+            {city ? <p className="night-city">{city.name}</p> : null}
+            <p className="page-enter mt-5 text-[1.1rem] uppercase leading-snug tracking-[0.08em] sm:text-[1.25rem]" style={{ animationDelay: '260ms' }}>
               {eventDateLine(e)}
               {e.venue_name ? <span className="block">{e.venue_name}</span> : null}
             </p>
@@ -307,6 +305,7 @@ ${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
             ) : null}
           </p>
         </aside>
+      </div>
       </div>
     </Page>
   );

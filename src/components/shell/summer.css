@@ -2,7 +2,7 @@
 [data-season="1"]{--wash:#e6efc9;--accent:#163f29;--color-cream:#f3f8dc;--color-pink-deep:#175631;--color-sea-soft:#d2e5a8}
 [data-season="2"]{--wash:#fff1d9;--accent:#aa203c;--color-sea-ink:#942138;--color-lemon:#ffb5ad}
 [data-season="3"]{--wash:#042f30;--accent:#ff79ac;background:radial-gradient(ellipse at top,#09595c,transparent 42rem),#042f30}
-[data-season="4"]{--wash:#ffac71;--accent:#58192b;--color-sun-soft:#ffe4c3;--color-sun:#df5627}
+[data-season="4"]{--wash:#faf3e9;--accent:#58192b;--color-sun-soft:#ffe4c3;--color-sun:#df5627}
 [data-season="5"]{--wash:#ffbcda;--accent:#491635;--color-sea-ink:#731e4d;--color-sun:#b72263}
 [data-season] main{padding-top:14px}
 [data-season] main h1,.trail-heading strong{font:clamp(2.8rem,7vw,5.6rem)/1.06 var(--font-anton);text-transform:uppercase;letter-spacing:-.03em}
@@ -27,7 +27,7 @@
 .day-route a{display:flex;gap:16px;align-items:center;background:#fffaf0;padding:10px;border-radius:5px;box-shadow:0 4px #91213718}
 .day-route a>span:first-child{width:29%;height:clamp(95px,14vh,156px);background:center/cover}
 .day-route a>span:last-child{margin-left:auto;font-size:24px}
-.day-route strong{font-family:Georgia,serif;font-style:italic}
+.day-route strong{font-family:var(--font-schibsted);letter-spacing:-.04em}
 [data-season="2"] .mood-chip{background:#ffe0d7;color:#971c37;border:1px solid #ad284745;box-shadow:none}
 [data-season="2"] .plan-face{color:#842039}
 .lineup{margin:10px 0 24px}
@@ -56,17 +56,15 @@
   .lineup header{margin-bottom:16px}
 }
 [data-season="3"] .day-rule .text-ink-3{color:#ffb9d4}
-[data-season="3"] .pt-wrap{width:95%;margin-inline:0 auto}
+[data-season="3"] .pt-wrap{width:100%;margin-inline:auto}
 [data-season="3"] .space-y-7>div:nth-child(even) .pt-wrap{margin-inline:auto 0}
 [data-season="3"] .pt{display:grid;grid-template-columns:minmax(0,1fr) 23%;filter:drop-shadow(0 9px 7px #001a1950);--color-cream:#fff7df}
-[data-season="3"] .pt-body{border-radius:8px 0 0 8px;padding:24px 36px 24px 30%;display:flex;align-items:center;min-height:clamp(155px,22vw,260px)}
+[data-season="3"] .pt-body{border-radius:8px 0 0 8px;padding:24px 48px 24px 34%;display:flex;align-items:center;min-height:clamp(155px,22vw,260px)}
 [data-season="3"] .pt{mask:radial-gradient(circle 10px at 77% 0,transparent 98%,black) top/100% 51% no-repeat,radial-gradient(circle 10px at 77% 100%,transparent 98%,black) bottom/100% 51% no-repeat}
 [data-season="3"] .pt-stub{width:auto;height:auto}
 [data-season="3"] .pt-stub::before{display:none}
 [data-season="3"] .pt-date small{font-size:clamp(11px,2vw,20px)}
-[data-season="3"] .pt-art{inset:0 auto 0 0;width:31%;height:100%;background:url(/summer-deck/lineup.webp) 9.4% 29.7%/422% 577% no-repeat;mask:linear-gradient(90deg,black 75%,transparent)}
-[data-season="3"] .pt[data-print="1"] .pt-art{background-position:19.2% 52.35%}
-[data-season="3"] .pt[data-print="2"] .pt-art{background-position:4.3% 75.2%}
+[data-season="3"] .pt-art{inset:0 auto 0 0;width:31%;height:100%;background:#064446 var(--pt-art) center/contain no-repeat;mask:none}
 [data-season="3"] .pt-title{font:clamp(22px,4.2vw,64px)/1.04 var(--font-anton);text-transform:uppercase;overflow-wrap:anywhere;text-shadow:none}
 [data-season="3"] .pt-title-long{font-size:clamp(19px,3.1vw,49px)}
 [data-season="3"] .pt-text{min-width:0}
@@ -79,7 +77,7 @@
 [data-season="3"] .pt-barcode{display:block;width:78%;height:20px}
 .dares{background:linear-gradient(90deg,#541527ec,transparent),url(/summer-deck/4-1.webp) center/cover}
 .dares progress{display:block;accent-color:#ff854a;margin-top:10px;width:min(310px,100%)}
-.quests article{border:2px solid var(--accent);border-radius:24px;box-shadow:4px 4px var(--accent);color:var(--accent);background:#ffe6c9}
+.quests article{border:2px solid var(--accent);border-radius:24px;box-shadow:4px 4px var(--accent);color:var(--accent);background:#fffdf8}
 .quests article:before{content:"";display:block;height:112px;margin:-12px -12px 16px;border-radius:14px;background:center 50%/cover url(/summer-deck/4-3.webp)}
 .quests article[data-activity="basketball"]:before{background-image:url(/summer-deck/4-2.webp)}
 .quests article[data-activity="tennis"]:before{background-image:url(/summer-deck/4-0.webp)}
@@ -89,7 +87,7 @@
 [data-season="3"] main>p.text-ink-3,[data-season="3"] main>nav[aria-label="This weekend by city"]{color:#ffecdc}
 [data-season="3"] main>nav[aria-label="This weekend by city"] a{color:#ff99bc}
 [data-season="3"] main>.bg-lemon{background:#ff9bbe}
-[data-season="4"] dl>div{background:#ffe0ba}
+[data-season="4"] dl>div{background:#f3ded6}
 .film-roll{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 6px;background:#451535;gap:6px;margin-bottom:24px}
 .film-roll span{height:clamp(120px,19vw,215px);background:center/cover}
 .scrap-badges li{min-width:0}
@@ -103,7 +101,7 @@
 .coastal>div span{padding:60px 12px 14px}
 .coastal nav a{padding:10px;font-size:12px}
 [data-season="3"] .pt-wrap{width:100%}
-[data-season="3"] .pt-body{padding:40px 8px 13px 25%}
+[data-season="3"] .pt-body{padding:44px 8px 13px 29%}
 [data-season="3"] .pt-art{width:26%}
 [data-season="3"] .pt-save{top:4px;right:4px}
 [data-season="3"] .pt-category{display:none}
@@ -115,3 +113,55 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 [data-leaving=false] > div:has(> h1):hover{animation:somerHover 3s ease-in-out infinite}
 }
+
+/* Page type stays independent of the animated covers. */
+[data-season]:is([data-season="0"],[data-season="2"],[data-season="4"]) main :is(h1,h2,h3,.display,.hand,.eyebrow,.sticker,.btn,.poster-h2,.mark),.night-detail :is(h1,h2,h3,.hand,.display,.btn,.script){
+  font-family:var(--font-schibsted),sans-serif;font-weight:750;letter-spacing:-.035em;text-transform:none;line-height:1.12
+}
+[data-season="0"] main .coastal h1{font-size:clamp(2.25rem,6vw,5.4rem);letter-spacing:-.065em}
+.coastal p{max-width:48ch;font-size:clamp(1rem,1.6vw,1.25rem)}
+.home-today{display:grid;gap:20px;align-items:center}
+.home-today>div{min-width:0}
+.home-today h2{font-size:clamp(2rem,4vw,3.5rem)}
+.home-event{display:flex;justify-content:space-between;align-items:center;background:#ffffffb0;padding:20px;border-radius:20px;gap:10px}
+.home-event a{flex:1;overflow-wrap:anywhere}
+.home-event h3{font-size:1.35rem;margin:6px 0}
+@media(min-width:850px){.home-today{grid-template-columns:1fr 1.2fr}.coastal{display:grid;grid-template-columns:1fr 1.2fr;gap:0 32px}.coastal h1{align-self:end}.coastal>div{grid-column:2;grid-row:1/3}}
+.map-options{display:flex;align-items:center;gap:6px;position:relative;z-index:12;font-size:13px;font-weight:700;width:fit-content}
+.map-options :is(summary,a,button){cursor:pointer}
+.map-options summary,.map-options>a,.map-options>button{display:flex;align-items:center;min-height:40px;padding:0 12px;background:#fffdf8;border-radius:24px;box-shadow:0 2px 8px #163f291c}
+.map-options summary{background:#163f29;color:white;max-width:42vw;overflow-wrap:anywhere}
+.map-options-list{position:absolute;top:calc(100% + 6px);left:0;width:min(84vw,480px);max-height:42dvh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:18px;background:#fffdf8;box-shadow:0 8px 24px #163f2929}
+.outing{display:flex;gap:18px;align-items:center;background:#fffdf8;color:#474329;border-radius:20px;padding:18px;transition:background .2s}
+.outing:hover{background:#f0e5db}
+.outing-date{flex:none;display:grid;text-align:center;background:#ffd5d3;padding:14px 8px;border-radius:14px;color:#942138;min-width:78px}
+.outing-info{display:grid;gap:4px;overflow-wrap:anywhere}
+.outing-name{font-weight:750;font-size:1.2rem;line-height:1.2;letter-spacing:-.03em}
+.outing-stops{font-size:.9rem}
+.outing-past{background:#f0e5db}
+.outing-past .outing-date{background:#fff9ed;color:#474329}
+.week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,12px);margin:15px 0}
+.week-strip button{display:grid;gap:3px;border:1px solid #fff4df40;border-radius:14px;color:#fff4df;padding:10px 0;font-weight:600;font-size:clamp(10px,2.8vw,14px)}
+.week-strip strong{font-size:1.35rem}
+.week-strip button:hover{background:#ffffff15}
+.week-strip button[aria-pressed=true]{background:#ff81ac;color:#04302f}
+[data-season="3"] .pt :is(.pt-title,.pt-city,.pt-venue,.pt-kicker,.pt-time,.pt-price,.pt-date,.pt-date small){font-family:var(--font-schibsted);text-transform:none;color:#04302f;transform:none;text-shadow:none;font-weight:700;letter-spacing:0}
+[data-season="3"] .pt .pt-title{font-size:clamp(17px,3vw,42px);line-height:1.1;letter-spacing:-.045em;margin:8px 0}
+[data-season="3"] .pt .pt-city{font-size:clamp(13px,1.7vw,20px);line-height:1.2}
+[data-season="3"] .pt .pt-date{font-size:clamp(14px,2.2vw,30px)}
+[data-season="3"] .pt .pt-date small{display:block}
+.night-poster{background:#04302f;color:#fff4df;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:32% 1fr;margin-bottom:28px}
+.night-poster>span{background:#064446 center/contain no-repeat}
+.night-poster>div{padding:clamp(20px,4vw,48px);min-width:0}
+.night-tag,.night-city{color:#ff8db8;font-weight:700;margin-top:22px}
+.night-detail .night-title{font-size:clamp(2rem,4vw,4rem);margin-top:10px;overflow-wrap:anywhere;letter-spacing:-.055em}
+.night-title *{white-space:normal}
+.night-poster .ticket-chip{background:#ff8db8;color:#04302f}
+@media(max-width:650px){.night-poster{grid-template-columns:1fr}.night-poster>span{height:150px}}
+[data-season="4"] .quests article{border:1px solid #58192b26;box-shadow:none;background:#fffdf8}
+[data-season="4"] .quests article:before{height:74px;filter:saturate(.52)}
+[data-season="4"] .dares{background-image:linear-gradient(90deg,#451729fa,#45172955),url(/summer-deck/4-1.webp)}
+.dares progress{appearance:none;background:#ffffff50;height:8px;border-radius:20px;overflow:hidden}
+.dares progress::-webkit-progress-bar{background:transparent}
+.dares progress::-webkit-progress-value{background:#ff965d}
+.dares progress::-moz-progress-bar{background:#ff965d}

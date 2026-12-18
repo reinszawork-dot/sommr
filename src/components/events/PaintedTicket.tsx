@@ -61,13 +61,17 @@ export function TicketDate({ event }: { event: EventRow }) {
  * tall capitals and the city in script, a tear line, and a stub with the date, price and a barcode.
  * It lays itself out from its own width (container query): wide in lists, stacked in narrow columns.
  */
+export function nightArt(e: Pick<EventRow,'id'>) {
+  const variant = [...e.id].reduce((n,ch)=>n+ch.charCodeAt(0),0)%3;
+  return '/summer-deck/night-'+variant+'.svg';
+}
+
 export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number; returnTo?: string }) {
   const print = (index ?? 0) % 3;
-  const kind = returnTo ? [
-    { ...PAINTED.disco, body:'#cd3028',stub:'#ffe476' },
-    { ...PAINTED.palm, body:'#fff1db',stub:'#ff929a' },
-    { ...PAINTED.protea, body:'#005331',stub:'#ff8869' },
-  ][print] : PAINTED[paintedKind(event, index)];
+  const kind = returnTo ? {
+    art: nightArt(event), body:['#fff4df','#ffc4da','#bcebdd'][print],
+    stub:['#ff78aa','#fff4df','#ff98bf'][print], ink:'dark'
+  } : PAINTED[paintedKind(event, index)];
   const city = getCity(event.city_slug);
   const price = priceLabel(event);
   const time = isMultiDay(event) ? (event.all_day || event.time_tbc ? null : `From ${startTime(event)}`) : startTime(event);
