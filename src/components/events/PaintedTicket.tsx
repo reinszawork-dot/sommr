@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { SaveButton } from '@/components/common/SaveButton';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
@@ -56,27 +57,41 @@ export function TicketDate({ event }: { event: EventRow }) {
   );
 }
 
-/**
- * An event as a painted festival ticket: the painting fades into a coloured body with the name in
- * tall capitals and the city in script, a tear line, and a stub with the date, price and a barcode.
- * It lays itself out from its own width (container query): wide in lists, stacked in narrow columns.
- */
-export function nightArt(e: Pick<EventRow,'id'>) {
-  const variant = [...e.id].reduce((n,ch)=>n+ch.charCodeAt(0),0)%3;
-  return '/summer-deck/night-'+variant+'.svg';
+/** Use only organiser imagery. The print pattern remains visible without a photo. */
+export function NightPhoto({event}: {event: Pick<EventRow,'image_url'|'gallery'>}) {
+  const src = [event.image_url,...(event.gallery ?? [])].find(url=>url?.startsWith('https://'));
+  return <span aria-hidden="true" className="show-photo">
+    {src && <Image fill sizes="(max-width: 700px) 90vw, 940px" src={src} alt=""/>}
+  </span>;
 }
 
 export function PaintedTicket({ event, category, showDistance, headingLevel = 3, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; headingLevel?: 2 | 3; index?: number; returnTo?: string }) {
   const print = (index ?? 0) % 3;
-  const kind = returnTo ? {
-    art: nightArt(event), body:['#fff4df','#ffc4da','#bcebdd'][print],
-    stub:['#ff78aa','#fff4df','#ff98bf'][print], ink:'dark'
-  } : PAINTED[paintedKind(event, index)];
+  const kind = PAINTED[paintedKind(event, index)];
   const city = getCity(event.city_slug);
   const price = priceLabel(event);
   const time = isMultiDay(event) ? (event.all_day || event.time_tbc ? null : `From ${startTime(event)}`) : startTime(event);
   const H = headingLevel === 2 ? 'h2' : 'h3';
   const long = event.title.length > 26;
+  if (returnTo) return (
+    <article className="show-pass">
+      <Link href={`/events/${event.id}?${new URLSearchParams({from: `${returnTo}#event-${event.id}`})}`} transitionTypes={['nav-forward']}>
+        <div className="show-front">
+          <NightPhoto event={event}/>
+          <small>{category?.label ?? 'Somer'} · {city?.name ?? 'South Africa'}{event.featured && ' / Editor’s pick'}</small>
+          <H>{event.title}</H>
+          <span>{event.venue_name || 'Venue to be confirmed'}{showDistance && event.distance_km != null && ' · '+(event.distance_km < 1 ? '<1' : Math.round(event.distance_km))+' km'}</span>
+        </div>
+        <div className="show-stub">
+          <TicketDate event={event}/>
+          {time && <span>{time}</span>}
+          {price && <strong>{price}</strong>}
+          <span className="barcode" aria-hidden="true"/>
+        </div>
+      </Link>
+      <div className="show-save"><SaveButton saved={event.saved} onToggle={saveEventAction.bind(null,event.id)} label={event.title} size="sm"/></div>
+    </article>
+  );
   return (
     <article className="pt-wrap group">
       <div className="pt" data-print={print} data-ink={kind.ink} style={{ ['--pt-body' as string]: kind.body, ['--pt-stub' as string]: kind.stub, ['--pt-art' as string]: `url(${kind.art})` }}>
@@ -85,7 +100,7 @@ export function PaintedTicket({ event, category, showDistance, headingLevel = 3,
           <div className="pt-text">
             {category ? <p className="pt-kicker">{category.label}</p> : null}
             <H className={`pt-title ${long ? 'pt-title-long' : ''}`}>
-              <Link href={returnTo ? `/events/${event.id}?${new URLSearchParams({ from: `${returnTo}#event-${event.id}` })}` : `/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0 focus-visible:outline-none">
+              <Link href={`/events/${event.id}`} transitionTypes={['nav-forward']} className="after:absolute after:inset-0 focus-visible:outline-none">
                 {event.title}
               </Link>
             </H>

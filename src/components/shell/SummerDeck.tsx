@@ -21,7 +21,7 @@ const wrap = (n: number) => (n + slides.length) % slides.length;
 
 export function SummerDeck({children, member=false, admin=false}: {children: React.ReactNode; member?:boolean; admin?:boolean}) {
   const path = usePathname();
-  const current = slides.findIndex(s => s[0] === path || (s[0]==='/my-summer' && ['/my-summer/saved','/my-summer/bucket-list'].includes(path)));
+  const current = slides.findIndex(s => s[0] === path || (s[0]==='/whats-on' && path.startsWith('/events/')) || (s[0]==='/my-summer' && ['/my-summer/saved','/my-summer/bucket-list'].includes(path)));
   if (current < 0) return children;
   return <Deck key={current} current={current} member={member} admin={admin}>{children}</Deck>;
 }
@@ -43,11 +43,14 @@ function Deck({current, children,member,admin}: {current:number; children:React.
   const [index,setIndex] = useState(current);
   const [direction,setDirection] = useState(1);
   const start = useRef<{x:number;y:number}|null>(null);
+  const stage=useRef<HTMLDivElement>(null);
+  const [release,setRelease]=useState(0);
   const block = useRef(0);
   const [href,name,top,bottom,label,background,color] = slides[index];
   function move(d:number) {
     if(leaving || pending) return;
     if(!open) window.scrollTo({top:0,behavior:'instant'});
+    setRelease(Number.parseFloat(stage.current?.style.getPropertyValue('--pan') || '0'));
     setDirection(d);
     setIndex(i=>wrap(i+d));
     setOpen(true);
@@ -80,10 +83,18 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     onPointerDown={e=>{
       start.current=null;
       block.current=0;
-      if(!e.isPrimary || e.button!==0 || (e.target as Element).closest('input,textarea,select,[role=slider],.leaflet-container,.maplibregl-map,[contenteditable],dialog,[role=dialog],.overflow-x-auto')) return;
+      if(!e.isPrimary || e.button!==0 || (e.target as Element).closest('input,textarea,select,[role=slider],.leaflet-container,.maplibregl-map,[contenteditable],dialog,[role=dialog],.overflow-x-auto,.night-detail')) return;
       start.current={x:e.clientX,y:e.clientY};
     }}
-    onPointerCancel={()=>{start.current=null}}
+    onPointerMove={e=>{
+      const node=stage.current;
+      if(!node||!start.current||leaving||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const dx=e.clientX-start.current.x;
+      if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(e.clientY-start.current.y))return;
+      node.dataset.panning='';
+      node.style.setProperty('--pan',Math.max(-node.clientWidth,Math.min(dx,node.clientWidth))+'px');
+    }}
+    onPointerCancel={()=>{start.current=null;stage.current?.removeAttribute('data-panning');stage.current?.style.removeProperty('--pan')}}
     onPointerUp={e=>{
       const p=start.current;
       start.current=null;
@@ -102,7 +113,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
       if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.clientY-p.y)*1.5){
         block.current=performance.now()+250;
         move(dx<0?1:-1);
-      }
+      } else {stage.current?.removeAttribute("data-panning");stage.current?.style.removeProperty("--pan")}
     }}
     onClickCapture={e=>{if(e.detail>0 && performance.now()<block.current){e.stopPropagation();e.preventDefault()}}}>
     {open && <section className={styles.deck} data-leaving={leaving} aria-busy={leaving} style={{background,color}} aria-label="Summer sections">
@@ -120,7 +131,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
         const el=e.currentTarget, box=el.getBoundingClientRect();
         el.style.setProperty('--mx',((e.clientX-box.left)/box.width-.5)*14+'px');
         el.style.setProperty('--my',Math.max(-5,Math.min(5,(e.clientY-box.top-box.height/2)*.04))+'px');
-      }} className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction}}>
+      }} ref={stage} className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction,['--release' as string]:release+'px'}}>
         <h1>{top} <span>{bottom}</span></h1>
         <div className={styles.track} aria-hidden="true">
           {[-2,-1,0,1,2].map(n=><div key={n} style={{backgroundImage:'url(/summer-deck/'+themes[wrap(index+n)]+'-0.webp)'}}/>)}
@@ -135,7 +146,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     </section>}
     <div hidden={open} className={styles.content}>
       <div className={styles.tools}>
-        <button ref={returning} onClick={()=>{setIndex(current);setOpen(true);window.scrollTo({top:0,behavior:'instant'})}}>← {slides[current][1]} cover</button>
+        <button ref={returning} onClick={()=>{setRelease(0);setIndex(current);setOpen(true);window.scrollTo({top:0,behavior:'instant'})}}>← {slides[current][1]} cover</button>
         {admin && <Link href="/admin">Admin</Link>}
         <Link href={member?'/profile':'/login'}>{member?'Profile':'Sign in'}</Link>
         <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>

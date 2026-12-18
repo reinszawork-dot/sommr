@@ -14,7 +14,7 @@ import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
 import { Barcode, DatePanel, StubDate, startTime } from '@/components/events/EventCard';
-import { nightArt } from '@/components/events/PaintedTicket';
+import { NightPhoto } from '@/components/events/PaintedTicket';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';
@@ -84,7 +84,7 @@ export default async function EventPage({ params, searchParams }: PageProps<'/ev
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(e)) }} />
       ) : null}
       <header className="night-poster">
-        <span aria-hidden="true" style={{backgroundImage:`url(${nightArt(e)})`}} />
+        <NightPhoto event={e}/>
         <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
           <Link href={backHref} transitionTypes={['nav-back']} className="group inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
             <ArrowLeft size={16} className="transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-translate-x-1" aria-hidden="true" /> What’s On
@@ -179,11 +179,10 @@ ${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
 
         <aside className="stagger relative z-10 space-y-4" style={{ ['--stagger' as string]: '120ms' }}>
           <div className="ticket-wrap" style={{ ['--i' as string]: 2 }}>
-          <div className="ticket ticket-v flex flex-col bg-paper">
+          <div className="booking-panel">
           <div className="space-y-4 p-6 pb-7">
             <div>
-              <p className="hand text-[2.6rem] uppercase leading-[0.9]">{ended ? 'This one’s done' : 'Admit one'}</p>
-              {!ended ? <p className="script -mt-0.5 ml-2 -rotate-2 text-[1.9rem] leading-none text-pink-deep">see you there</p> : null}
+              <p className="hand text-[2.6rem] uppercase leading-[0.9]">{ended ? 'This event has ended' : 'Event details'}</p>
             </div>
             <div className="flex items-start gap-3">
               <Clock size={19} className="mt-0.5 text-brick" aria-hidden="true" />
