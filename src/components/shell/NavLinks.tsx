@@ -112,7 +112,7 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
                     <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-cream'}`} aria-hidden="true" />
                   </m.span>
                 </span>
-                <span className={`transition-colors duration-300 ${active ? 'text-lemon' : 'text-cream'}`}>{item.short ?? label}</span>
+                <span className={`transition-colors duration-300 text-cream`}>{item.short ?? label}</span>
               </Link>
             </li>
           );

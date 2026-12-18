@@ -1,0 +1,135 @@
+'use client';
+
+import { useState, useRef, useEffect, useTransition } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { SunMark } from '../ui/Logo';
+import styles from './SummerDeck.module.css';
+import './summer.css';
+
+const slides = [
+  ['/', 'Home', 'Dive', 'in', 'Find a plan', '#8ecfff', '#092f52'],
+  ['/explore', 'Explore', 'Go', 'explore', 'Explore the map', '#c7db81', '#163f29'],
+  ['/plans', 'Day plans', 'Day', 'plans', 'Build my day', '#fff0cf', '#b52340'],
+  ['/whats-on', 'What’s on', 'What’s', 'on?', 'See the tickets', '#042f30', '#ff77ab'],
+  ['/challenges', 'Challenges', 'Game', 'on', 'Take a challenge', '#ff854a', '#58192b'],
+  ['/my-summer', 'My summer', 'My', 'summer', 'Open my album', '#ff80ae', '#491635'],
+];
+const wrap = (n: number) => (n + slides.length) % slides.length;
+
+export function SummerDeck({children, member=false, admin=false}: {children: React.ReactNode; member?:boolean; admin?:boolean}) {
+  const path = usePathname();
+  const current = slides.findIndex(s => s[0] === path || (s[0]==='/my-summer' && ['/my-summer/saved','/my-summer/bucket-list'].includes(path)));
+  if (current < 0) return children;
+  return <Deck key={current} current={current} member={member} admin={admin}>{children}</Deck>;
+}
+
+function Deck({current, children,member,admin}: {current:number; children:React.ReactNode;member:boolean;admin:boolean}) {
+  const router = useRouter();
+  const [open,setOpen] = useState(current === 0);
+  const [leaving,setLeaving] = useState(false);
+  const [pending,navigate] = useTransition();
+  const timer=useRef<number | undefined>(undefined);
+  const returning=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(current===0 && new URLSearchParams(location.search).get('view')==='home') setOpen(false);
+    return ()=>window.clearTimeout(timer.current);
+  },[current]);
+  useEffect(()=>{
+    if(!open) window.dispatchEvent(new Event('resize'));
+  },[open]);
+  const [index,setIndex] = useState(current);
+  const [direction,setDirection] = useState(1);
+  const start = useRef<{x:number;y:number}|null>(null);
+  const block = useRef(0);
+  const [href,name,top,bottom,label,background,color] = slides[index];
+  function move(d:number) {
+    if(leaving || pending) return;
+    if(!open) window.scrollTo({top:0,behavior:'instant'});
+    setDirection(d);
+    setIndex(i=>wrap(i+d));
+    setOpen(true);
+  }
+  function enter() {
+    if(leaving || pending) return;
+    const target = href==='/' ? '/?view=home' : href;
+    setLeaving(true);
+    if(index!==current) router.prefetch(target);
+    timer.current=window.setTimeout(()=>{
+      if(index===current){
+        setOpen(false);
+        setLeaving(false);
+        requestAnimationFrame(()=>returning.current?.focus({preventScroll:true}));
+      } else navigate(()=>router.push(target));
+    },matchMedia('(prefers-reduced-motion:reduce)').matches?0:720);
+  }
+  useEffect(()=>{
+    if(!open) return;
+    function keys(e:KeyboardEvent){
+      if(e.altKey || e.metaKey || e.ctrlKey || leaving) return;
+      if(e.key==='ArrowRight') move(1);
+      if(e.key==='ArrowLeft') move(-1);
+      if(e.key==='Escape'){setIndex(current);setOpen(false)}
+    }
+    window.addEventListener('keydown',keys);
+    return ()=>window.removeEventListener('keydown',keys);
+  },[open,current,leaving,pending]);
+  return <div className={styles.shell} data-season={current}
+    onPointerDown={e=>{
+      start.current=null;
+      block.current=0;
+      if(!e.isPrimary || e.button!==0 || (e.target as Element).closest('input,textarea,select,[role=slider],.leaflet-container,.maplibregl-map,[contenteditable],dialog,[role=dialog],.overflow-x-auto')) return;
+      start.current={x:e.clientX,y:e.clientY};
+    }}
+    onPointerCancel={()=>{start.current=null}}
+    onPointerUp={e=>{
+      const p=start.current;
+      start.current=null;
+      if(!p) return;
+      const dx=e.clientX-p.x;
+      // A touch right after a pan can end without a compatibility click.
+      // Activate only our navigation buttons and suppress the follow-up click.
+      if(e.pointerType==='touch' && Math.hypot(dx,e.clientY-p.y)<10){
+        const button=(e.target as Element).closest('button');
+        if(button && button.closest('.'+styles.row+',.'+styles.tools)){
+          button.click();
+          block.current=performance.now()+400;
+          return;
+        }
+      }
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.clientY-p.y)*1.5){
+        block.current=performance.now()+250;
+        move(dx<0?1:-1);
+      }
+    }}
+    onClickCapture={e=>{if(e.detail>0 && performance.now()<block.current){e.stopPropagation();e.preventDefault()}}}>
+    {open && <section className={styles.deck} data-leaving={leaving} aria-busy={leaving} style={{background,color}} aria-label="Summer sections">
+      <div className={styles.row}><button onClick={()=>router.push(member?'/profile':'/login')} aria-label="Account"><SunMark size={28}/> Somer</button>
+      <button onClick={enter}>{name} ↓</button></div>
+      <small aria-live="polite">{name} · 0{index+1} / 06</small>
+      {leaving && <span className={styles.loading} role="status">Opening {name}…</span>}
+      <div className={styles.stage} onClick={enter} key={index} style={{['--dir' as string]:direction}}>
+        <h1>{top} <span>{bottom}</span></h1>
+        <div className={styles.track} aria-hidden="true">
+          {[-2,-1,0,1,2].map(n=><div key={n} style={{backgroundImage:'url(/summer-deck/'+wrap(index+n)+'-0.webp)'}}/>)}
+        </div>
+        <div className={styles.prop} style={{backgroundImage:'url(/summer-deck/'+index+'-prop.webp)'}}/>
+      </div>
+      <div className={styles.row}>
+        <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>
+        <button style={{color:background,background:color}} onClick={enter}>{label}</button>
+        <button aria-label="Next section" onClick={()=>move(1)}>→</button>
+      </div>
+    </section>}
+    <div hidden={open} className={styles.content}>
+      <div className={styles.tools}>
+        <button ref={returning} onClick={()=>{setIndex(current);setOpen(true);window.scrollTo({top:0,behavior:'instant'})}}>← {slides[current][1]} cover</button>
+        {admin && <Link href="/admin">Admin</Link>}
+        <Link href={member?'/profile':'/login'}>{member?'Profile':'Sign in'}</Link>
+        <button aria-label="Previous section" onClick={()=>move(-1)}>←</button>
+        <button aria-label="Next section" onClick={()=>move(1)}>→</button>
+      </div>
+      {children}
+    </div>
+  </div>
+}

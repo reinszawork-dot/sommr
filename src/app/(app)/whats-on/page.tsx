@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendarDays, Plus, SearchX } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { EventFilters } from '@/components/events/EventFilters';
 import { EventDayList } from '@/components/events/EventDayList';
 import { eventWhen } from '@/components/events/EventCard';
 import { EventsMap } from '@/components/events/EventsMap';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { EVENT_CITIES, getCity } from '@/lib/cities';
-import { timeAgo } from '@/lib/time';
+import { dateKey, timeAgo } from '@/lib/time';
 import { optionalUser } from '@/server/auth';
-import { eventCountsByCity, lastImportAt, listEvents, type DateFilter, type PriceFilter } from '@/server/events/service';
+import { dateWindow, eventCountsByCity, lastImportAt, listEvents, type DateFilter, type PriceFilter } from '@/server/events/service';
 import { getCategories } from '@/server/services/categories';
 import { categoryLite, userLocation } from '@/server/services/context';
 import { SITE_CARD, SITE_NAME } from '@/server/seo';
@@ -68,15 +68,16 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
 
   const cityName = city === 'all' ? 'South Africa' : (cityObj?.name ?? 'South Africa');
 
+  const listQuery = new URLSearchParams();
+  for (const [key, value] of Object.entries(sp)) {
+    if (typeof value === 'string') listQuery.set(key, value);
+  }
+  const resetQuery = new URLSearchParams(listQuery);
+  for (const key of ['cat', 'price', 'near']) resetQuery.delete(key);
+  const returnTo = `/whats-on?${listQuery}`;
+
   return (
     <Page>
-      <PageHeader
-        eyebrow={`in ${cityName}`}
-        paint={{ name: 'whatson', color: '#04302f', centre: true, scene: '/art/painted/banner-whatson-beach.webp' }}
-        title="What’s on"
-      >
-        Gigs, markets, festivals and summer parties — from ticketing partners and our team, updated daily.
-      </PageHeader>
 
       <EventFilters
         cities={[{ slug: 'all', name: 'All of SA', count: 0 }, ...EVENT_CITIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))]}
@@ -84,9 +85,10 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
         current={{ city, when: day ? '' : when, cats, price, near, view, day }}
       />
 
-      <div className="event-results mt-8">
+      <div className="event-results mt-5">
         {view === 'map' ? (
           <EventsMap
+            returnTo={returnTo}
             center={cityObj ? { lat: cityObj.lat, lng: cityObj.lng } : { lat: loc.lat, lng: loc.lng }}
             events={events.map((e) => ({
               id: e.id,
@@ -117,8 +119,8 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
                 icon={SearchX}
                 title="Nothing matches those filters"
                 action={
-                  <Link href={`/whats-on?city=${city}`} className="btn btn-ghost">
-                    Clear filters
+                  <Link href={price !== 'any' || near || cats.length ? `/whats-on?${resetQuery}` : `/whats-on?city=${city}&when=all`} className="btn btn-ghost">
+                    {price !== 'any' || near || cats.length ? 'Clear price, distance and type' : 'Show all dates'}
                   </Link>
                 }
               >
@@ -127,7 +129,7 @@ export default async function WhatsOnPage({ searchParams }: PageProps<'/whats-on
             )}
           </div>
         ) : (
-          <EventDayList events={events} categories={categories} showDistance={!!near} />
+          <EventDayList events={events} categories={categories} showDistance={!!near} from={dateKey(dateWindow(when).from)} returnTo={returnTo} />
         )}
       </div>
 

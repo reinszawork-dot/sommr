@@ -1,3 +1,4 @@
+import { CoastalPicks } from './CoastalPicks';
 import Link from 'next/link';
 import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { Suspense } from 'react';
@@ -63,13 +64,14 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
 
   return (
     <Page>
+      <CoastalPicks />
       {/* ── Greeting & countdown ── */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
         <div className="flex flex-col justify-center py-2">
           <p className="page-enter w-fit rounded-full bg-lemon px-3 py-1 text-[0.9rem] font-bold text-ink">
             {welcome ? `Welcome to Somer, ${firstName} · ` : ''}{weekday} · {loc.precise ? 'Near you' : loc.city.name}
           </p>
-          <h1 className="display wave-under mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h1>
+          <h2 className="display wave-under mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h2>
           <div className="stagger mt-5 space-y-2 text-[1.05rem] text-ink-2" style={{ ['--stagger' as string]: '90ms' }}>
             {weather && w ? (
               <p className="flex flex-wrap items-center gap-x-2" style={{ ['--i' as string]: 4 }}>

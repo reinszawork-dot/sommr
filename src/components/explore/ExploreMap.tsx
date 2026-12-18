@@ -14,7 +14,7 @@ import { distanceLabel } from '@/components/places/PlaceCard';
 import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner, SunLoader } from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
-import { haversineKm } from '@/lib/cities';
+import { haversineKm, nearestCity } from '@/lib/cities';
 import type { PlaceDto } from '@/server/api';
 import { LocationSearch, type GeoResult } from './LocationSearch';
 import { addCategoryMarkers } from './markerImages';
@@ -142,7 +142,7 @@ export function ExploreMap({
           source: 'places',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#d61f69',
+            'circle-color': '#175631',
             'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 40, 24],
             'circle-stroke-width': 3,
             'circle-stroke-color': '#fff7ea',
@@ -161,7 +161,7 @@ export function ExploreMap({
           type: 'circle',
           source: 'places',
           filter: ['==', ['get', 'id'], ''],
-          paint: { 'circle-radius': 20, 'circle-color': '#ff4d8d', 'circle-opacity': 0.28 },
+          paint: { 'circle-radius': 20, 'circle-color': '#659731', 'circle-opacity': 0.28 },
         });
         map.addLayer({
           id: 'points',
@@ -491,13 +491,14 @@ export function ExploreMap({
     </div>
   );
 
+  const area = nearestCity(viewCenter.lat, viewCenter.lng);
   const status = zoomedOut
     ? 'Zoom in to discover more places'
     : loading
       ? 'Finding places…'
       : error
         ? error
-        : `${places.length} place${places.length === 1 ? '' : 's'}${events.length ? ` · ${events.length} event${events.length === 1 ? '' : 's'}` : ''} in view`;
+        : `${area.km <= 25 ? `Near ${area.city.name} · ` : ''}${places.length} place${places.length === 1 ? '' : 's'}${events.length ? ` · ${events.length} event${events.length === 1 ? '' : 's'}` : ''} in view`;
 
   const panelKey =
     selection?.kind === 'place' ? (detailLoading || !detail ? 'loading' : `place-${detail.id}`) : selectedEvent ? `event-${selectedEvent.id}` : 'list';
@@ -824,20 +825,10 @@ export function ExploreMap({
   );
 
   if (!desktop) return app;
-  // Desktop: a page like the other menu pages. The painted banner, the moods and categories, then the map in a frame.
   return (
-    <div id="main" className="-mt-6 pb-16 lg:-mt-10">
-      <div className="pbanner" style={{ ['--pb-c' as string]: '#0d482f', ['--pb-i' as string]: 'url(/art/painted/banner-explore.webp)' }}>
-        <span className="pbanner-art" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-[1240px] px-10">
-          <div className="pbanner-text" aria-hidden="true">
-            <p className="pbanner-title">Explore</p>
-            <p className="script pbanner-script">your summer map</p>
-            <p className="pbanner-body">Beaches, braai spots, markets and sundowner views near you, from OpenStreetMap.</p>
-          </div>
-        </div>
-      </div>
-      <div className="explore-filters relative mx-auto -mt-6 max-w-[1240px] px-10">{chips}</div>
+    <div id="main" className="pb-10">
+      <div className="trail-heading"><strong>Off the path</strong><span>Explore places near you</span></div>
+      <div className="explore-filters relative mx-auto mt-5 max-w-[1240px] px-10">{chips}</div>
       <div className="mx-auto mt-6 max-w-[1240px] px-10">{app}</div>
     </div>
   );

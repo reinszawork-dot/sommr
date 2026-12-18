@@ -2605,9 +2605,9 @@ footer a {
 .phero-script {
   font-size: clamp(2.3rem, 9.4vw, 6.4rem);
   line-height: 1;
-  color: var(--color-lemon);
-  margin-top: clamp(-4.6rem, -4.4vw, -1.4rem);
-  rotate: -6deg;
+  color: var(--color-ink);
+  margin-top: 0.12em;
+  rotate: -3deg;
   white-space: nowrap;
   text-shadow: 0 3px 0 rgb(4 48 47 / 0.3);
 }
@@ -2864,7 +2864,7 @@ body:has(.bleed-top) .masthead {
   position: absolute;
   inset-inline: 0;
   top: 0;
-  background: transparent;
+  background: #04302f;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -3231,6 +3231,23 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
   .pbanner.pbanner-scene .pbanner-art::after {
     background: radial-gradient(ellipse 48% 58% at 50% 42%, rgb(4 48 47 / 0.6), transparent 78%);
   }
+}
+
+.pbanner.pbanner-scene.pbanner-whatson {
+  min-height: 0;
+  padding: calc(var(--top-h) + 1.25rem) 0 2rem;
+  margin-bottom: 1.5rem;
+}
+.pbanner.pbanner-scene.pbanner-whatson .pbanner-art {
+  background-position: right center;
+  background-size: auto 120%;
+  background-repeat: no-repeat;
+}
+.pbanner.pbanner-whatson .pbanner-art::after {
+  background: linear-gradient(90deg, #04302f 8%, rgb(4 48 47 / 0.93) 38%, rgb(4 48 47 / 0.15) 100%);
+}
+.pbanner-whatson .pbanner-script {
+  color: #ff8cb4;
 }
 
 /* ─────────────────────────────  Home: the summer countdown as a summer-pass ticket  ───────────────────────────── */

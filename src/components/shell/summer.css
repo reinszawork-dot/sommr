@@ -1,0 +1,117 @@
+[data-season]{--top-h:60px;--bottom-nav-h:0px;--wash:#e6f6ff;--accent:#092f52;--paper:#fffdf8;min-height:100dvh;background:var(--wash);color:var(--accent)}
+[data-season="1"]{--wash:#e6efc9;--accent:#163f29;--color-cream:#f3f8dc;--color-pink-deep:#175631;--color-sea-soft:#d2e5a8}
+[data-season="2"]{--wash:#fff1d9;--accent:#aa203c;--color-sea-ink:#942138;--color-lemon:#ffb5ad}
+[data-season="3"]{--wash:#042f30;--accent:#ff79ac;background:radial-gradient(ellipse at top,#09595c,transparent 42rem),#042f30}
+[data-season="4"]{--wash:#ffac71;--accent:#58192b;--color-sun-soft:#ffe4c3;--color-sun:#df5627}
+[data-season="5"]{--wash:#ffbcda;--accent:#491635;--color-sea-ink:#731e4d;--color-sun:#b72263}
+[data-season] main{padding-top:14px}
+[data-season] main h1,.trail-heading strong{font:clamp(2.8rem,7vw,5.6rem)/1.06 var(--font-anton);text-transform:uppercase;letter-spacing:-.03em}
+[data-season] main .btn-primary,.coastal nav a{background:var(--accent);color:var(--wash);border-radius:30px;border:0;box-shadow:none}
+[data-season] .card{background-color:var(--paper);color:#2b2022;border:0;box-shadow:0 6px 22px #4813240c}
+.coastal{max-width:1160px;width:92%;margin:10px auto 38px}
+.coastal p{margin:10px 0 20px}
+.coastal>div{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.coastal>div a{display:flex;align-items:end;min-height:195px;border-radius:22px;background:center/cover;overflow:hidden;transition:transform .3s}
+.coastal>div a:hover{transform:translateY(-3px)}
+.coastal>div a:first-child{grid-row:span 2}
+.coastal>div span{background:linear-gradient(transparent,#001933ee);color:white;width:100%;padding:68px 18px 18px}
+.coastal strong,.day-route strong{display:block;font-size:clamp(19px,2.2vw,32px);line-height:1.1}
+.coastal small,.day-route small,.lineup-title p{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}
+.coastal nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.coastal nav a{padding:11px 15px;font-weight:700;font-size:14px}
+.trail-heading,.dares{margin:12px auto 24px;max-width:1160px;padding:32px;color:#fffbe8;display:flex;flex-direction:column;border-radius:26px;gap:12px;background:linear-gradient(90deg,#102d18e8,transparent),url(/summer-deck/1-1.webp) center 46%/cover}
+[data-season="1"] .explore-frame{border-radius:25px;border:3px solid var(--accent)}
+[data-season="1"] .explore-frame aside{background:#f3f8dc}
+.day-intro{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;margin-bottom:24px}
+.day-route{display:grid;gap:13px;margin:0 0 32px;border-left:2px dotted #d55a58;padding-left:14px}
+.day-route a{display:flex;gap:16px;align-items:center;background:#fffaf0;padding:10px;border-radius:5px;box-shadow:0 4px #91213718}
+.day-route a>span:first-child{width:29%;height:clamp(95px,14vh,156px);background:center/cover}
+.day-route a>span:last-child{margin-left:auto;font-size:24px}
+.day-route strong{font-family:Georgia,serif;font-style:italic}
+[data-season="2"] .mood-chip{background:#ffe0d7;color:#971c37;border:1px solid #ad284745;box-shadow:none}
+[data-season="2"] .plan-face{color:#842039}
+.lineup{margin:10px 0 24px}
+.lineup header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.lineup h1{color:#fff4df;margin-right:auto}
+.lineup h1 span{color:#ff79ac}
+.lineup header button,.lineup-controls>button,.lineup-controls>label{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;min-height:46px;font-size:15px;font-weight:700}
+.lineup header button{color:#fff4df;padding:0 16px;border:1px solid #fff4df70;border-radius:40px}
+.lineup-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:5px;gap:4px;background:#fff4df;border-radius:16px;color:#04302f}
+.lineup-controls>label{position:relative;min-width:0;padding:0 14px;justify-content:flex-start;border-radius:12px}
+.lineup-controls>label+label{border-left:1px solid #04302f33;border-radius:0}
+.lineup-controls>label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lineup-controls svg{flex:none}
+.lineup-controls>label svg:last-of-type{margin-left:auto}
+.lineup-controls select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.lineup-controls>label:focus-within{outline:2px solid #a51853}
+.lineup-controls>button{background:#ff81ac;border-radius:12px;padding:0 20px}
+.lineup-controls>button[aria-expanded=true]{background:#ffc0d7}
+.lineup-controls>button b{font-size:12px}
+#lineup-panel{background:#fff4df;color:#04302f;padding:16px;border-radius:16px;margin-top:8px}
+[data-season="3"] .day-rule{background:#042f30;color:#fff4df;top:0;border-radius:6px;padding:7px 10px;margin-inline:0}
+@media(max-width:640px){
+  .lineup-controls>button span,.lineup-controls>label svg:first-child{display:none}
+  .lineup-controls>label,.lineup-controls>button{font-size:13px;gap:3px;padding:0 8px}
+  .lineup-controls>button{min-width:44px}
+  .lineup header{margin-bottom:16px}
+}
+[data-season="3"] .day-rule .text-ink-3{color:#ffb9d4}
+[data-season="3"] .pt-wrap{width:95%;margin-inline:0 auto}
+[data-season="3"] .space-y-7>div:nth-child(even) .pt-wrap{margin-inline:auto 0}
+[data-season="3"] .pt{display:grid;grid-template-columns:minmax(0,1fr) 23%;filter:drop-shadow(0 9px 7px #001a1950);--color-cream:#fff7df}
+[data-season="3"] .pt-body{border-radius:8px 0 0 8px;padding:24px 36px 24px 30%;display:flex;align-items:center;min-height:clamp(155px,22vw,260px)}
+[data-season="3"] .pt{mask:radial-gradient(circle 10px at 77% 0,transparent 98%,black) top/100% 51% no-repeat,radial-gradient(circle 10px at 77% 100%,transparent 98%,black) bottom/100% 51% no-repeat}
+[data-season="3"] .pt-stub{width:auto;height:auto}
+[data-season="3"] .pt-stub::before{display:none}
+[data-season="3"] .pt-date small{font-size:clamp(11px,2vw,20px)}
+[data-season="3"] .pt-art{inset:0 auto 0 0;width:31%;height:100%;background:url(/summer-deck/lineup.webp) 9.4% 29.7%/422% 577% no-repeat;mask:linear-gradient(90deg,black 75%,transparent)}
+[data-season="3"] .pt[data-print="1"] .pt-art{background-position:19.2% 52.35%}
+[data-season="3"] .pt[data-print="2"] .pt-art{background-position:4.3% 75.2%}
+[data-season="3"] .pt-title{font:clamp(22px,4.2vw,64px)/1.04 var(--font-anton);text-transform:uppercase;overflow-wrap:anywhere;text-shadow:none}
+[data-season="3"] .pt-title-long{font-size:clamp(19px,3.1vw,49px)}
+[data-season="3"] .pt-text{min-width:0}
+[data-season="3"] .pt-city{font-size:clamp(22px,3.6vw,50px);margin:5px 0}
+[data-season="3"] .pt-venue,[data-season="3"] .pt-kicker{font-size:clamp(11px,1.2vw,17px);line-height:1.3;letter-spacing:.04em}
+[data-season="3"] .pt-stub{border-radius:0 8px 8px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 4px;gap:7px;border:0;border-left:2px dashed #07393877;color:#073938;min-width:0}
+[data-season="3"] .pt-date{font-size:clamp(18px,3.4vw,52px);line-height:1.1}
+[data-season="3"] .pt-meta{display:grid;justify-items:center;gap:4px}
+[data-season="3"] :is(.pt-price,.pt-time,.pt-pick){font-size:clamp(12px,1.5vw,20px);line-height:1.15;white-space:normal}
+[data-season="3"] .pt-barcode{display:block;width:78%;height:20px}
+.dares{background:linear-gradient(90deg,#541527ec,transparent),url(/summer-deck/4-1.webp) center/cover}
+.dares progress{display:block;accent-color:#ff854a;margin-top:10px;width:min(310px,100%)}
+.quests article{border:2px solid var(--accent);border-radius:24px;box-shadow:4px 4px var(--accent);color:var(--accent);background:#ffe6c9}
+.quests article:before{content:"";display:block;height:112px;margin:-12px -12px 16px;border-radius:14px;background:center 50%/cover url(/summer-deck/4-3.webp)}
+.quests article[data-activity="basketball"]:before{background-image:url(/summer-deck/4-2.webp)}
+.quests article[data-activity="tennis"]:before{background-image:url(/summer-deck/4-0.webp)}
+.quests article:nth-child(2)[data-activity="summer"]:before{display:none}
+.dares .eyebrow{color:#ffe2b2}
+.quests .sticker{background:#681f2d}
+[data-season="3"] main>p.text-ink-3,[data-season="3"] main>nav[aria-label="This weekend by city"]{color:#ffecdc}
+[data-season="3"] main>nav[aria-label="This weekend by city"] a{color:#ff99bc}
+[data-season="3"] main>.bg-lemon{background:#ff9bbe}
+[data-season="4"] dl>div{background:#ffe0ba}
+.film-roll{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 6px;background:#451535;gap:6px;margin-bottom:24px}
+.film-roll span{height:clamp(120px,19vw,215px);background:center/cover}
+.scrap-badges li{min-width:0}
+.scrap-badges .card{padding:10px 4px;background:#fff0f7;color:#481633}
+.scrap-badges img{max-width:90%;height:auto}
+.scrap-badges h3{font-size:1rem}
+[data-season="5"] dl>div{background:#ffe4ee}
+@media(max-width:700px){
+.coastal>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coastal>div a:first-child{grid-column:span 2;grid-row:auto;min-height:225px}
+.coastal>div span{padding:60px 12px 14px}
+.coastal nav a{padding:10px;font-size:12px}
+[data-season="3"] .pt-wrap{width:100%}
+[data-season="3"] .pt-body{padding:40px 8px 13px 25%}
+[data-season="3"] .pt-art{width:26%}
+[data-season="3"] .pt-save{top:4px;right:4px}
+[data-season="3"] .pt-category{display:none}
+[data-season="3"] .pt-stub{overflow-wrap:anywhere}
+}
+
+@property --drift {syntax:"<length>";inherits:true;initial-value:0px}
+@keyframes somerHover {0%,100%{--drift:0px}25%{--drift:5px}75%{--drift:-5px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+[data-leaving=false] > div:has(> h1):hover{animation:somerHover 3s ease-in-out infinite}
+}
