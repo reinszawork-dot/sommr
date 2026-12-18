@@ -177,7 +177,7 @@ ${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
           </dl>
         </div>
 
-        <aside className="stagger relative z-10 space-y-4 lg:-mt-64" style={{ ['--stagger' as string]: '120ms' }}>
+        <aside className="stagger relative z-10 space-y-4" style={{ ['--stagger' as string]: '120ms' }}>
           <div className="ticket-wrap" style={{ ['--i' as string]: 2 }}>
           <div className="ticket ticket-v flex flex-col bg-paper">
           <div className="space-y-4 p-6 pb-7">
