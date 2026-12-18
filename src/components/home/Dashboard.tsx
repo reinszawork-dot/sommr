@@ -7,15 +7,13 @@ import { CategoryIcon } from '@/components/ui/Icon';
 import { inkOn } from '@/lib/colors';
 import { MOODS } from '@/lib/moods';
 import { Page, SectionHeader } from '@/components/shell/AppShell';
-import { Float } from '@/components/motion/Float';
 import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
 import { Palm } from '@/components/brand/Art';
 import { ProgressRing } from '@/components/ui/ProgressRing';
-import { nextMilestone, seasonState } from '@/lib/season';
 import { sunTimes } from '@/lib/sun';
 import { EventDateBlock, rowWhen } from '@/components/events/EventCard';
-import { addDays, saMidnight, dateKey, daysLeftInWeek, formatLongDate, formatTime } from '@/lib/time';
+import { dateKey, daysLeftInWeek, formatLongDate, formatTime } from '@/lib/time';
 import { listEvents } from '@/server/events/service';
 import type { SessionUser } from '@/server/auth';
 import { bucketProgress, listBucket } from '@/server/services/bucket';
@@ -27,11 +25,7 @@ import { EventsSection, EventsSkeleton } from './EventsSection';
 import { NearbySection } from './NearbySection';
 import { Recommendations } from './Recommendations';
 import { BucketPreview } from './BucketPreview';
-import { SummerCountdown } from './SummerCountdown';
 
-
-/** "1 Dec" from a YYYY-MM-DD key (en-ZA would print "01 Dec"). */
-const dayMonth = (key: string) => `${Number(key.slice(8, 10))} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(key.slice(5, 7)) - 1]}`;
 
 export async function Dashboard({ user, welcome }: { user: SessionUser; welcome: boolean }) {
   const loc = userLocation(user);
@@ -54,8 +48,6 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
   const heroLabel = weekend.length ? `On this weekend in ${loc.city.name}` : `Coming up this week in ${loc.city.name}`;
   const today = new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', day: 'numeric', month: 'long' }).format(now);
   const weekday = new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', weekday: 'long' }).format(now);
-  const season = seasonState(now);
-  const milestone = nextMilestone(now);
   const sun = sunTimes(dateKey(now), loc.lat, loc.lng);
   const sunsetPassed = now > sun.sunset;
   const firstName = user.displayName.split(' ')[0];
@@ -65,13 +57,12 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
   return (
     <Page>
       <CoastalPicks />
-      {/* ── Greeting & countdown ── */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
-        <div className="flex flex-col justify-center py-2">
-          <p className="page-enter w-fit rounded-full bg-lemon px-3 py-1 text-[0.9rem] font-bold text-ink">
+      <section className="home-today">
+        <div>
+          <p className="page-enter w-fit rounded-full bg-white px-3 py-1 text-[0.9rem] font-bold text-ink">
             {welcome ? `Welcome to Somer, ${firstName} · ` : ''}{weekday} · {loc.precise ? 'Near you' : loc.city.name}
           </p>
-          <h2 className="display wave-under mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h2>
+          <h2 className=" mt-4 w-fit text-[3rem] sm:text-6xl lg:text-[4.4rem]">{today}</h2>
           <div className="stagger mt-5 space-y-2 text-[1.05rem] text-ink-2" style={{ ['--stagger' as string]: '90ms' }}>
             {weather && w ? (
               <p className="flex flex-wrap items-center gap-x-2" style={{ ['--i' as string]: 4 }}>
@@ -89,7 +80,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
                 <span>Tomorrow’s sunrise is at {formatTime(sunTimes(dateKey(new Date(now.getTime() + 86_400_000)), loc.lat, loc.lng).sunrise)}.</span>
               ) : (
                 <span>
-                  Sunset tonight at <strong className="mark font-semibold text-ink">{formatTime(sun.sunset)}</strong>
+                  Sunset tonight at <strong className="font-semibold text-ink">{formatTime(sun.sunset)}</strong>
                   <span className="text-ink-3"> · golden hour from {formatTime(sun.goldenHour)}</span>
                 </span>
               )}
@@ -100,7 +91,8 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
               </p>
             ) : null}
           </div>
-          <div className="card mt-7 p-4" data-reveal="">
+        </div>
+        <div className="card p-4" data-reveal="">
             <div className="flex items-center justify-between gap-3 px-2">
               <p className="eyebrow">{heroLabel}</p>
               <Link href="/whats-on" className="inline-flex items-center gap-1 text-sm font-semibold text-ink underline-offset-4 hover:underline">
@@ -116,7 +108,7 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{e.title}</span>
                         <span className="block truncate text-sm text-ink-3">
-                          <span className="mark text-ink">{rowWhen(e)}</span> · {e.venue_name ?? 'Venue to be confirmed'}
+                          <span className="text-ink">{rowWhen(e)}</span> · {e.venue_name ?? 'Venue to be confirmed'}
                         </span>
                       </span>
                       {e.featured ? <span className="tag tag-sun shrink-0">Pick</span> : null}
@@ -128,30 +120,8 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
               <p className="px-2 pt-2 text-sm text-ink-3">Nothing listed for {loc.city.name} this week yet. Our scouts add new events every day.</p>
             )}
           </div>
-        </div>
-
-        <Float duration={9} shadow={false} className="page-enter order-first h-full lg:order-none">
-        <div className="relative h-full">
-        <SummerCountdown
-          season={`${dayMonth(season.start)} to ${dayMonth(season.end)}`}
-          target={(season.phase === 'before' ? saMidnight(season.start) : saMidnight(addDays(season.end, 1))).getTime()}
-          initialDays={season.phase === 'before' ? Math.max(0, season.daysUntil - 1) : season.daysLeft}
-          label={season.phase === 'before' ? 'Summer starts 1 December' : `Day ${season.day} of summer`}
-          unit={season.phase === 'before' ? 'days to go' : 'sunny days left'}
-          progress={season.phase === 'before' ? undefined : season.progress}
-          footer={
-            milestone && milestone.label !== 'Summer starts' ? (
-              <p className="cdt-ms">
-                {milestone.days === 0 ? `Today: ${milestone.label} 🎉` : `${milestone.label} in ${milestone.days} day${milestone.days === 1 ? '' : 's'}`}
-              </p>
-            ) : null
-          }
-        />
-        </div>
-        </Float>
       </section>
 
-      <div className="wave-rule mt-12" aria-hidden="true" />
 
       {/* ── Challenge & your summer ── */}
       <section className="stagger mt-10 grid gap-6 lg:grid-cols-[1.45fr_1fr]" style={{ ['--stagger' as string]: '110ms' }}>
@@ -236,7 +206,6 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
       </nav>
       <ConfessBanner className="mt-3" />
 
-      <div className="wave-rule mt-12" aria-hidden="true" />
 
       {/* ── What's on ── */}
       <section className="mt-10" aria-labelledby="events-heading">
@@ -248,7 +217,6 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         </Suspense>
       </section>
 
-      <div className="wave-rule mt-12" aria-hidden="true" />
 
       {/* ── Plan a day ── */}
       <section className="mt-10" aria-labelledby="plan-heading">
@@ -268,7 +236,6 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         </div>
       </section>
 
-      <div className="wave-rule mt-12" aria-hidden="true" />
 
       {/* ── Around you ── */}
       <section className="mt-10" aria-labelledby="nearby-heading">
@@ -284,7 +251,6 @@ export async function Dashboard({ user, welcome }: { user: SessionUser; welcome:
         />
       </section>
 
-      <div className="wave-rule mt-12" aria-hidden="true" />
 
       {/* ── Recommended ── */}
       <section className="mt-10" aria-labelledby="recs-heading">

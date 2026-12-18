@@ -7,6 +7,8 @@ import { CategoryIcon } from '@/components/ui/Icon';
 import { Spinner } from '@/components/ui/Spinner';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
 
+import { addDays } from '@/lib/time';
+
 const WHEN = [
   { value: 'week', label: 'Next 7 days' },
   { value: 'today', label: 'Today' },
@@ -32,10 +34,11 @@ const NEAR = [
 ];
 
 export function EventFilters({
-  cities,
+  today, cities,
   categories,
   current,
 }: {
+  today: string;
   cities: { slug: string; name: string; count: number }[];
   categories: CategoryLite[];
   current: { city: string; when: string; cats: string[]; price: string; near: string; view: string; day: string };
@@ -110,6 +113,19 @@ export function EventFilters({
         <button aria-label="Filters" aria-expanded={expanded} aria-controls="lineup-panel" onClick={()=>setExpanded(!expanded)}>
           <SlidersHorizontal size={17}/><span>Filters</span>{count>0 && <b>{count}</b>}
         </button>
+      </div>
+      <div className="week-strip" role="group" aria-label="Events by day">
+        {Array.from({length:7}, (_,i) => {
+          const key = addDays(today,i);
+          const date = new Date(key+'T12:00:00Z');
+          const selected = current.day === key || (!i && current.when === 'today');
+          return <button key={key} type="button" aria-pressed={selected}
+            aria-label={date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
+            onClick={()=>set({day:selected ? null : key,when:null})}>
+            {i ? date.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}) : 'Today'}
+            <strong>{date.getUTCDate()}</strong>
+          </button>
+        })}
       </div>
       <div id="lineup-panel" hidden={!expanded}>
       <label className="flex items-center gap-3 text-sm font-bold">Pick a date

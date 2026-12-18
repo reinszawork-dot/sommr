@@ -53,7 +53,7 @@ export default async function PlansPage() {
         </h2>
         {plans.length ? (
           <ul className="mt-4 grid gap-6 md:grid-cols-2">
-            {plans.map((p, i) => {
+            {plans.map((p) => {
               const past = p.plan_date != null && p.plan_date < today;
               const noon = p.plan_date ? new Date(saMidnight(p.plan_date).getTime() + 12 * 3_600_000) : null;
               const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-ZA', { ...o, timeZone: SA_TZ }).format(noon!);
@@ -61,10 +61,8 @@ export default async function PlansPage() {
                 <li key={p.id}>
                   <Link
                     href={`/plans/${p.id}`}
-                    className={`plan-ticket plan-ticket-link plan-ticket-dark ${past ? 'opacity-70' : ''}`}
-                    style={{ '--pt-body':'#fff9f0','--pt-art':'url(/summer-deck/2-'+(i%3+1)+'.webp)','--pt-stub':'#ffb8b9' } as React.CSSProperties}
-                  >
-                    <span className="plan-stub">
+                    className={`outing ${past ? 'outing-past' : ''}`}>
+                    <span className="outing-date">
                       {noon ? (
                         <>
                           <b>{fmt({ day: 'numeric', month: 'short' })}</b>
@@ -74,9 +72,9 @@ export default async function PlansPage() {
                         <small>No day yet</small>
                       )}
                     </span>
-                    <span className="plan-face !pb-4 !pr-4">
-                      <span className="plan-name line-clamp-2">{p.title}</span>
-                      <span className="plan-sub script">
+                    <span className="outing-info">
+                      <span className="outing-name">{p.title}</span>
+                      <span className="outing-stops">
                         {p.stop_count} stop{p.stop_count === 1 ? '' : 's'}
                         {p.summary[0]?.start_time ? `, from ${p.summary[0].start_time}` : ''}
                       </span>

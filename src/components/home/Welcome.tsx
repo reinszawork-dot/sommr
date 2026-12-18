@@ -2,7 +2,9 @@ import { CoastalPicks } from './CoastalPicks';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { CalendarDays, Map } from 'lucide-react';
-import { PaintedTicket } from '@/components/events/PaintedTicket';
+import { rowWhen } from '@/components/events/EventCard';
+import { SaveButton } from '@/components/common/SaveButton';
+import { saveEventAction } from '@/server/actions/activity';
 import { EventsSkeleton } from '@/components/home/EventsSection';
 import { ConfessBanner } from '@/components/confess/ConfessBanner';
 import { WordReveal } from '@/components/motion/WordReveal';
@@ -74,7 +76,14 @@ async function ComingUp() {
       <div className="grid gap-7">
         {events.slice(0, 4).map((e, i) => (
           <div key={e.id} data-reveal="" style={{ ['--i' as string]: Math.min(i, 4) }}>
-            <PaintedTicket event={e} category={categoryLite(categories.get(e.category_slug))} index={i} />
+            <article className="home-event">
+              <Link href={`/events/${e.id}`}>
+                <small>{categoryLite(categories.get(e.category_slug))?.label} · {rowWhen(e)}</small>
+                <h3>{e.title}</h3>
+                {e.venue_name}
+              </Link>
+              <SaveButton saved={e.saved} onToggle={saveEventAction.bind(null,e.id)} label={e.title} size="sm"/>
+            </article>
           </div>
         ))}
       </div>

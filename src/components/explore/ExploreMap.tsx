@@ -464,7 +464,12 @@ export function ExploreMap({
   const selectedEvent = selection?.kind === 'event' ? events.find((e) => e.id === selection.id) : null;
 
   const chips = (
-    <div className={desktop ? 'flex flex-wrap gap-2 py-1' : 'scroller !gap-2 py-1'} role="group" aria-label="Filter by category">
+    <div className="map-options">
+      <details onClick={e=>{
+        if ((e.target as Element).closest('button')) e.currentTarget.open=false;
+      }}>
+        <summary>{mood?.label ?? (selectedCats.length ? 'Categories ('+selectedCats.length+')' : 'Filter places')} ▾</summary>
+    <div className="map-options-list" role="group" aria-label="Filter by category">
       {MOODS.map((m) => (
         <button
           key={m.slug}
@@ -488,6 +493,12 @@ export function ExploreMap({
           {c.label}
         </button>
       ))}
+    </div>
+      </details>
+      {mood && <>
+        <Link href={`/moods/${mood.slug}`}>See ideas ↗</Link>
+        <button type="button" aria-label="Clear mood" onClick={()=>pickMood(mood)}><X size={16}/></button>
+      </>}
     </div>
   );
 
@@ -651,7 +662,7 @@ export function ExploreMap({
         ) : null}
 
         {desktop === false ? (
-          <div className="absolute inset-x-0 top-0 z-10 space-y-2 bg-gradient-to-b from-cream via-cream/80 to-transparent px-3 pb-6 pt-3">
+          <div className="absolute inset-x-0 top-0 z-10 space-y-2 px-3 pt-3 pointer-events-none [&>*]:pointer-events-auto">
             <LocationSearch onPick={flyTo} />
             {chips}
           </div>
@@ -667,10 +678,10 @@ export function ExploreMap({
         ) : null}
 
         {/* The key: every kind of place in view, its colour and icon. Tap one to show or hide it. */}
-        <div className="absolute right-3 top-[124px] z-10 flex flex-col items-end gap-2 lg:top-4">
+        <div className="absolute right-3 top-[72px] z-10 flex flex-col items-end gap-2 lg:top-4">
           <button
             type="button"
-            className="h-10 rounded-full border-[1.5px] border-ink bg-paper px-4 text-sm font-bold shadow-[3px_3px_0_#000] transition-transform active:scale-95"
+            className="h-10 rounded-full bg-paper px-4 text-sm font-bold shadow-sm transition-transform active:scale-95"
             aria-expanded={keyOpen}
             aria-controls="map-key"
             onClick={() => setKeyOpen((o) => !o)}
@@ -714,24 +725,7 @@ export function ExploreMap({
           ) : null}
         </div>
 
-        {mood ? (
-          <div className="absolute left-3 right-[92px] top-[124px] z-10 lg:left-4 lg:right-auto lg:top-4 lg:w-[340px]">
-            <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-paper p-3 shadow-[4px_4px_0_#000] fade-in">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full shadow-[0_0_0_1.5px_#000]" style={{ background: mood.color, color: inkOn(mood.color) }} aria-hidden="true">
-                <CategoryIcon name={mood.icon} size={19} strokeWidth={2.2} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold leading-tight">{mood.label}</span>
-                <Link href={`/moods/${mood.slug}`} className="text-xs font-semibold underline underline-offset-2">
-                  Ideas and plans to steal
-                </Link>
-              </span>
-              <button type="button" onClick={() => pickMood(mood)} className="grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-sand" aria-label={`Stop showing ${mood.label}`}>
-                <X size={17} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        ) : null}
+
 
         <Link
           href={planHref}
