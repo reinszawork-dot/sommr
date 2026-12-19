@@ -1779,50 +1779,26 @@ footer a {
 }
 
 /* ─────────────────────────────  Masthead and bottom bar  ───────────────────────────── */
-.masthead {
-  background: color-mix(in srgb, var(--color-cream) 92%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-/* A torn paper edge under the masthead. */
-.masthead::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  height: 8px;
-  background: var(--color-cream);
-  clip-path: polygon(0 0, 100% 0, 100% 30%, 96% 70%, 91% 35%, 86% 80%, 80% 40%, 74% 75%, 68% 30%, 61% 70%, 55% 35%, 49% 80%, 43% 40%, 37% 72%, 31% 30%, 25% 75%, 19% 38%, 13% 78%, 7% 35%, 3% 70%, 0 40%);
-  filter: drop-shadow(0 2px 0 rgb(4 48 47 / 0.12));
-  pointer-events: none;
-}
-.season-tag {
-  align-items: center;
-  height: 2rem;
-  padding: 0 0.8rem;
-  margin-right: 0.35rem;
-  border-radius: 6px;
-  background: var(--color-lemon);
-  color: var(--color-ink);
-  rotate: -3deg;
-  box-shadow: 0 2px 0 var(--color-ink);
-}
-/* Phones: the menu is a deep teal strip with cream labels; the current page gets a lemon tag. */
-.bottom-bar {
-  background: var(--color-sea-deep);
-  box-shadow: 0 -6px 18px -12px rgb(4 48 47 / 0.6);
-}
-.bottom-bar::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 100%;
-  height: 8px;
-  background: var(--color-sea-deep);
-  -webkit-mask: radial-gradient(circle at 8px 8px, #000 7.5px, #0000 8px) 0 0 / 16px 8px repeat-x;
-  mask: radial-gradient(circle at 8px 8px, #000 7.5px, #0000 8px) 0 0 / 16px 8px repeat-x;
-}
 
+.masthead, .bottom-bar { background: var(--color-cream); color: var(--color-ink); }
+.masthead { border-bottom: 1px solid #04302f30; }
+.season-tag { align-items:center; margin-right: 1rem; }
+.bottom-bar { border-top: 1px solid #04302f30; }
+.edition-link, .edition-tab { display:flex; justify-content:center; align-items:center; font-weight:600; }
+.edition-link { padding:8px 12px; border-radius:6px; font-size:.9rem; }
+.edition-link:hover, .edition-link[aria-current] { background:var(--color-ink); color:var(--color-cream); }
+.edition-tab { position:relative; flex:1; flex-direction:column; gap:5px; font-size:clamp(9px,2.75vw,12px); white-space:nowrap; }
+.section-marker { position:absolute; top:-1px; width:68%; height:4px; background:var(--color-brick); }
+.edition-tab[aria-current] { color:var(--color-brick); }
+.preference-title { font: 400 clamp(2.6rem,6vw,4rem)/1 var(--font-hand); text-transform:uppercase; margin-top:12px; }
+.city-option { position:relative;display:flex;flex-direction:column;text-align:left;padding:14px 24px 14px 12px;min-height:72px;justify-content:center;border:1px solid #04302f55;border-radius:7px; }
+.city-option[aria-checked=true] { background:var(--color-ink);color:var(--color-cream); }
+.interest-index { display:grid;margin-top:24px;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+.interest-option { display:grid;grid-template-columns:28px 1fr 20px;align-items:center;text-align:left;padding:14px 10px;gap:8px;border-top:1px solid #04302f55;font-weight:600;transition:background-color .2s; }
+.interest-option span:first-child { font-size:12px;letter-spacing:.08em; }
+.interest-option small { display:block;font-size:13px;font-weight:400; }
+.city-option:hover, .interest-option:hover { border-color:currentColor; }
+.interest-option[aria-pressed=true] { background:var(--color-lime);color:var(--color-ink); }
 .day-rule::after {
   content: '';
   flex: 1;

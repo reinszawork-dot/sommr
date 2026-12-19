@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import { m } from 'motion/react';
 import { CalendarDays, Compass, House, Route, Sun, Trophy, User, UserPlus } from 'lucide-react';
 import { SPRING } from '@/components/motion/MotionProvider';
-import { Swash } from '@/components/brand/Art';
 import { Logo } from '@/components/ui/Logo';
 
 export const NAV = [
@@ -43,11 +42,7 @@ function useOptimisticPath() {
   return [pending ?? pathname, setPending] as const;
 }
 
-/**
- * The masthead: the logo, the menu in condensed poster capitals with a painted swash under the
- * page you are on, and a slot on the right for the account. The menu shows from laptop width;
- * phones use the bottom bar.
- */
+
 export function SiteHeader({ guest = false, children }: { guest?: boolean; children?: React.ReactNode }) {
   const [path, setPending] = useOptimisticPath();
   const items: readonly NavItem[] = guest ? GUEST_NAV : NAV.filter((n) => n.href !== '/profile');
@@ -67,14 +62,8 @@ export function SiteHeader({ guest = false, children }: { guest?: boolean; child
                     href={href}
                     onClick={() => setPending(href)}
                     aria-current={active ? 'page' : undefined}
-                    className={`hand relative block px-3 py-2 text-[1.08rem] uppercase tracking-[0.05em] transition-colors duration-300 ${active ? 'text-ink' : 'text-ink-2 hover:text-pink-deep'}`}
-                  >
-                    {active ? (
-                      <m.span layoutId="nav-swash" transition={SPRING.layout} className="absolute inset-x-1.5 bottom-0.5 h-2.5" aria-hidden="true">
-                        <Swash className="h-full w-full" />
-                      </m.span>
-                    ) : null}
-                    <span className="relative">{label}</span>
+                    className="edition-link">
+                    <span>{label}</span>
                   </Link>
                 </li>
               );
@@ -102,17 +91,11 @@ export function BottomNav({ guest = false }: { guest?: boolean }) {
                 href={href}
                 onClick={() => setPending(href)}
                 aria-current={active ? 'page' : undefined}
-                className="hand group relative flex flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap text-[0.72rem] uppercase tracking-[0.03em] min-[380px]:text-[0.78rem]"
+                className="edition-tab"
               >
-                <span className="relative grid h-8 w-12 place-items-center">
-                  {active ? (
-                    <m.span layoutId="bottom-pill" transition={SPRING.layout} className="absolute inset-0 rounded-[10px] bg-lemon" aria-hidden="true" />
-                  ) : null}
-                  <m.span className="relative" animate={active ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-                    <Icon size={20} strokeWidth={active ? 2.1 : 1.8} className={`transition-colors duration-300 ${active ? 'text-ink' : 'text-cream'}`} aria-hidden="true" />
-                  </m.span>
-                </span>
-                <span className={`transition-colors duration-300 text-cream`}>{item.short ?? label}</span>
+                {active && <m.span layoutId="current-section" transition={SPRING.layout} className="section-marker" aria-hidden="true" />}
+                <Icon size={18} strokeWidth={active ? 2.4 : 1.7} aria-hidden="true" />
+                <span>{item.short ?? label}</span>
               </Link>
             </li>
           );

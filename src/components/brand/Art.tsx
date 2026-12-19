@@ -489,12 +489,3 @@ export function Sparkle({ className, style, fill = INK.lemon }: { className?: st
     </svg>
   );
 }
-
-/** A loose painted swash, for under a headline. */
-export function Swash({ className, style, fill = INK.pink }: { className?: string; style?: CSSProperties; fill?: string }) {
-  return (
-    <svg viewBox="0 0 400 40" preserveAspectRatio="none" className={className} style={style} aria-hidden="true" focusable="false">
-      <path className="art-swash" d="M6 24C80 10 200 4 394 8C300 14 210 18 150 24C220 22 300 24 360 28C260 36 120 38 10 34C40 30 70 28 90 26C60 26 30 26 6 24Z" fill={fill} filter="url(#somer-rough)" />
-    </svg>
-  );
-}

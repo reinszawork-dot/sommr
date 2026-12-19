@@ -1,15 +1,13 @@
 'use client';
 
-import Image from 'next/image';
 import { useState, useTransition } from 'react';
 import { Check, Plus } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { BUCKET_SUGGESTIONS } from '@/lib/bucket-suggestions';
 import { INTERESTS } from '@/lib/interests';
-import { PHOTOS } from '@/lib/photos';
 import { addBucketAction } from '@/server/actions/activity';
 
-/** Bucket-list ideas that match the user's interests, one per interest, with a photo. */
+/** Bucket-list ideas that match the user's interests, one per interest. */
 export function Recommendations({ interests, existing }: { interests: string[]; existing: string[] }) {
   const toast = useToast();
   const [added, setAdded] = useState<string[]>(existing);
@@ -17,7 +15,7 @@ export function Recommendations({ interests, existing }: { interests: string[]; 
   // Round-robin through the user's interests, then everything else, until we have four ideas.
   const order = [...interests, ...INTERESTS.map((i) => i.slug).filter((s) => !interests.includes(s))];
   const pools = order.map((slug) => BUCKET_SUGGESTIONS.filter((s) => s.interest === slug && !existing.includes(s.slug)));
-  const photoOf = (s: (typeof BUCKET_SUGGESTIONS)[number]) => s.photo ?? INTERESTS.find((it) => it.slug === s.interest)!.photo;
+  const varietyKey = (s: (typeof BUCKET_SUGGESTIONS)[number]) => s.photo ?? s.interest;
   const picks: (typeof BUCKET_SUGGESTIONS)[number][] = [];
   // Prefer variety: no two cards with the same photo while there are alternatives.
   for (const allowRepeat of [false, true]) {
@@ -25,7 +23,7 @@ export function Recommendations({ interests, existing }: { interests: string[]; 
       for (const pool of pools.slice(0, Math.max(interests.length, 1) + (round > 0 ? order.length : 0))) {
         const s = pool[round];
         if (!s || picks.includes(s)) continue;
-        if (!allowRepeat && picks.some((p) => photoOf(p) === photoOf(s))) continue;
+        if (!allowRepeat && picks.some((p) => varietyKey(p) === varietyKey(s))) continue;
         picks.push(s);
         if (picks.length === 4) break;
       }
@@ -36,17 +34,12 @@ export function Recommendations({ interests, existing }: { interests: string[]; 
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {picks.map((s, i) => {
         const interest = INTERESTS.find((it) => it.slug === s.interest)!;
-        const photo = PHOTOS[photoOf(s)];
         const isAdded = added.includes(s.slug);
         return (
-          <div key={s.slug} data-reveal="image" style={{ ['--i' as string]: i }}>
-          <article data-tilt="4" data-tilt-glare="" className="group relative h-56 overflow-hidden rounded-[18px] text-white">
-            <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-[scale] duration-1000 ease-[var(--ease-soft)] group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+          <article key={s.slug} className="flex flex-col justify-between gap-5 border-t border-current py-4">
               <div>
-                <p className={`sticker ${["bg-lemon text-ink","bg-pink-deep text-cream","bg-sea-deep text-cream","bg-sun text-ink"][i % 4]}`}>{interest.label}</p>
-                <h3 className="display mt-2 text-[1.55rem] leading-[1.05]">{s.title}</h3>
+                <p className="text-xs font-semibold uppercase tracking-widest">{String(i + 1).padStart(2, '0')} / {interest.label}</p>
+                <h3 className="hand mt-3 text-3xl leading-tight uppercase">{s.title}</h3>
               </div>
               <button
                 type="button"
@@ -60,15 +53,12 @@ export function Recommendations({ interests, existing }: { interests: string[]; 
                     toast('Added to your bucket list', { detail: r.earned.length ? `New badge: ${r.earned[0].title}` : undefined });
                   })
                 }
-                className={`group/btn grid h-10 w-10 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-300 active:scale-90 ${
-                  isAdded ? 'bg-leaf text-ink' : 'bg-white/90 text-ink hover:scale-105 hover:bg-white'
-                }`}
+                className="btn btn-primary self-start"
               >
                 {isAdded ? <Check size={18} strokeWidth={2.5} className="pop-in" aria-hidden="true" /> : <Plus size={18} strokeWidth={2.5} className="icon-spin" aria-hidden="true" />}
+              {isAdded ? 'Added' : 'Add to list'}
               </button>
-            </div>
           </article>
-          </div>
         );
       })}
     </div>

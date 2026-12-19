@@ -1,10 +1,8 @@
-import type { PhotoKey } from './photos';
 
 export interface Interest {
   slug: string;
   label: string;
   blurb: string;
-  photo: PhotoKey;
   /** Explore categories that suit this interest, most relevant first. */
   placeCategories: string[];
   /** What's On categories that suit this interest. */
@@ -16,7 +14,6 @@ export const INTERESTS: Interest[] = [
     slug: 'food',
     label: 'Food & braais',
     blurb: 'Long lunches, smoky braais and new places to eat.',
-    photo: 'braai',
     placeCategories: ['braai', 'restaurants', 'coffee'],
     eventCategories: ['food-market'],
   },
@@ -24,7 +21,6 @@ export const INTERESTS: Interest[] = [
     slug: 'beaches',
     label: 'Beaches',
     blurb: 'Salt water, tidal pools and lazy beach days.',
-    photo: 'beach-sunset',
     placeCategories: ['beaches', 'scenic'],
     eventCategories: ['outdoor'],
   },
@@ -32,7 +28,6 @@ export const INTERESTS: Interest[] = [
     slug: 'road-trips',
     label: 'Road trips',
     blurb: 'Padstals, passes and the open road.',
-    photo: 'blyde-canyon',
     placeCategories: ['scenic', 'outdoors'],
     eventCategories: ['festival'],
   },
@@ -40,7 +35,6 @@ export const INTERESTS: Interest[] = [
     slug: 'music',
     label: 'Music',
     blurb: 'Live sets, DJs and summer anthems.',
-    photo: 'concert',
     placeCategories: ['entertainment'],
     eventCategories: ['music', 'djs', 'live'],
   },
@@ -48,7 +42,6 @@ export const INTERESTS: Interest[] = [
     slug: 'festivals',
     label: 'Festivals',
     blurb: 'Big weekends, small-town fêtes and everything between.',
-    photo: 'festival',
     placeCategories: ['festivals', 'markets'],
     eventCategories: ['festival', 'party', 'christmas-market'],
   },
@@ -56,7 +49,6 @@ export const INTERESTS: Interest[] = [
     slug: 'outdoors',
     label: 'Outdoor adventures',
     blurb: 'Hikes, waterfalls, camping and sunrise missions.',
-    photo: 'camping',
     placeCategories: ['outdoors', 'scenic', 'beaches', 'camping', 'hiking'],
     eventCategories: ['outdoor', 'sport'],
   },
@@ -64,7 +56,6 @@ export const INTERESTS: Interest[] = [
     slug: 'relaxation',
     label: 'Relaxation',
     blurb: 'Slow mornings, picnics and doing very little, well.',
-    photo: 'unwind',
     placeCategories: ['scenic', 'coffee', 'outdoors'],
     eventCategories: ['community', 'live'],
   },
@@ -72,7 +63,6 @@ export const INTERESTS: Interest[] = [
     slug: 'markets',
     label: 'Markets & shopping',
     blurb: 'Night markets, makers and Saturday morning finds.',
-    photo: 'market',
     placeCategories: ['markets', 'coffee'],
     eventCategories: ['food-market', 'christmas-market', 'community'],
   },
