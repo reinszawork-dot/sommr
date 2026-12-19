@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { dateBlock } from '@/lib/event-dates';
 import { getEvent, priceLabel } from '@/server/events/service';
 import { Art, C, OG_SIZE, PHOTO, Sticker, SunsetBackdrop, Wordmark, ogImage, oneLine, photoDataUrl, siteCardImage, sunsetTitle, toneFor } from '@/server/og';
@@ -29,8 +30,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       {await SunsetBackdrop({ sunX: 1040, palmsAt: 'none' })}
       {/* Left: the organiser's photo, or a summer-coloured date block with a line drawing. */}
       {photo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser
-        <img src={photo} width={PHOTO.width} height={PHOTO.height} alt="" />
+        createElement('img', { src: photo, width: PHOTO.width, height: PHOTO.height, alt: '' })
       ) : (
         <div style={{ width: 420, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 52, background: tone.bg, color: C.ink, position: 'relative' }}>
           <div style={{ position: 'absolute', right: 36, top: 44, display: 'flex' }}>

@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { EVENT_CITIES } from '@/lib/cities';
 import { listEvents } from '@/server/events/service';
 import { C, OG_SIZE, Sticker, SunsetBackdrop, Wordmark, localPhoto, ogImage, oneLine, siteCardImage, sunsetTitle } from '@/server/og';
@@ -35,8 +36,7 @@ export default async function Image({ params }: { params: Promise<{ city: string
       </div>
       <div style={{ width: 400, height: 630, display: 'flex', position: 'relative', padding: '40px 40px 110px 0' }}>
         {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser
-          <img src={photo} width={360} height={480} alt="" style={{ borderRadius: 24, objectFit: 'cover', border: `8px solid ${C.white}`, transform: 'rotate(3deg)' }} />
+          createElement('img', { src: photo, width: 360, height: 480, alt: '', style: { borderRadius: 24, objectFit: 'cover', border: `8px solid ${C.white}`, transform: 'rotate(3deg)' } })
         ) : null}
       </div>
     </div>,

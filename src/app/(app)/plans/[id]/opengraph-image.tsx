@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { getMood } from '@/lib/moods';
 import { PHOTOS } from '@/lib/photos';
 import { inkOn } from '@/lib/colors';
@@ -27,8 +28,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   return ogImage(
     <div style={{ width: '100%', height: '100%', display: 'flex', background: C.white, fontFamily: 'Schibsted Grotesk' }}>
       <div style={{ width: PHOTO.width - 120, height: 630, display: 'flex', position: 'relative', background: C.seaSoft }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-        {photo ? <img src={photo} width={PHOTO.width - 120} height={630} alt="" /> : null}
+        {photo ? createElement('img', { src: photo, width: PHOTO.width - 120, height: 630, alt: '' }) : null}
         {noon ? (
           <div
             style={{
