@@ -15,7 +15,7 @@ export function SummerTabs() {
   const [pending, setPending] = useState<string | null>(null);
   useEffect(() => setPending(null), [path]);
   return (
-    <nav aria-label="My Summer sections">
+    <nav className="mb-6 overflow-x-auto" aria-label="My Summer sections">
       <Segmented id="summer-tabs" label="My Summer sections" items={TABS} value={pending ?? path} onChange={setPending} />
     </nav>
   );

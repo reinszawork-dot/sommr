@@ -2,6 +2,7 @@
 
 import { wheelSideways } from '@/lib/wheel-sideways';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { loadMap } from '@/lib/load-map';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Marker } from 'maplibre-gl';
 import { Heart, Search, Ticket } from 'lucide-react';
@@ -87,9 +88,8 @@ export function PlannerMap({
     let map: MlMap | null = null;
     let observer: ResizeObserver | null = null;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
-      ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
         container: box,
         style: MAP_STYLE_URL,
@@ -287,7 +287,7 @@ export function PlannerMap({
     if (!ready || !map) return;
     let cancelled = false;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
       markers.current.forEach((m) => m.remove());
       markers.current = pins.map((s) => {
@@ -350,7 +350,7 @@ export function PlannerMap({
     if (!ready || !map || !picked) return;
     let cancelled = false;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
       const dot = document.createElement('span');
       dot.className = picked.type === 'pin' ? 'plan-drop' : 'plan-halo';

@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ChallengeForm } from '@/components/admin/ChallengeForm';
@@ -15,8 +16,8 @@ export default async function EditChallengePage({ params, searchParams }: PagePr
   if (!c) notFound();
   const cats = (await getCategories('place')).filter((x) => x.osm_filters.length);
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="display mb-8 text-5xl">Edit challenge</h1>
+    <div data-desk="challenges-edit" className="mx-auto max-w-3xl">
+      <DeskTitle section="Activity details" photo="braai" back="challenges">Edit challenge</DeskTitle>
       {saved === '1' ? <p className="mb-6 rounded-2xl bg-leaf-soft px-4 py-3 text-sm text-[#436b39]">Challenge created.</p> : null}
       <div className="card p-6 sm:p-8">
         <ChallengeForm

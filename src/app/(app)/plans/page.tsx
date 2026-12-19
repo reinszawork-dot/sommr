@@ -23,15 +23,15 @@ export default async function PlansPage() {
         <div><p className="eyebrow">Day plans</p><h1>Make a day of it</h1></div>
         <Link href="/plans/new" className="btn btn-primary"><Plus size={17}/> New plan</Link>
       </div>
-      <div className="day-route">
-        {['Coffee stop','Something sweet','Sunset chairs'].map((label,i)=>(
+      <nav className="day-route" aria-label="Day ideas by time">
+        {['Coffee & markets','Beach break','Sundowners'].map((label,i)=>(
           <Link key={label} href={['/moods/coffee-markets','/moods/beach-day','/moods/sundowners'][i]}>
             <span style={{backgroundImage:'url(/summer-deck/2-'+(i+1)+'.webp)'}}/>
             <div><small>{['Morning','Afternoon','Golden hour'][i]}</small><strong>{label}</strong></div>
             <span aria-hidden="true">↗</span>
           </Link>
         ))}
-      </div>
+      </nav>
 
       <section aria-labelledby="ideas" className="mb-10">
         <h2 id="ideas" className="display text-2xl">

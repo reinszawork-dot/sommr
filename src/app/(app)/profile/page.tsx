@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { absoluteUrl } from '@/server/seo';
 import { LogOut, Shield, Trophy } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { PreferencesForm } from '@/components/onboarding/PreferencesForm';
 import { ChangePasswordForm, DeleteAccountForm } from '@/components/profile/AccountForms';
 import { Avatar } from '@/components/ui/Avatar';
@@ -23,36 +23,24 @@ export default async function ProfilePage() {
   const [points, earned] = await Promise.all([totalPoints(user.id), userAchievements(user.id)]);
   const city = getCity(user.citySlug);
   return (
-    <Page>
-      <PageHeader
-        eyebrow="your profile"
-        title={user.displayName}
-        paint={{ name: 'profile', color: '#c9412c' }}
-        actions={
-          <>
-            {user.role === 'admin' ? (
-              <Link href="/admin" className="btn btn-cream">
-                <Shield size={17} aria-hidden="true" /> Admin
-              </Link>
-            ) : null}
-            <form action={logoutAction}>
-              <button type="submit" className="btn btn-cream">
-                <LogOut size={17} aria-hidden="true" /> Sign out
-              </button>
-            </form>
-          </>
-        }
-      >
-        <span className="flex items-center gap-3">
-          <Avatar name={user.displayName} size={52} />
-          <span className="font-medium">
-            {city?.name ?? 'South Africa'}
-            {user.locationMode === 'device' ? ' · using your location' : ''} · member since {formatDateWithYear(user.createdAt)}
-          </span>
-        </span>
-      </PageHeader>
+    <Page className="member-profile">
+      <header className="identity">
+        <Avatar name={user.displayName} size={80} />
+        <div>
+          <p className="section-label">My summer · Profile</p>
+          <h1>{user.displayName}</h1>
+          <p>{city?.name ?? 'South Africa'}{user.locationMode === 'device' ? ' · using your location' : ''}</p>
+          <p>Member since {formatDateWithYear(user.createdAt)}</p>
+        </div>
+        <div className="account-actions">
+          {user.role === 'admin' && <Link href="/admin" className="btn btn-ghost"><Shield size={17} /> Admin</Link>}
+          <form action={logoutAction}>
+            <button type="submit" className="btn btn-ghost"><LogOut size={17} /> Sign out</button>
+          </form>
+        </div>
+      </header>
 
-      <Link href="/challenges" className="card card-hover mt-8 flex items-center gap-4 p-5">
+      <Link href="/challenges" className="profile-record flex items-center gap-4">
         <span className="grid h-12 w-12 place-items-center rounded-full bg-coral-soft text-pink-deep">
           <Trophy size={22} aria-hidden="true" />
         </span>
@@ -64,9 +52,9 @@ export default async function ProfilePage() {
         </span>
       </Link>
 
-      <section className="card mt-8 flex flex-col gap-4 bg-sun-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="invite">
+      <section className="member-invite" aria-labelledby="invite">
         <div>
-          <h2 id="invite" className="display text-[1.8rem]">Summer’s better with your people</h2>
+          <h2 id="invite" className="text-2xl font-bold">Summer’s better with your people</h2>
           <p className="mt-1 text-ink-2">Invite friends to Somer and plan days out together.</p>
         </div>
         <WhatsAppButton
@@ -77,7 +65,7 @@ export default async function ProfilePage() {
       </section>
 
       <section className="card mt-8 p-6 sm:p-8" aria-labelledby="prefs">
-        <h2 id="prefs" className="sr-only">
+        <h2 id="prefs" className="mb-5 text-2xl font-bold">
           Preferences
         </h2>
         <PreferencesForm

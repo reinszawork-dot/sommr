@@ -19,7 +19,7 @@ SOMMR is a South African summer lifestyle and discovery app (Next.js 16, React 1
 ## Rules for this project
 - **Never invent data.** No sample events, places or listings shown as real. Missing integrations get a clear empty state and a note in the README.
 - Secrets stay server-side in `src/server/env.ts`; document new settings in `.env.example`.
-- SOMER uses Coastal Summer, Golden Hour and Tropical Escape. Shared tokens and controls live in src/app/globals.css. The six covers use SummerDeck.module.css and section compositions use summer.css. Use Schibsted Grotesk for reading and controls, Anton for poster type and Knewave for brush lettering. Check both motion preferences.
+- SOMER uses Coastal Summer, Golden Hour and Tropical Escape. Shared tokens and controls live in src/app/globals.css. The six covers use SummerDeck.module.css and section compositions use summer.css. Use Outfit for reading and controls, Anton for poster type and Knewave only for the cover wordmark. Check both motion preferences.
 - Check accessibility (WCAG AA) and the phone layout for UI changes.
 - Times are South African (SAST, UTC+2).
 

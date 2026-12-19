@@ -3,8 +3,6 @@ import { ViewTransition } from 'react';
 import { Shield } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { WordReveal } from '@/components/motion/WordReveal';
-import { SunsetScene, sceneTone, type Scene } from '@/components/ui/SunsetScene';
-import { WaveBand } from '@/components/brand/Art';
 import { getCity } from '@/lib/cities';
 import { seasonState } from '@/lib/season';
 import type { SessionUser } from '@/server/auth';
@@ -61,79 +59,6 @@ export function Page({ children, className = '', wide = false }: { children: Rea
         {children}
       </main>
     </ViewTransition>
-  );
-}
-
-export function PageHeader({
-  eyebrow,
-  title,
-  children,
-  actions,
-  scene = 'palms',
-  paint,
-}: {
-  eyebrow?: React.ReactNode;
-  title: React.ReactNode;
-  children?: React.ReactNode;
-  actions?: React.ReactNode;
-  /** The page's poster: each menu page has its own colour and drawing. */
-  scene?: Scene;
-  /** A painted banner (public/art/painted/banner-<name>.webp) on its sampled colour; replaces the drawn scene. */
-  paint?: { name: 'whatson' | 'explore' | 'challenges' | 'mysummer' | 'profile' | 'plans'; color: string; ink?: boolean; centre?: boolean; /** A full painted scene behind centred words, with the menu over it. */ scene?: string };
-}) {
-  if (paint) {
-    return (
-      <header className={`pbanner -mt-6 mb-10 lg:-mt-10 lg:mb-12 ${paint.ink ? 'pbanner-ink' : ''} pbanner-${paint.name} ${paint.centre ? 'pbanner-centre' : ''} ${paint.scene ? 'pbanner-scene bleed-top' : ''}`} style={{ ['--pb-c' as string]: paint.color, ['--pb-i' as string]: `url(${paint.scene ?? `/art/painted/banner-${paint.name}.webp`})` }}>
-        <span className="pbanner-art" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
-          <div className="pbanner-text">
-            <h1 className="pbanner-title">
-              <WordReveal>{title}</WordReveal>
-              {eyebrow ? <span className="script pbanner-script">{eyebrow}</span> : null}
-            </h1>
-            {children ? (
-              <div className="page-enter pbanner-body" style={{ animationDelay: '260ms' }}>
-                {children}
-              </div>
-            ) : null}
-            {actions ? (
-              <div className="page-enter pbanner-acts" style={{ animationDelay: '340ms' }}>
-                {actions}
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </header>
-    );
-  }
-  // A full-width poster band in the page's colour, its drawing on the right, rolling into the paper below.
-  return (
-    <header className={`sunset banner ${sceneTone(scene)} -mt-6 mb-10 flex min-h-[440px] items-end pb-16 pt-[13.5rem] sm:min-h-[400px] sm:pb-20 sm:pt-24 lg:-mt-10 lg:mb-12 lg:min-h-[440px]`}>
-      <SunsetScene scene={scene} />
-      <div className="relative mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[620px]">
-          {eyebrow ? (
-            <p className="banner-tag fade-in" style={{ animationDuration: '700ms' }}>
-              {eyebrow}
-            </p>
-          ) : null}
-          <h1 className="display display-poster mt-3 text-[2.9rem] leading-[0.95] sm:text-[3.6rem] lg:text-[4.4rem]">
-            <WordReveal>{title}</WordReveal>
-          </h1>
-          {children ? (
-            <div className="banner-text page-enter mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed" style={{ animationDelay: '260ms' }}>
-              {children}
-            </div>
-          ) : null}
-          {actions ? (
-            <div className="page-enter mt-6 flex flex-wrap gap-2.5" style={{ animationDelay: '340ms' }}>
-              {actions}
-            </div>
-          ) : null}
-        </div>
-      </div>
-      <WaveBand className="banner-foot absolute inset-x-0 -bottom-px h-7 w-full sm:h-10" fill="var(--color-cream)" crest="color-mix(in srgb, var(--color-cream) 45%, transparent)" />
-    </header>
   );
 }
 

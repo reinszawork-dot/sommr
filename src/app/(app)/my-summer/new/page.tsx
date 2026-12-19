@@ -1,3 +1,4 @@
+import { Photo } from '@/components/ui/Photo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -46,13 +47,16 @@ export default async function NewMemoryPage({ searchParams }: PageProps<'/my-sum
   }
   return (
     <Page>
-      <div className="mx-auto max-w-2xl">
+      <div className="story-form memory">
+        <header>
         <Link href="/my-summer" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-3 hover:text-ink">
           <ArrowLeft size={16} aria-hidden="true" /> My Summer
         </Link>
         <h1 className="display text-5xl">Add a memory</h1>
         <p className="mt-2 text-ink-3">A photo, a few words — enough to bring the day back in February.</p>
-        <div className="card mt-8 p-6 sm:p-8">
+          <div className="form-photo"><Photo name="sunset-picnic" alt="" sizes="(min-width: 960px) 385px, 92vw" /></div>
+        </header>
+        <div className="card p-5 sm:p-8">
           <MemoryForm defaults={{ title, happenedOn, maxDate: today, placeName, placeId: placeName ? placeId : '', challengeId, bucketId, context }} />
         </div>
       </div>

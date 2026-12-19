@@ -14,7 +14,7 @@ import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
 import { Barcode, StubDate, startTime } from '@/components/events/EventCard';
-import { NightPhoto } from '@/components/events/PaintedTicket';
+import { NightPhoto } from '@/components/events/EventPass';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
 import { ExpandableText } from '@/components/common/ExpandableText';

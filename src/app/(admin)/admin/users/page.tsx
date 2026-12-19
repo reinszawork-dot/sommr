@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { ActionButton } from '@/components/admin/ActionButton';
 import { getCity } from '@/lib/cities';
@@ -19,11 +20,12 @@ export default async function UsersPage({ searchParams }: PageProps<'/admin/user
     from users u ${q ? sql`where u.email ilike ${like} or u.display_name ilike ${like}` : sql.empty}
     order by u.created_at desc limit 200`);
   return (
-    <div className="space-y-6">
-      <h1 className="display wave-under w-fit text-5xl">Users</h1>
+    <div data-desk="users" className="space-y-6">
+      <DeskTitle section="Membership" photo="friends-table">Users</DeskTitle>
       <form role="search">
-        <input name="q" defaultValue={q} placeholder="Search name or email" className="input !h-10 max-w-sm !rounded-full" aria-label="Search users" />
+        <input name="q" defaultValue={q} placeholder="Search name or email" className="input !h-10 max-w-sm" aria-label="Search users" />
       </form>
+      {!users.length && <p role="status">No members match this search.</p>}
       <ul className="card divide-y divide-line">
         {users.map((u) => (
           <li key={u.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3">

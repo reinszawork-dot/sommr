@@ -35,9 +35,9 @@ export function AdminNav({ pending }: { pending: number }) {
             href={i.href}
             onClick={() => setClicked(i.href)}
             aria-current={active ? 'page' : undefined}
-            className={`chip relative isolate ${active ? '!border-transparent !bg-transparent' : ''}`}
+            className={`desk-link relative isolate ${active ? '!border-transparent !bg-transparent' : ''}`}
           >
-            {active ? <m.span layoutId="admin-nav" transition={SPRING.layout} className="absolute inset-0 -z-10 rounded-full bg-ink" aria-hidden="true" /> : null}
+            {active ? <m.span layoutId="admin-nav" transition={SPRING.layout} className="absolute inset-0 -z-10 rounded-lg bg-ink" aria-hidden="true" /> : null}
             {i.label}
             {i.href === '/admin/submissions' && pending > 0 ? (
               <span className="grid h-5 min-w-5 place-items-center rounded-full bg-pink-deep px-1 text-[0.7rem] font-semibold text-cream">{pending}</span>

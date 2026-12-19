@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus, Star } from 'lucide-react';
@@ -29,10 +30,10 @@ export default async function AdminPlaces({ searchParams }: PageProps<'/admin/pl
     query<{ source: string; n: number }>(sql`select source, count(*)::int as n from places group by source`),
   ]);
   return (
-    <div className="space-y-6">
+    <div data-desk="places" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display wave-under w-fit text-5xl">Places</h1>
+          <DeskTitle section="Directory" photo="durban-pier">Places</DeskTitle>
           <p className="mt-2 text-sm text-ink-3">{totals.map((t) => `${t.n} from ${t.source === 'osm' ? 'OpenStreetMap' : t.source}`).join(' · ') || 'No places yet — they load from OpenStreetMap as people explore.'}</p>
         </div>
         <Link href="/admin/places/new" className="btn btn-primary">

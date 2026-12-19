@@ -1,6 +1,7 @@
 'use client';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { loadMap } from '@/lib/load-map';
 import { useEffect, useRef } from 'react';
 import { MAP_STYLE_URL, warmStyle } from '@/components/explore/mapStyle';
 
@@ -14,9 +15,8 @@ export function MiniMap({ lat, lng, color = '#a8286e', label }: { lat: number; l
     const box = el.current;
     if (!box) return;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
-      ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
         container: box,
         style: MAP_STYLE_URL,

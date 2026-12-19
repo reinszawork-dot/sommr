@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check, Copy, Pencil } from 'lucide-react';
@@ -34,9 +35,9 @@ export default async function SubmissionsPage() {
     select ((select count(*) from events where status = 'pending' and review_note like 'Found by agent%')
           + (select count(*) from places where status = 'pending' and review_note like 'Found by agent%'))::int as n`);
   return (
-    <div className="space-y-10">
+    <div data-desk="submissions" className="space-y-10">
       <div>
-        <h1 className="display wave-under w-fit text-5xl">Submissions</h1>
+        <DeskTitle section="Community review" photo="market">Submissions</DeskTitle>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">
           Events and places suggested by members. Check each one against an official source before approving — nothing is shown publicly until you do.
         </p>

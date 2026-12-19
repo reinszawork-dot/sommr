@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { EventForm } from '@/components/admin/EventForm';
 import { getCategories } from '@/server/services/categories';
@@ -7,8 +8,8 @@ export const metadata: Metadata = { title: 'Add event' };
 export default async function NewEventPage() {
   const categories = await getCategories('event');
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="display mb-2 text-5xl">Add an event</h1>
+    <div data-desk="events-new" className="mx-auto max-w-3xl">
+      <DeskTitle section="New listing" photo="festival-dusk" back="events">Add an event</DeskTitle>
       <p className="mb-8 text-ink-3">Only add events you’ve verified with the organiser or an official listing.</p>
       <div className="card p-6 sm:p-8">
         <EventForm

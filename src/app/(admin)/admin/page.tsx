@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import Link from 'next/link';
 import { AlertTriangle, CircleCheck, KeyRound, Plus } from 'lucide-react';
 import { ActionButton } from '@/components/admin/ActionButton';
@@ -32,10 +33,10 @@ export default async function AdminOverview() {
     { label: 'Places fallback', ok: true, detail: nominatimFallbackEnabled() ? 'Nominatim fallback on (light use only)' : 'Overpass only' },
   ];
   return (
-    <div className="space-y-10">
+    <div data-desk="overview" className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display wave-under w-fit text-5xl">Overview</h1>
+          <DeskTitle section="Site activity" photo="cape-town">Overview</DeskTitle>
           <p className="mt-2 text-ink-3">Keep Somer’s places and events accurate and fresh.</p>
         </div>
         <div className="flex flex-wrap gap-2">

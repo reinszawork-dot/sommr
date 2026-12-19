@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { Check, Download, Trash2, X } from 'lucide-react';
 import { ActionButton } from '@/components/admin/ActionButton';
@@ -19,9 +20,9 @@ export default async function ConfessionsPage() {
     query<Row>(sql`select id, body, city, number, created_at from confessions where status = 'approved' order by number desc limit 30`),
   ]);
   return (
-    <div className="space-y-10">
+    <div data-desk="confessions" className="space-y-10">
       <div>
-        <h1 className="display wave-under w-fit text-5xl">Confessions</h1>
+        <DeskTitle section="Moderation" photo="beach-sunset">Confessions</DeskTitle>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">
           Anonymous summer stories sent through <a href="/confess" className="link">/confess</a>. Approve the good ones, then download the post card and
           post it on Instagram yourself. Reject anything with names, tags, or anything illegal, explicit or cruel.

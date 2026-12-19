@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Anton, Knewave, Schibsted_Grotesk } from 'next/font/google';
+import { Anton, Knewave, Outfit } from 'next/font/google';
 import { Suspense } from 'react';
 import { SiteAnalytics } from '@/components/analytics/SiteAnalytics';
 import { MOTION_BOOT_SCRIPT, MotionEffects } from '@/components/motion/MotionEffects';
@@ -11,9 +11,9 @@ import { ToastProvider } from '@/components/ui/Toast';
 import { env } from '@/server/env';
 import './globals.css';
 
-// One variable font file for every weight: headings and body share Schibsted Grotesk.
-const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-schibsted', display: 'swap' });
-// Brush capitals for headlines and the wordmark (the .display class).
+// One variable font file for every weight: headings and body share Outfit.
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
+// Retain the cover wordmark only for the brand signature.
 const knewave = Knewave({ subsets: ['latin'], weight: '400', variable: '--font-knewave', display: 'swap' });
 // Condensed poster capitals for tickets, dates, labels and buttons (the .hand class).
 const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' });
@@ -47,7 +47,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The boot script adds data-motion before React hydrates, hence suppressHydrationWarning.
-    <html lang="en-ZA" className={`${schibsted.variable} ${knewave.variable} ${anton.variable}`} suppressHydrationWarning>
+    <html lang="en-ZA" className={`${outfit.variable} ${knewave.variable} ${anton.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
       </head>

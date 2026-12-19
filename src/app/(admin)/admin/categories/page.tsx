@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { CategoryForm } from '@/components/admin/CategoryForm';
 import { CategoryIcon } from '@/components/ui/Icon';
@@ -8,9 +9,9 @@ export const metadata: Metadata = { title: 'Categories' };
 export default async function CategoriesPage() {
   const all = await getCategories(undefined, true);
   return (
-    <div className="space-y-10">
+    <div data-desk="categories" className="space-y-10">
       <div>
-        <h1 className="display wave-under w-fit text-5xl">Categories</h1>
+        <DeskTitle section="Discovery" photo="muizenberg-huts">Categories</DeskTitle>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">
           Place categories control what Explore imports from OpenStreetMap (by tag). Event categories sort imported events using their keywords.
         </p>

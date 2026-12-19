@@ -8,7 +8,7 @@ const ideas = [
 
 export function CoastalPicks() {
   return (
-    <section className="coastal">
+    <section className="coastal" aria-label="South Africa summer guide">
       <h1>South Africa, <br/><em>what’s the plan?</em></h1>
       <p>Find local gigs, markets and places to go. Put a day together and share it with your mates.</p>
       <div>

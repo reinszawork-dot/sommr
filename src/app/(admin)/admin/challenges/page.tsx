@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus, Star } from 'lucide-react';
@@ -10,10 +11,10 @@ export default async function AdminChallenges() {
     select c.*, (select count(*) from user_challenges uc where uc.challenge_id = c.id and uc.status = 'completed')::int as done
     from challenges c order by c.kind, c.active desc, c.title`);
   return (
-    <div className="space-y-6">
+    <div data-desk="challenges" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display wave-under w-fit text-5xl">Challenges</h1>
+          <DeskTitle section="Daily activities" photo="surf-golden">Challenges</DeskTitle>
           <p className="mt-2 text-sm text-ink-3">Each person gets one daily and one weekly challenge, picked to suit their city, the month and their interests.</p>
         </div>
         <Link href="/admin/challenges/new" className="btn btn-primary">

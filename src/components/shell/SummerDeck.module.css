@@ -55,9 +55,8 @@
 .track{pointer-events:none}
 .stage::before{content:"";position:absolute;inset:calc(-1 * min(22vw,14svh)) 0}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.stage h1,.prop,.track>div>div{position:relative;top:0;transition:top .55s ease,translate .38s ease,border-radius .5s ease}
+.stage h1,.prop,.track>div>div{position:relative;top:0;transition:translate .38s ease,border-radius .5s ease}
 .stage h1,.prop{position:absolute}
-.stage:hover h1,.stage:hover .prop,.stage:hover .track>[data-depth="0"]>div{top:calc(-1 * min(1.5svh,14px) + var(--drift,0px))}
 .prop{height:128%;top:0;bottom:auto;margin:0 auto;translate:0 -10.9375%}
 }
 

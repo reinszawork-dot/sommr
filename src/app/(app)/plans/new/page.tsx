@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { NewPlanForm } from '@/components/plans/NewPlanForm';
 import { nearestCity } from '@/lib/cities';
 import { getMood } from '@/lib/moods';
@@ -21,8 +21,15 @@ export default async function NewPlanPage({ searchParams }: PageProps<'/plans/ne
   const mood = getMood(typeof sp.mood === 'string' ? sp.mood : null)?.slug ?? (city.coastal ? 'beach-day' : 'braai-day');
   return (
     <Page>
-      <PageHeader eyebrow="where to?" title="Plan a day" paint={{ name: 'plans', color: '#f16650', ink: true }} />
+      <div className="day-builder">
+        <header>
+          <p className="section-label">Day plans</p>
+          <h1>Plan <em>a day</em></h1>
+          <div className="road-print" aria-hidden="true" />
+          <p>Pick a starting point and a pace. We’ll find places that fit your day.</p>
+        </header>
       <NewPlanForm date={nextSaturday()} lat={at.lat} lng={at.lng} mood={mood} near={city.name} />
+      </div>
     </Page>
   );
 }

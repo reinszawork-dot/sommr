@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import { Page, PageHeader } from '@/components/shell/AppShell';
+import { Page } from '@/components/shell/AppShell';
 import { EventDayList } from '@/components/events/EventDayList';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -56,13 +56,18 @@ export default async function ThisWeekendPage({ params }: PageProps<'/this-weeke
       {events.length ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventListJsonLd(`What’s on this weekend in ${city.name}`, events)) }} />
       ) : null}
-      <PageHeader eyebrow={<>This weekend · <mark className="mark">{label}</mark></>} title={`What’s on this weekend in ${city.name}`} actions={share} scene={city.slug === 'cape-town' ? 'mountain' : 'palms'}>
+      <header className="city-edition">
+        <div><p className="section-label">This weekend · {label}</p>
+          <h1>What’s on in <em>{city.name}</em></h1>
+        </div>
+        <div><p>
         {events.length
           ? `${events.length} ${events.length === 1 ? 'thing' : 'things'} to do from Friday evening to Sunday${free ? `, ${free} of them free` : ''}. Gigs, markets, festivals and summer parties, updated daily.`
           : 'Gigs, markets, festivals and summer parties, updated daily.'}
-      </PageHeader>
+        </p>{share}</div>
+      </header>
 
-      <nav aria-label="Other cities" className="-mt-2 mb-8 flex flex-wrap gap-2">
+      <nav aria-label="Other cities" className="city-line -mt-2 mb-8 flex gap-2 overflow-x-auto pb-2">
         {EVENT_CITIES.map((c) => (
           <Link key={c.slug} href={`/this-weekend/${c.slug}`} aria-current={c.slug === city.slug ? 'page' : undefined} className={`btn btn-sm ${c.slug === city.slug ? 'btn-primary' : 'btn-ghost'}`}>
             {c.name}

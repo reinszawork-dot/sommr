@@ -116,13 +116,14 @@ export function BucketList({ items, interests }: { items: BucketItemView[]; inte
                 {ideas.map((s) => (
                   <m.li
                     key={s.slug}
+                    className="min-w-0 max-w-full"
                     layout
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.18 } }}
                     transition={SPRING.layout}
                   >
-                    <button type="button" className="chip group" disabled={adding} onClick={() => add({ title: s.title, suggestion: s.slug })}>
+                    <button type="button" className="chip group h-auto min-h-11 max-w-full whitespace-normal py-2 text-left" disabled={adding} onClick={() => add({ title: s.title, suggestion: s.slug })}>
                       <Plus size={14} className="icon-spin" aria-hidden="true" /> {s.title}
                     </button>
                   </m.li>

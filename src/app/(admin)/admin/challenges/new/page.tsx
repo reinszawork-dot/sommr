@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { ChallengeForm } from '@/components/admin/ChallengeForm';
 import { getCategories } from '@/server/services/categories';
@@ -7,8 +8,8 @@ export const metadata: Metadata = { title: 'Add challenge' };
 export default async function NewChallengePage() {
   const cats = (await getCategories('place')).filter((c) => c.osm_filters.length);
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="display mb-8 text-5xl">Add a challenge</h1>
+    <div data-desk="challenges-new" className="mx-auto max-w-3xl">
+      <DeskTitle section="New activity" photo="camping" back="challenges">Add a challenge</DeskTitle>
       <div className="card p-6 sm:p-8">
         <ChallengeForm
           placeCategories={cats.map((c) => ({ slug: c.slug, label: c.label }))}

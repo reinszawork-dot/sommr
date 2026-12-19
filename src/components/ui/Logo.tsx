@@ -29,7 +29,7 @@ export function Logo({ className = '', size = 'md' }: { className?: string; size
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <SunMark size={lg ? 44 : 34} />
-      <span className={`display translate-y-[0.06em] -rotate-3 ${lg ? 'text-[2.1rem]' : 'text-[1.6rem]'} leading-none text-ink`}>Somer</span>
+      <span className={`font-[family-name:var(--font-knewave)] ${lg ? 'text-[2.1rem]' : 'text-[1.6rem]'} leading-none text-ink`}>Somer</span>
     </span>
   );
 }

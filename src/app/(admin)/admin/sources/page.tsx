@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import { AlertTriangle, CircleCheck, KeyRound, Play, Trash2 } from 'lucide-react';
 import { ActionButton } from '@/components/admin/ActionButton';
@@ -22,10 +23,10 @@ export default async function SourcesPage() {
     getCategories('event'),
   ]);
   return (
-    <div className="space-y-10">
+    <div data-desk="sources" className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display wave-under w-fit text-5xl">Imports</h1>
+          <DeskTitle section="Data sources" photo="johannesburg">Imports</DeskTitle>
           <p className="mt-2 max-w-2xl text-ink-3">
             Events are imported daily from these sources. Changed events are updated, cancelled ones flagged, removed ones archived and finished ones hidden automatically. Your manual corrections are never overwritten.
           </p>

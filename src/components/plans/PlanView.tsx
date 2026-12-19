@@ -263,30 +263,30 @@ export function PlanView({
 
   const owner = viewer.isOwner;
   const actions = (
-    <div className="page-enter pbanner-acts" style={{ animationDelay: '340ms' }}>
+    <div className="itinerary-actions" style={{ animationDelay: '120ms' }}>
       <a href={whatsappUrl(`${shareText} ${shareUrl}`)} target="_blank" rel="noopener noreferrer" onClick={() => track('share')} className="btn btn-primary">
         <MessageCircle size={17} aria-hidden="true" /> Send on WhatsApp
       </a>
       {owner ? (
         <>
           {stops.some((s) => !s.locked && s.kind && !s.event_id) ? (
-            <button type="button" onClick={reshuffle} disabled={shuffling} title="Reshuffle the unlocked stops" className="btn btn-ghost plan-cream">
+            <button type="button" onClick={reshuffle} disabled={shuffling} title="Reshuffle the unlocked stops" className="btn btn-ghost">
               {shuffling ? <Spinner /> : <Shuffle size={16} aria-hidden="true" />} Reshuffle
             </button>
           ) : null}
           {!full ? (
-            <button type="button" onClick={() => openGap(stops.length)} className="btn btn-ghost plan-cream">
+            <button type="button" onClick={() => openGap(stops.length)} className="btn btn-ghost">
               <Plus size={17} aria-hidden="true" /> Add a stop
             </button>
           ) : null}
           {day.undo ? (
-            <button type="button" onClick={day.undo} disabled={shuffling} className="btn btn-icon btn-ghost plan-cream" aria-label="Undo the last change" title="Undo">
+            <button type="button" onClick={day.undo} disabled={shuffling} className="btn btn-icon btn-ghost" aria-label="Undo the last change" title="Undo">
               <Undo2 size={17} aria-hidden="true" />
             </button>
           ) : null}
         </>
       ) : viewer.isMember ? (
-        <button type="button" disabled={pending} onClick={() => run(() => joinPlanAction(plan.id, false), 'You’re out of this one')} className="btn btn-ghost plan-cream">
+        <button type="button" disabled={pending} onClick={() => run(() => joinPlanAction(plan.id, false), 'You’re out of this one')} className="btn btn-ghost">
           <Check size={17} aria-hidden="true" /> You’re in · Leave
         </button>
       ) : (
@@ -297,7 +297,7 @@ export function PlanView({
             if (askToJoin?.('Say you’re in')) return;
             run(() => joinPlanAction(plan.id, true), `You’re in! ${plan.ownerName} will see it.`);
           }}
-          className="btn btn-ghost plan-cream"
+          className="btn btn-ghost"
         >
           <UserPlus size={17} aria-hidden="true" /> I’m in
         </button>
@@ -310,7 +310,7 @@ export function PlanView({
             if (askToJoin?.('Make this plan your own')) return;
             run(() => copyPlanAction(plan.id));
           }}
-          className="btn btn-ghost plan-cream"
+          className="btn btn-ghost"
         >
           <Copy size={16} aria-hidden="true" /> Copy to my plans
         </button>
@@ -320,16 +320,14 @@ export function PlanView({
 
   return (
     <Page wide>
-      {/* The banner: the plan's name on the painted picnic, the day in script, and what to do with it. */}
-      <header className="pbanner pbanner-ink pbanner-plans -mt-6 lg:-mt-10" style={{ ['--pb-c' as string]: '#f16650', ['--pb-i' as string]: 'url(/art/painted/banner-plans.webp)' }}>
-        <span className="pbanner-art" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
+      <header className="itinerary">
+        <div>
           {viewer.signedIn ? (
-            <Link href="/plans" transitionTypes={['nav-back']} className="hand mb-4 inline-flex items-center gap-1.5 text-[1rem] uppercase tracking-[0.1em] hover:underline">
+            <Link href="/plans" transitionTypes={['nav-back']} className="section-label mb-4 inline-flex items-center gap-1.5 hover:underline">
               <ArrowLeft size={16} aria-hidden="true" /> Day plans
             </Link>
           ) : null}
-          <div className="pbanner-text">
+          <div className="itinerary-info">
             {renaming ? (
               <form
                 className="max-w-md space-y-2"
@@ -349,28 +347,28 @@ export function PlanView({
                   <button className="btn btn-primary btn-sm !h-11" disabled={pending}>
                     Save
                   </button>
-                  <button type="button" className="btn btn-ghost btn-sm plan-cream !h-11" onClick={() => setRenaming(false)}>
+                  <button type="button" className="btn btn-ghost btn-sm !h-11" onClick={() => setRenaming(false)}>
                     Cancel
                   </button>
                 </div>
               </form>
             ) : (
-              <h1 className="pbanner-title">
+              <h1 className="itinerary-title">
                 {plan.title}
                 {owner ? (
                   <button
                     type="button"
                     onClick={() => setRenaming(true)}
-                    className="ml-2 inline-grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-cream align-middle text-ink"
+                    className="ml-2 inline-grid h-11 w-11 place-items-center rounded-lg bg-sand align-middle text-ink"
                     aria-label="Rename or change the day"
                   >
                     <Pencil size={18} aria-hidden="true" />
                   </button>
                 ) : null}
-                <span className="script pbanner-script">{plan.dayLabel ?? 'No day picked yet'}</span>
+                <span className="itinerary-date">{plan.dayLabel ?? 'No day picked yet'}</span>
               </h1>
             )}
-            <p className="page-enter pbanner-body font-medium" style={{ animationDelay: '260ms' }}>
+            <p className="itinerary-total" style={{ animationDelay: '260ms' }}>
               {[`${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`, around ? `${minutesLabel(around)} travel in all` : null].filter(Boolean).join(', ')}
             </p>
             {!owner || people.length > 1 ? (

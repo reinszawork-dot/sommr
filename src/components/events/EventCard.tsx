@@ -3,7 +3,7 @@ import type { CategoryLite } from '@/components/common/CategoryGlyph';
 import { dateBlock, dateRangeLabel, effectiveEnd, isMultiDay, relativeLastDay, type EventTimes } from '@/lib/event-dates';
 import { formatDayNumber, formatMonthShort, formatTime, relativeDay } from '@/lib/time';
 import { type EventRow } from '@/server/events/service';
-import { PaintedTicket } from '@/components/events/PaintedTicket';
+import { EventPass } from '@/components/events/EventPass';
 
 /** Start time as people should read it: never a made-up time when the organiser hasn't announced one. */
 export function startTime(e: Pick<EventRow, 'starts_at' | 'all_day' | 'time_tbc'>): string {
@@ -190,18 +190,18 @@ function Barcode({ className = '' }: { className?: string }) {
   return <span className={`barcode ${className}`} aria-hidden="true" />;
 }
 
-/** Event card for scrollers and grids: the painted ticket, which stacks itself in a narrow column. */
+/** Event card for scrollers and grids: the event pass, which stacks itself in a narrow column. */
 export function EventCard({ event, category, className = '', index }: { event: EventRow; category?: CategoryLite; className?: string; index?: number }) {
   return (
     <div className={className}>
-      <PaintedTicket event={event} category={category} index={index} />
+      <EventPass event={event} category={category} index={index} />
     </div>
   );
 }
 
-/** Row for the What's On list: a painted festival ticket (see PaintedTicket). */
+/** Row for the What's On list: a event pass (see EventPass). */
 export function EventRowItem({ event, category, showDistance, index, returnTo }: { event: EventRow; category?: CategoryLite; showDistance?: boolean; index?: number; returnTo?: string }) {
-  return <PaintedTicket event={event} category={category} showDistance={showDistance} index={index} returnTo={returnTo} />;
+  return <EventPass event={event} category={category} showDistance={showDistance} index={index} returnTo={returnTo} />;
 }
 
 export { DatePanel, toneFor, TicketArt, StubDate, Barcode };

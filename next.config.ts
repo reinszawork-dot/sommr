@@ -1,3 +1,4 @@
+import { version as mapVersion } from 'maplibre-gl/package.json';
 import type { NextConfig } from 'next';
 import { fileURLToPath } from 'node:url';
 
@@ -35,6 +36,7 @@ const redirectOldHosts =
   canonical && canonical.protocol === 'https:' && !OLD_HOSTS.includes(canonical.host) ? canonical.origin : null;
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_MAP_VERSION: mapVersion },
   turbopack: { root },
   outputFileTracingRoot: root,
   // Link-preview cards read their fonts and the site card's photo from disk.
@@ -62,7 +64,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/vendor/maplibre-gl-worker-:version.mjs',
+        source: '/vendor/maplibre-gl-:version.mjs',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {

@@ -1,3 +1,4 @@
+import { Photo } from '@/components/ui/Photo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendarPlus, Camera, CheckCircle2, Ticket } from 'lucide-react';
@@ -23,14 +24,14 @@ export default function OrganisersPage() {
       </Link>
       <p className="eyebrow mt-12">For organisers</p>
       <h1 className="display mt-2 text-5xl sm:text-6xl">List your event on Somer</h1>
-      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/festival-dusk.jpg)" }} />
+      <div className="panorama relative overflow-hidden"><Photo name="festival-dusk" alt="" sizes="(min-width: 800px) 720px, 94vw" priority /></div>
       <p className="mt-4 max-w-2xl text-lg text-ink-2">
         Running a market, gig, festival, braai day or anything worth going to this summer? Somer helps South Africans find what’s on near them.
         Listing your event is free.
       </p>
-      <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+      <ol className="process mt-10">
         {STEPS.map(({ Icon, title, text }) => (
-          <li key={title} className="card p-5">
+          <li key={title} className="py-6">
             <Icon size={20} className="text-sun-deep" aria-hidden="true" />
             <h2 className="mt-3 font-semibold">{title}</h2>
             <p className="mt-1 text-sm text-ink-3">{text}</p>

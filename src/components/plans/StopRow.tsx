@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Reorder, useDragControls } from 'motion/react';
 import { ArrowDown, ArrowUp, Car, ChevronDown, Footprints, GripVertical, Lock, LockOpen, Plus, ArrowLeftRight, Sunset, Trash2 } from 'lucide-react';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
-import { PAINTED } from '@/components/events/painted';
 import { lateBy, stayOf } from '@/lib/planner';
 import { stopName, type PlanStopView } from './types';
 import { minutesLabel, type Leg } from './useLegs';
@@ -52,9 +51,6 @@ export function StopRow({
   act: RowActions | null;
 }) {
   const drag = useDragControls();
-  const paint = Object.values(PAINTED)[i % Object.keys(PAINTED).length];
-  // Bright pink never carries words, and the yellow body needs a cream stub to stand apart.
-  const stub = paint.body === '#fbcd6b' ? 'var(--color-cream)' : 'var(--color-lemon)';
   const name = stopName(s);
   const href = s.place_id ? `/places/${s.place_id}` : s.event_id ? `/events/${s.event_id}` : null;
   // Stops are only out of time order while one is being dragged; new times come when it's dropped.
@@ -65,8 +61,7 @@ export function StopRow({
 
   const body = (
     <>
-      {/* Each stop is a painted ticket: the time on the stub, the place on the painting, a new design every stop. */}
-      <div className={`plan-ticket ${paint.ink === 'dark' ? 'plan-ticket-dark' : ''} ${current ? 'plan-ticket-on' : ''}`} style={{ ['--pt-body' as string]: paint.body, ['--pt-art' as string]: `url(${paint.art})`, ['--pt-stub' as string]: stub }}>
+      <div className={current ? "route-stop current-stop" : "route-stop"}>
         <div className="plan-stub">
           <b>{s.start_time ?? 'Any'}</b>
           <small>{s.start_time ? `Stop ${i + 1}` : `time · ${i + 1}`}</small>
@@ -86,7 +81,7 @@ export function StopRow({
           ) : (
             <p className="plan-name line-clamp-2">{name}</p>
           )}
-          {sub ? <p className="plan-sub script line-clamp-1">{sub}</p> : null}
+          {sub ? <p className="plan-sub line-clamp-1">{sub}</p> : null}
           {s.note && !open ? <p className="mt-1 text-sm font-semibold">{s.note}</p> : null}
           {showSun && !open ? (
             <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold">

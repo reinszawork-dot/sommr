@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,9 +27,9 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
   const str = (k: string) => (e[k] == null ? '' : String(e[k]));
   const manual = ['admin', 'community'].includes(e.source);
   return (
-    <div className="mx-auto max-w-3xl">
+    <div data-desk="events-edit" className="mx-auto max-w-3xl">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="display text-5xl">Edit event</h1>
+        <DeskTitle section="Event details" photo="party-lights" back="events">Edit event</DeskTitle>
         <Link href={`/events/${e.id}`} className="btn btn-ghost btn-sm">
           <ExternalLink size={15} aria-hidden="true" /> View
         </Link>

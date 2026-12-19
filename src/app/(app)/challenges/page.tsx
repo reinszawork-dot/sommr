@@ -34,7 +34,7 @@ export default async function ChallengesPage() {
     <Page>
       <header className="dares"><p className="eyebrow">Challenges</p><h1>Game on</h1>
         <label>{earnedCount} of {ACHIEVEMENTS.length} badges earned
-          <progress value={earnedCount} max={ACHIEVEMENTS.length} />
+          <progress aria-label="Badges earned" value={earnedCount} max={ACHIEVEMENTS.length} />
         </label>
       </header>
 

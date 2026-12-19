@@ -143,7 +143,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
           {[-2,-1,0,1,2].map(offset=>{
             const slide=wrap(index+offset);
             return <div key={slide} data-depth={Math.abs(offset)} style={{['--offset' as string]:offset}}>
-              <div style={{backgroundImage:'url(/summer-deck/'+themes[slide]+'-0.webp)'}}/>
+              <div style={Math.abs(offset) < 2 ? {backgroundImage:'url(/summer-deck/'+themes[slide]+'-0.webp)'} : undefined}/>
             </div>;
           })}
         </div>

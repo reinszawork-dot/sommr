@@ -20,9 +20,15 @@ export default async function SavedPage() {
     savedEvents(user.id),
     getCategoryMap(),
   ]);
+  const title = (
+    <header className="saved-shelf">
+      <h1>Saved</h1>
+      <p>{events.length} events · {places.length} places · {visited.length} visited</p>
+    </header>
+  );
   if (!places.length && !visited.length && !events.length) {
     return (
-      <div className="card">
+      <>{title}<div className="card">
         <EmptyState
           icon={Heart}
           title="Nothing saved yet"
@@ -39,11 +45,11 @@ export default async function SavedPage() {
         >
           Tap the heart on any place or event to keep it here for later.
         </EmptyState>
-      </div>
+      </div></>
     );
   }
   return (
-    <div className="space-y-12">
+    <div className="space-y-12">{title}
       {events.length ? (
         <section aria-labelledby="saved-events">
           <h2 id="saved-events" className="display mb-4 text-[1.9rem]">

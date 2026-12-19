@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -20,9 +21,9 @@ export default async function EditPlacePage({ params, searchParams }: PageProps<
   const s = (k: string) => (p[k] == null ? '' : String(p[k]));
   const osm = osmUrl(p.source_id);
   return (
-    <div className="mx-auto max-w-3xl">
+    <div data-desk="places-edit" className="mx-auto max-w-3xl">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="display text-5xl">Edit place</h1>
+        <DeskTitle section="Place details" photo="boulders-penguins" back="places">Edit place</DeskTitle>
         <Link href={`/places/${p.id}`} className="btn btn-ghost btn-sm">
           <ExternalLink size={15} aria-hidden="true" /> View
         </Link>

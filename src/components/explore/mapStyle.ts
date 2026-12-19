@@ -3,16 +3,16 @@ import type { Map as MlMap } from 'maplibre-gl';
 /** Free, keyless vector tiles from OpenFreeMap (OpenStreetMap data). */
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 
-/** Restyle the neutral Positron map in Somer's summer look: warm cream land, soft greens, calm sea blue. */
-export const MAP_BG = '#fbf1e6';
+/** Restyle the neutral Positron map in Somer's summer look: warm cream land, soft greens, shallow teal water. */
+export const MAP_BG = '#faf6ed';
 const PAINT: Record<string, Record<string, unknown>> = {
   background: { 'background-color': MAP_BG },
-  park: { 'fill-color': '#dcefd9' },
-  water: { 'fill-color': '#cfe1f0' },
+  park: { 'fill-color': '#deebbb' },
+  water: { 'fill-color': '#addbd6' },
   landcover_wood: { 'fill-color': '#d6ead2' },
   landuse_residential: { 'fill-color': '#f7e9de' },
   building: { 'fill-color': '#f0dccf' },
-  waterway: { 'line-color': '#cfe1f0' },
+  waterway: { 'line-color': '#addbd6' },
   highway_minor: { 'line-color': '#ffffff' },
   highway_path: { 'line-color': '#ffffff' },
   highway_major_casing: { 'line-color': '#efd5c6' },

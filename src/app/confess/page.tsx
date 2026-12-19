@@ -1,3 +1,4 @@
+import { Photo } from '@/components/ui/Photo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
@@ -26,8 +27,7 @@ export default function ConfessPage() {
         <span className="sticker bg-lemon text-ink" style={{ rotate: '3deg' }}>100% anonymous</span>
       </div>
       <h1 className="display mt-4 text-5xl sm:text-6xl">Confess your summer</h1>
-      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/beach-sunset.jpg)" }} />
-      <div className="wave-rule mt-4 w-40" aria-hidden="true" />
+      <div className="panorama relative overflow-hidden"><Photo name="beach-sunset" alt="" sizes="(min-width: 800px) 720px, 94vw" priority /></div>
       <p className="mt-4 text-lg text-ink-2">
         The braai that got out of hand. The holiday crush. The thing your mom still doesn’t know. Tell us. No sign-in, no name. The best ones
         get posted on Instagram at <a href="https://www.instagram.com/mysomer" className="link" target="_blank" rel="noreferrer">@mysomer</a>.

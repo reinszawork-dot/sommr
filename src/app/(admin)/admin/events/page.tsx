@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus, Star } from 'lucide-react';
@@ -33,9 +34,9 @@ export default async function AdminEvents({ searchParams }: PageProps<'/admin/ev
     </Link>
   );
   return (
-    <div className="space-y-6">
+    <div data-desk="events" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="display wave-under w-fit text-5xl">Events</h1>
+        <DeskTitle section="Programme" photo="concert">Events</DeskTitle>
         <Link href="/admin/events/new" className="btn btn-primary">
           <Plus size={17} aria-hidden="true" /> Add event
         </Link>

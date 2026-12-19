@@ -1,3 +1,4 @@
+import { DeskTitle } from '@/components/admin/DeskTitle';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ActionButton } from '@/components/admin/ActionButton';
@@ -23,9 +24,9 @@ export default async function FeaturedPage() {
     </section>
   );
   return (
-    <div className="space-y-10">
+    <div data-desk="featured" className="space-y-10">
       <div>
-        <h1 className="display wave-under w-fit text-5xl">Featured</h1>
+        <DeskTitle section="Editorial picks" photo="sunset-picnic">Featured</DeskTitle>
         <p className="mt-2 max-w-2xl text-sm text-ink-3">Editor’s picks appear first on dashboards, lists and the map. Featured challenges are offered more often.</p>
       </div>
       <Section title="Events" empty={!events.length}>

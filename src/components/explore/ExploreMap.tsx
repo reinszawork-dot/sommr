@@ -1,6 +1,7 @@
 'use client';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { loadMap } from '@/lib/load-map';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, Marker } from 'maplibre-gl';
@@ -107,9 +108,8 @@ export function ExploreMap({
     const box = mapEl.current;
     if (!box || layout === 'wait') return;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
-      ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       map = new ml.Map({
         container: box,
         style: MAP_STYLE_URL,
@@ -393,7 +393,7 @@ export function ExploreMap({
         if (!map) return;
         if (userMarker.current) userMarker.current.setLngLat([lng, lat]);
         else {
-          const ml = await import('maplibre-gl');
+          const ml = await loadMap();
           const el = document.createElement('div');
           el.className = 'me-dot';
           el.setAttribute('role', 'img');
@@ -821,7 +821,7 @@ export function ExploreMap({
   if (!desktop) return app;
   return (
     <div id="main" className="pb-10">
-      <div className="trail-heading"><strong>Off the path</strong><span>Explore places near you</span></div>
+      <div className="trail-heading"><span>South Africa · Local guide</span><strong>Off the path</strong></div>
       <div className="explore-filters relative mx-auto mt-5 max-w-[1240px] px-10">{chips}</div>
       <div className="mx-auto mt-6 max-w-[1240px] px-10">{app}</div>
     </div>

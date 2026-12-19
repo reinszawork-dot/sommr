@@ -1,6 +1,7 @@
 'use client';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { loadMap } from '@/lib/load-map';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource } from 'maplibre-gl';
@@ -30,9 +31,8 @@ export function EventsMap({ events, center, returnTo }: { events: EventPinData[]
     const box = el.current;
     if (!box) return;
     (async () => {
-      const ml = await import('maplibre-gl');
+      const ml = await loadMap();
       if (cancelled) return;
-      ml.setWorkerUrl(`/vendor/maplibre-gl-worker-${ml.getVersion()}.mjs`);
       const map = new ml.Map({ container: box, style: MAP_STYLE_URL, center: [center.lng, center.lat], zoom: 11, attributionControl: { compact: true } });
       mapRef.current = map;
       map.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
