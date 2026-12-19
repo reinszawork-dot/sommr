@@ -9,10 +9,10 @@ export const BRAND = {
   ink: '#04302f',
   plum: '#04302f',
   berry: '#a8286e',
-  pink: '#ff4d8d',
+  pink: '#ff7657',
   coral: '#ff6b6b',
   sun: '#ff7a1a',
-  lemon: '#ffc857',
+  lemon: '#ffbd63',
 } as const;
 
 /**

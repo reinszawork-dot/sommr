@@ -7,7 +7,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
         <div style={{ textAlign: 'center', padding: 24 }}>
           <h1 style={{ fontWeight: 500 }}>Somer hit a snag</h1>
           <p style={{ color: '#8a4470' }}>Please refresh the page.</p>
-          <button onClick={reset} style={{ marginTop: 16, padding: '10px 20px', borderRadius: 999, border: 0, background: '#d61f69', color: '#fff7ea' }}>
+          <button onClick={reset} style={{ marginTop: 16, padding: '10px 20px', borderRadius: 999, border: 0, background: '#993e29', color: '#fff7ea' }}>
             Try again
           </button>
         </div>

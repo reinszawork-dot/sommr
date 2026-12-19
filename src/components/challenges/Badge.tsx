@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { AchievementDef } from '@/lib/achievements';
 import { formatDateWithYear } from '@/lib/time';
 
@@ -13,7 +14,7 @@ export function Badge({ a, earnedAt, progress, index = 0 }: { a: AchievementDef;
     <li data-reveal="" style={{ ['--i' as string]: index % 4 }}>
       <div className={`group card flex h-full flex-col items-center p-5 text-center ${earned ? 'card-hover' : 'border-transparent bg-transparent shadow-none'}`}>
       {/* Unearned badges print faded, like a stamp not yet inked. */}
-      <img
+      <Image
         src={`/art/painted/badge-${artFor(a)}.webp`}
         alt=""
         width={96}

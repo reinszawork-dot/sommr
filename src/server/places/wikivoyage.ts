@@ -96,7 +96,7 @@ async function articleFor(name: string): Promise<{ title: string; text: string }
 export async function importWikivoyage(): Promise<{ towns: number; listings: number }> {
   let towns = 0, listings = 0;
   for (const c of CITIES) {
-    let article: { title: string; text: string } | null = null;
+    let article: { title: string; text: string } | null;
     try { article = await articleFor(c.name); } catch { continue; }
     if (!article) continue;
     towns++;

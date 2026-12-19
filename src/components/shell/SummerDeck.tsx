@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, useTransition } from 'react';
+import { useCallback, useState, useRef, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { SunMark } from '../ui/Logo';
@@ -8,12 +8,12 @@ import styles from './SummerDeck.module.css';
 import './summer.css';
 
 const slides = [
-  ['/', 'Home', 'Dive', 'in', 'Find a plan', '#8ecfff', '#092f52'],
-  ['/whats-on', 'What’s on', 'What’s', 'on?', 'See the tickets', '#042f30', '#ff77ab'],
-  ['/plans', 'Day plans', 'Day', 'plans', 'Build my day', '#fff0cf', '#b52340'],
-  ['/explore', 'Explore', 'Go', 'explore', 'Explore the map', '#c7db81', '#163f29'],
-  ['/challenges', 'Challenges', 'Game', 'on', 'Take a challenge', '#ff854a', '#58192b'],
-  ['/my-summer', 'My summer', 'My', 'summer', 'Open my album', '#ff80ae', '#491635'],
+  ['/', 'Home', 'Dive', 'in', 'Find a plan', '#f5e9d5', '#123d40'],
+  ['/whats-on', 'What’s on', 'What’s', 'on?', 'See the tickets', '#042f30', '#ff9878'],
+  ['/plans', 'Day plans', 'Day', 'plans', 'Build my day', '#fff5e5', '#993e29'],
+  ['/explore', 'Explore', 'Go', 'explore', 'Explore the map', '#d9e78a', '#163f29'],
+  ['/challenges', 'Challenges', 'Game', 'on', 'Take a challenge', '#f28c38', '#58192b'],
+  ['/my-summer', 'My summer', 'My', 'summer', 'Open my album', '#ffd6bc', '#723324'],
 ];
 // Artwork and page themes retain their original asset numbers.
 const themes = [0,3,2,1,4,5];
@@ -22,7 +22,13 @@ const wrap = (n: number) => (n + slides.length) % slides.length;
 export function SummerDeck({children, member=false, admin=false}: {children: React.ReactNode; member?:boolean; admin?:boolean}) {
   const path = usePathname();
   const current = slides.findIndex(s => s[0] === path || (s[0]==='/whats-on' && path.startsWith('/events/')) || (s[0]==='/my-summer' && ['/my-summer/saved','/my-summer/bucket-list'].includes(path)));
-  if (current < 0) return children;
+  if (current < 0) {
+    const chapter = path.startsWith('/plans/') || path.startsWith('/moods/') ? 'route'
+      : path.startsWith('/my-summer/') || path === '/profile' ? 'journal'
+      : path.startsWith('/this-weekend/') || path === '/submit/event' ? 'live'
+      : 'coast';
+    return <div data-chapter={chapter}>{children}</div>;
+  }
   return <Deck key={current} current={current} member={member} admin={admin}>{children}</Deck>;
 }
 
@@ -46,7 +52,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
   const stage=useRef<HTMLDivElement>(null);
   const block = useRef(0);
   const [href,name,top,bottom,label,background,color] = slides[index];
-  function move(d:number) {
+  const move = useCallback((d:number) => {
     if(leaving || pending) return;
     if(!open) window.scrollTo({top:0,behavior:'instant'});
     stage.current?.removeAttribute('data-panning');
@@ -54,7 +60,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     setDirection(d);
     setIndex(i=>wrap(i+d));
     setOpen(true);
-  }
+  }, [leaving, pending, open]);
   function enter() {
     if(leaving || pending) return;
     const target = href==='/' ? '/?view=home' : href;
@@ -66,7 +72,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
         setLeaving(false);
         requestAnimationFrame(()=>returning.current?.focus({preventScroll:true}));
       } else navigate(()=>router.push(target));
-    },matchMedia('(prefers-reduced-motion:reduce)').matches?0:720);
+    },matchMedia('(prefers-reduced-motion:reduce)').matches?0:400);
   }
   useEffect(()=>{
     if(!open) return;
@@ -78,7 +84,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     }
     window.addEventListener('keydown',keys);
     return ()=>window.removeEventListener('keydown',keys);
-  },[open,current,leaving,pending]);
+  },[open,current,leaving,move]);
   return <div className={styles.shell} data-season={themes[current]}
     onPointerDown={e=>{
       start.current=null;
@@ -119,7 +125,7 @@ function Deck({current, children,member,admin}: {current:number; children:React.
     {open && <section className={styles.deck} data-leaving={leaving} aria-busy={leaving} style={{background,color}} aria-label="Summer sections">
       <div className={styles.row}><button onClick={()=>router.push(member?'/profile':'/login')} aria-label="Account"><SunMark size={28}/> Somer</button>
       <button onClick={enter}>{name} ↓</button></div>
-      <small aria-live="polite">{name} · 0{index+1} / 06</small>
+      <small aria-live="polite">{name} · 0{index+1} / 06<i className={styles.index} aria-hidden="true"><b style={{transform: "translateX("+index*100+"%)"}} /></i></small>
       {leaving && <span className={styles.loading} role="status">Opening {name}…</span>}
       {leaving && <div className={styles.paint} aria-hidden="true">
         <svg viewBox="0 0 100 30" preserveAspectRatio="none">

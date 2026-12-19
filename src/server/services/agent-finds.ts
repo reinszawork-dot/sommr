@@ -23,7 +23,7 @@ export async function pinAddress(text: string): Promise<Pin | null> {
       const res = await fetch(url, { signal: AbortSignal.timeout(10_000), cache: 'no-store' });
       const hit = res.ok ? ((await res.json()) as { results?: { lat: number; lon: number }[] }).results?.[0] : undefined;
       if (hit) return { lat: hit.lat, lng: hit.lon };
-    } catch {}
+    } catch { /* Continue with the fallback geocoder. */ }
   }
   try {
     return await geocodeOne(text);

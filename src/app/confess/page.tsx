@@ -17,7 +17,7 @@ const RULES = [
 
 export default function ConfessPage() {
   return (
-    <main className="mx-auto max-w-2xl px-5 pb-16 pt-6 sm:px-8">
+    <main className="edition confess mx-auto max-w-2xl px-5 pb-16 pt-6 sm:px-8">
       <Link href="/" className="inline-block" aria-label="Somer home">
         <Logo />
       </Link>
@@ -26,6 +26,7 @@ export default function ConfessPage() {
         <span className="sticker bg-lemon text-ink" style={{ rotate: '3deg' }}>100% anonymous</span>
       </div>
       <h1 className="display mt-4 text-5xl sm:text-6xl">Confess your summer</h1>
+      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/beach-sunset.jpg)" }} />
       <div className="wave-rule mt-4 w-40" aria-hidden="true" />
       <p className="mt-4 text-lg text-ink-2">
         The braai that got out of hand. The holiday crush. The thing your mom still doesn’t know. Tell us. No sign-in, no name. The best ones

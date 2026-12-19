@@ -9,15 +9,12 @@ const save = (name, body) => writeFileSync(new URL(name, OUT), body);
 
 // Tropicana navy: the ink for outlines, silhouettes and the pattern.
 const INK = '#04302f';
-const PINK = '#ff4d8d';
-const PINK_DEEP = '#d61f69';
-const ORANGE = '#ff6f61';
-const LEMON = '#ffc857';
+const PINK = '#ff7657';
+const ORANGE = '#ff7657';
+const LEMON = '#ffbd63';
 const TEAL = '#3dbca8';
 const CREAM = '#fff7ea';
 const f = (n) => Math.round(n * 10) / 10;
-let seed = 11;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
 /* ── Background pattern: tiny coconuts, palms, waves, suns, hibiscus and tribal marks ── */
 const icon = {

@@ -1,15 +1,8 @@
-import Link from 'next/link';
-import { ViewTransition } from 'react';
-import { MapPin } from 'lucide-react';
 import { Braai, Camper, CurlWave, DiscoBall, Hibiscus, Palm, Protea, Sun, Surfboard } from '@/components/brand/Art';
-import { SaveButton } from '@/components/common/SaveButton';
-import { FallbackImage } from '@/components/common/FallbackImage';
 import type { CategoryLite } from '@/components/common/CategoryGlyph';
-import { getCity } from '@/lib/cities';
 import { dateBlock, dateRangeLabel, effectiveEnd, isMultiDay, relativeLastDay, type EventTimes } from '@/lib/event-dates';
 import { formatDayNumber, formatMonthShort, formatTime, relativeDay } from '@/lib/time';
-import { saveEventAction } from '@/server/actions/activity';
-import { priceLabel, type EventRow } from '@/server/events/service';
+import { type EventRow } from '@/server/events/service';
 import { PaintedTicket } from '@/components/events/PaintedTicket';
 
 /** Start time as people should read it: never a made-up time when the organiser hasn't announced one. */

@@ -109,9 +109,7 @@ Photos stay in the database by default. To use Supabase Storage instead, create 
 - **Next.js 16** (App Router, React 19, Server Components and Server Actions) with **TypeScript** and **Tailwind CSS 4**; **Framer Motion** (`motion`) for layout animations.
 - **PostgreSQL** through `pg`, with a tiny injection-safe SQL builder (`src/server/sql.ts`) and plain SQL migrations (`migrations/`). PGlite for zero-setup development and tests.
 - **MapLibre GL** with **OpenFreeMap** vector tiles, restyled to SOMMR's light, soft-blue palette.
-- **Look:** the pink and orange sunset. A cream page with plum text; the landing page opens on a drawn Table Mountain sunset (`public/art/cape-town.svg`) with a pink script headline, and page headers sit on a sunset gradient with a striped sun, palms and water (`src/components/ui/SunsetScene.tsx`), with cream headlines outlined in plum. Pink, coral, orange and lemon for stickers, buttons and date blocks, single-line summer drawings (`src/components/ui/SummerArt.tsx`). Lemon (`.mark`) is kept for *when* something is on. The logo and icons come from `src/lib/brand.ts`.
-- **Fonts:** Shrikhand for the landing headline only; Pacifico for a few script accents.
-- **Fonts:** Schibsted Grotesk (one variable file for every weight), self-hosted via `next/font`.
+- SOMER uses Coastal Summer, Golden Hour and Tropical Escape. Shared tokens and controls live in src/app/globals.css. The six covers use SummerDeck.module.css and section compositions use summer.css. Use Schibsted Grotesk for reading and controls, Anton for poster type and Knewave for brush lettering. Check both motion preferences.
 - **Photography:** curated, verified photos from Unsplash under the Unsplash License, bundled in `public/photos` (see `src/lib/photos.ts`). Photos of Camps Bay, Clifton, Muizenberg, Boulders Beach, Durban, Cape Town, Johannesburg and Blyde River Canyon are labelled with their real locations; the rest are used as generic summer imagery.
 
 ### Motion
@@ -201,3 +199,9 @@ The smoke test (16 checks) signs up real accounts, completes and swaps challenge
 - OpenStreetMap coverage varies by town; admins can add missing places, and fixing them on OpenStreetMap helps everyone.
 - The public Overpass and Nominatim services are free community resources with fair-use limits. For heavy traffic, point `OVERPASS_URLS` / `NOMINATIM_URL` at a paid or self-hosted instance.
 - English only for now.
+
+### Quality checks
+
+Use Node 24 and run `npm ci`. Run `npm run lint` for ESLint, including TypeScript, Next.js Core Web Vitals and React Hooks checks. Warnings fail the command. Run `npm run verify` to lint, generate route types, check TypeScript and run Vitest. Then run `npm run build` against a local environment without production migration flags.
+
+GitHub Actions runs verification and a build for pull requests and pushes to main or codex branches. Vercel runs lint before the existing build and predeploy script. Keep production promotion under owner control.

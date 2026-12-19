@@ -108,10 +108,10 @@ export default async function AdminOverview() {
         <h2 className="display mb-4 text-3xl">Configuration</h2>
         <ul className="card divide-y divide-line">
           {config.map((x) => (
-            <li key={x.label} className="flex items-center gap-3 px-5 py-3.5 text-sm">
+            <li key={x.label} className="grid grid-cols-[18px_1fr] items-center sm:flex gap-3 px-5 py-3.5 text-sm">
               {x.ok ? <CircleCheck size={18} className="text-leaf" aria-hidden="true" /> : <KeyRound size={18} className="text-sun-deep" aria-hidden="true" />}
-              <span className="w-44 shrink-0 font-medium">{x.label}</span>
-              <span className="text-ink-3">{x.detail}</span>
+              <span className="sm:w-44 shrink-0 font-medium">{x.label}</span>
+              <span className="col-start-2 text-ink-3 [overflow-wrap:anywhere]">{x.detail}</span>
             </li>
           ))}
         </ul>

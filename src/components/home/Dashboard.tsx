@@ -11,7 +11,7 @@ import { ChallengeCard } from '@/components/challenges/ChallengeCard';
 import { Counter } from '@/components/ui/Counter';
 import { sunTimes } from '@/lib/sun';
 import { rowWhen } from '@/components/events/EventCard';
-import { dateKey, daysLeftInWeek, formatLongDate, formatTime } from '@/lib/time';
+import { dateKey, daysLeftInWeek, formatTime } from '@/lib/time';
 import { listEvents } from '@/server/events/service';
 import type { SessionUser } from '@/server/auth';
 import { bucketProgress, listBucket } from '@/server/services/bucket';

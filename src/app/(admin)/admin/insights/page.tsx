@@ -44,7 +44,7 @@ function BarChart({ data, caption, unit }: { data: { key: string; label: string;
         <span>{data.at(-1)?.label}</span>
       </div>
       <figcaption className="sr-only">{caption}</figcaption>
-      <table className="sr-only">
+      <div className="sr-only"><table>
         <caption>{caption}</caption>
         <tbody>
           {data.map((d) => (
@@ -56,7 +56,7 @@ function BarChart({ data, caption, unit }: { data: { key: string; label: string;
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </figure>
   );
 }

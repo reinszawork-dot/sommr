@@ -2,24 +2,22 @@
 
 /* ─────────────────────────────  Somer design tokens  ───────────────────────────── */
 @theme {
-  /* Tropical palette (15 Dec 2026): Teal Green #006d6f, Turquoise #3dbca8, Sunshine Yellow #ffc857,
-     Coral #ff6f61 and Tropical Pink #ff4d8d on cream poster paper, with faint coconuts, palms and
-     tribal marks. Text is a very deep teal that reads on every palette colour. Deeper coral and pink
-     carry headlines and cream text where the bright ones are too light.
-     Contrast checked for WCAG AA (see tests/theme.test.ts). */
-  --color-cream: #fff4df;
-  --color-paper: #fffaf0;
+  --color-ocean: #246bce;
+  --color-lime: #d9e78a;
+  --color-tangerine: #f28c38;
+  --color-cream: #fff5e5;
+  --color-paper: #faf6ed;
   /* Jungle greens for leaves, palms and the night bands (complements the teal). */
   --color-jungle: #1f7a4c;
   --color-jungle-deep: #0d4a33;
-  --color-sand: #e2f5f0;
+  --color-sand: #f5e9d5;
   --color-sand-2: #c9ece3;
   --color-line: #d3ebe5;
   --color-line-strong: #9fcdc2;
   /* Deep teal: headings, body text, icons. */
   --color-ink: #04302f;
   --color-night: #04302f;
-  --color-plum: #150013;
+
   --color-ink-2: #1d4f4c;
   --color-ink-3: #2c4842;
   /* Deep coral for small painted labels and headline letters on paper. */
@@ -27,13 +25,11 @@
   --color-coral-deep: #d94a3c;
 
   --color-plum: #04302f;
-  --color-berry: #c81d62;
-  /* Tropical Pink, and a deeper pink for fills that carry cream text. */
-  --color-pink: #ff4d8d;
-  --color-pink-deep: #d61f69;
-  --color-pink-soft: #ffe0ec;
-  /* Coral stands in for orange: the palette has no orange. */
-  --color-sun: #ff6f61;
+  --color-berry: #973c2b;
+  --color-pink: #ff7657;
+  --color-pink-deep: #993e29;
+  --color-pink-soft: #ffe2cc;
+  --color-sun: #ff7657;
   --color-sun-deep: #b5402f;
   --color-sun-soft: #ffeac2;
   /* Teal Green (links, selected filters, focus) and Turquoise (fills, shadows). */
@@ -45,11 +41,11 @@
   --color-sky: #c9efe6;
   --color-leaf: #3dbca8;
   --color-leaf-soft: #dbf3ec;
-  --color-coral: #ff6f61;
+  --color-coral: #ff7657;
   --color-coral-soft: #ffe2dc;
   /* Sunshine Yellow: dates and highlights. */
-  --color-lemon: #ffc857;
-  --color-mark: #ffc857;
+  --color-lemon: #ffbd63;
+  --color-mark: #ffbd63;
   --color-danger: #b4432f;
   --color-danger-soft: #f9ded6;
 
@@ -59,8 +55,6 @@
   --font-display: var(--font-knewave), ui-sans-serif, system-ui, sans-serif;
   /* Tall condensed poster capitals for tickets, dates, labels and buttons (Anton). */
   --font-hand: var(--font-anton), 'Arial Narrow', ui-sans-serif, sans-serif;
-  /* Sign-painter script for a few short flourishes, never body text (Mr Dafoe). */
-  --font-script: var(--font-dafoe), 'Brush Script MT', cursive;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-card: 0 1px 0 rgb(4 48 47 / 0.05), 0 14px 30px -20px rgb(4 48 47 / 0.35);
@@ -177,7 +171,8 @@ body {
   }
   /* Script tagline under a headline. */
   .script {
-    font-family: var(--font-script);
+    font-family: var(--font-sans);
+    font-style: italic;
     font-weight: 400;
     letter-spacing: 0;
   }
@@ -301,12 +296,12 @@ body {
     gap: 0.5rem;
     height: 2.85rem;
     padding: 0 1.3rem;
-    border-radius: 12px;
-    font-family: var(--font-hand);
-    font-size: 1.05rem;
-    font-weight: 400;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: .96rem;
+    font-weight: 720;
+    letter-spacing: -.015em;
+    text-transform: none;
     white-space: nowrap;
     user-select: none;
     transition:
@@ -326,18 +321,14 @@ body {
   }
   /* Deep pink with cream letters: the main action. */
   .btn-primary {
-    background: var(--color-pink-deep);
-    color: var(--color-cream);
-    box-shadow: 0 4px 0 var(--color-ink);
+    background: var(--action, var(--color-pink-deep));
+    color: #fffaf2;
   }
   .btn-primary:hover:not(:disabled) {
-    background: #c4185d;
-    box-shadow: 0 6px 0 var(--color-ink);
+    background: color-mix(in srgb, var(--action, var(--color-pink-deep)), black 15%);
     transform: translateY(-2px);
   }
-  .btn-primary:active:not(:disabled) {
-    box-shadow: 0 1px 0 var(--color-ink);
-  }
+  .btn-primary:active:not(:disabled) { transform: scale(.975); }
   .btn-sun {
     background: var(--color-lemon);
     color: var(--color-ink);
@@ -639,14 +630,14 @@ body {
    switches off under prefers-reduced-motion. */
 :root {
   --dur-micro: 160ms;
-  --dur-fast: 260ms;
+  --dur-fast: 200ms;
   --dur-base: 440ms;
   --dur-slow: 760ms;
-  --dur-reveal: 650ms;
+  --dur-reveal: 430ms;
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --stagger: 70ms;
+  --stagger: 45ms;
   interpolate-size: allow-keywords;
 }
 
@@ -1574,119 +1565,6 @@ button.plan-slot:hover {
   background: var(--color-sand);
 }
 
-/* ── Summer countdown (see <SummerCountdown>): light that follows the SA time
-   of day, a slow drift over Camps Bay, two wave lines and a few sun motes.
-   Ambient loops run only while the card is on screen ([data-live]). ── */
-.cd-digits {
-  display: inline-flex;
-  overflow: hidden;
-  /* Room for the roll without clipping descenders. */
-  padding-block: 0.04em;
-  margin-block: -0.04em;
-}
-.cd-digit {
-  display: inline-block;
-}
-.cd-glow {
-  opacity: 0;
-  transition: opacity 1600ms var(--ease-soft);
-  background: radial-gradient(circle at var(--sun-x) var(--sun-y), rgb(var(--glow) / 0.75), rgb(var(--glow) / 0.18) 40%, transparent 70%);
-  mix-blend-mode: soft-light;
-}
-.cd[data-phase] .cd-glow {
-  opacity: 1;
-}
-.cd-waves path {
-  fill: rgb(255 255 255 / 0.1);
-}
-.cd-wave-front path {
-  fill: rgb(255 255 255 / 0.14);
-}
-.cd-wave {
-  transform-box: fill-box;
-}
-.cd-motes span {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgb(255 244 210 / 0.85);
-  box-shadow: 0 0 6px 1px rgb(255 220 150 / 0.6);
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cd-digit {
-    animation: digit-roll 520ms var(--ease-soft) both;
-  }
-  .cd-scene {
-    animation: cd-drift 38s var(--ease-in-out) infinite alternate;
-  }
-  .cd-glow {
-    animation: cd-sun 24s var(--ease-in-out) infinite alternate;
-  }
-  .cd-wave-back {
-    animation: cd-wave 14s linear infinite;
-  }
-  .cd-wave-front {
-    animation: cd-wave 9s linear infinite reverse;
-  }
-  .cd-motes span {
-    animation: cd-mote 9s var(--ease-in-out) infinite;
-  }
-  .cd:not([data-live]) :is(.cd-scene, .cd-glow, .cd-wave, .cd-motes span) {
-    animation-play-state: paused;
-  }
-}
-@keyframes digit-roll {
-  from {
-    transform: translate3d(0, 70%, 0);
-    opacity: 0;
-    filter: blur(3px);
-  }
-  to {
-    transform: none;
-    opacity: 1;
-    filter: none;
-  }
-}
-@keyframes cd-drift {
-  from {
-    transform: scale(1.08) translate3d(-1.5%, 0, 0);
-  }
-  to {
-    transform: scale(1.12) translate3d(1.5%, -1%, 0);
-  }
-}
-/* The sun's light slips slowly toward the horizon and back. */
-@keyframes cd-sun {
-  from {
-    transform: translate3d(0, -3%, 0);
-  }
-  to {
-    transform: translate3d(-4%, 5%, 0);
-  }
-}
-@keyframes cd-wave {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-@keyframes cd-mote {
-  0%,
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  40%,
-  60% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(4px, -14px, 0);
-  }
-}
-
-
 /* ── Glass bars: frosted white over whatever scrolls beneath ── */
 .glass {
   background: rgb(255 246 236 / 0.82);
@@ -1708,7 +1586,7 @@ button.plan-slot:hover {
   z-index: -2;
   background:
     radial-gradient(circle at 76% 30%, #ffb02e 0 15%, transparent 34%),
-    radial-gradient(circle at 24% 34%, #ff4d8d 0 14%, transparent 38%),
+    radial-gradient(circle at 24% 34%, #ff7657 0 14%, transparent 38%),
     radial-gradient(circle at 62% 80%, #5aa2f5 0 12%, transparent 36%),
     #ffd3c4;
 }
@@ -3250,158 +3128,6 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
   color: #ff8cb4;
 }
 
-/* ─────────────────────────────  Home: the summer countdown as a summer-pass ticket  ───────────────────────────── */
-.cdt {
-  position: relative;
-  height: 100%;
-  min-height: 520px;
-  display: flex;
-  flex-direction: column;
-  filter: drop-shadow(0 6px 0 var(--color-ink));
-  color: var(--color-cream);
-}
-.cdt-top {
-  position: relative;
-  flex: 1;
-  border-radius: 18px 18px 0 0;
-  overflow: hidden;
-  background: #0b7480;
-  padding: 26px 24px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-.cdt-top > .cdt-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 0 !important;
-  background: center 60% / cover no-repeat;
-  opacity: 0;
-  transition: opacity 1.6s ease;
-}
-.cdt-scene.on {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cdt-scene {
-    transition: none;
-  }
-}
-.cdt-top::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: linear-gradient(rgb(4 48 47 / 0.15), rgb(4 48 47 / 0.4) 45%, rgb(4 48 47 / 0.88));
-}
-.cdt-top > * {
-  position: relative;
-  z-index: 1;
-}
-.cdt-tag {
-  align-self: flex-start;
-  font: 400 15px var(--font-hand);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  background: var(--color-lemon);
-  color: var(--color-ink);
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 2px solid var(--color-ink);
-  rotate: -2deg;
-}
-.cdt-n {
-  font: 400 clamp(7rem, 13vw, 10.5rem) / 0.82 var(--font-hand);
-  margin-top: 14px;
-  text-shadow: 0 6px 0 rgb(4 48 47 / 0.7);
-}
-.cdt-u {
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--color-lemon);
-  rotate: -4deg;
-  margin: 2px 0 0 10px;
-  text-shadow: 0 3px 0 rgb(4 48 47 / 0.7);
-}
-.cdt-clock {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-.cdt-clock > span {
-  font: 400 1.35rem var(--font-hand);
-  background: rgb(4 48 47 / 0.78);
-  border: 2px solid var(--color-cream);
-  border-radius: 10px;
-  padding: 4px 10px;
-}
-.cdt-clock small {
-  font-size: 0.75rem;
-  margin-left: 2px;
-}
-.cdt-tear {
-  border-top: 4px dashed var(--color-ink);
-  position: relative;
-  z-index: 2;
-}
-.cdt-stub {
-  position: relative;
-  background: var(--color-lemon);
-  color: var(--color-ink);
-  border-radius: 0 0 18px 18px;
-  padding: 18px 24px 20px;
-  -webkit-mask:
-    radial-gradient(circle 14px at 0 0, #0000 98%, #000) left top / 51% 100% no-repeat,
-    radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right top / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 14px at 0 0, #0000 98%, #000) left top / 51% 100% no-repeat,
-    radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right top / 51% 100% no-repeat;
-}
-.cdt-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font: 400 0.85rem var(--font-hand);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.cdt-holes {
-  display: grid;
-  grid-template-columns: repeat(30, 1fr);
-  gap: 3px;
-  margin: 12px 0 12px;
-}
-.cdt-holes i {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid var(--color-ink);
-}
-.cdt-holes i.on {
-  background: var(--color-ink);
-}
-.cdt-ms {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-.cdt-bc {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-}
-.cdt-bc b {
-  font: 400 0.8rem var(--font-hand);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.cdt-bars {
-  flex: 0 1 140px;
-  min-width: 60px;
-  height: 28px;
-  background: repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 4px, var(--color-ink) 4px 7px, transparent 7px 9px, var(--color-ink) 9px 10px, transparent 10px 13px);
-}
-
 /* Explore: the "you are here" dot, map blue so it reads as "you" (#1a5bc4 under white text is 6:1) */
 .me-dot {
   position: relative;
@@ -3445,3 +3171,57 @@ body:has(.bleed-top) .masthead :is(nav a, .text-ink, .text-ink-2) {
   from { transform: scale(0.6); opacity: 1; }
   to { transform: scale(1.8); opacity: 0; }
 }
+/* Editorial sections and account surfaces */
+[data-chapter], .studio, .access, .arrival {
+  --action: #096769;
+  --color-line: #d2ded6;
+  --color-line-strong: #819e93;
+  background: var(--color-paper);
+  min-height: 100dvh;
+}
+[data-chapter="route"], .arrival { --action: #993e29; background: var(--color-cream); }
+[data-chapter="journal"] { --action: #88402d; background: #f8ebda; }
+[data-chapter="live"] { --action: #124e54; --color-lemon: #ffc28d; }
+.studio { --color-sand: #e7efea; --color-paper: #fffdf8; background: #f4f3ea; }
+.studio header { border-top: 4px solid var(--action); }
+.studio main :is(.grid, .flex) > * { min-width: 0; }
+.studio main .card { max-width: 100%; box-shadow: none; border-radius: 12px; }
+.studio main :is(h1,h2,h3,.btn) { overflow-wrap: anywhere; }
+.studio main .btn { white-space: normal; height: auto; min-height: 44px; padding-block: 8px; }
+.studio h1, .access h1, .edition h1, [data-chapter] h1.display, .arrival h1 {
+  font: 780 clamp(2.35rem,5vw,4.6rem)/1.02 var(--font-sans);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.studio main :is(h2,h3,.display:not(h1)) { font-family: var(--font-sans); font-weight: 760; letter-spacing: -.04em; }
+.studio h1 { font-size: clamp(2rem,4vw,3.4rem); }
+.studio h1.wave-under { background: none; padding-bottom: 0; }
+.studio h1::before, .arrival main::before, .access main h1::before {
+  content: ""; display: block; width: 74px; height: 6px; margin-bottom: 16px;
+  background: linear-gradient(90deg,var(--color-ocean) 33%,var(--color-tangerine) 33% 66%,var(--color-lime) 66%);
+}
+.access { background: var(--color-cream); }
+.access-photo { min-height: 144px; }
+.access main { border-top: 6px solid var(--color-coral); }
+.arrival { border-top: 8px solid var(--color-tangerine); }
+.edition .panorama {
+  margin-block: 26px; height: clamp(110px,18vw,208px);
+  background: center 55% / cover; border-radius: 4px 48px 4px 4px;
+}
+.terms .panorama, .privacy .panorama { height: clamp(80px,10vw,128px); }
+.confess .panorama { background-position: center 65%; border-radius: 50% 50% 0 0 / 32% 32% 0 0; }
+.organisers .panorama { height: clamp(180px,25vw,300px); }
+.edition .legal { font-size: 1.06rem; line-height: 1.75; }
+.edition .legal h2 { letter-spacing: -.035em; margin-top: 2em; }
+@media(max-width:1023px) {
+  .access { grid-template-rows: clamp(128px,21svh,208px) 1fr; }
+  .access-photo > span { scale:.68; top:6px; right:8px; }
+  .access main .page-enter { padding-block: 24px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .panorama, .access-photo { animation: coast-open .46s var(--ease-soft); }
+  .studio h1::before, .access h1::before { transform-origin: left; animation: stripe-in .32s var(--ease-soft); }
+}
+@keyframes coast-open { from { clip-path: inset(0 9% 0 0); opacity: .68; } }
+@keyframes stripe-in { from { transform: scaleX(.22); } }

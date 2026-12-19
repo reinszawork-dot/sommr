@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
-<rect width="320" height="360" fill="#064446"/>
-<g transform="translate(160 180)">
-<circle r="150" stroke="#126263" fill="none"/><circle r="160" stroke="#126263" fill="none"/><circle r="170" stroke="#126263" fill="none"/><circle r="180" stroke="#126263" fill="none"/><circle r="190" stroke="#126263" fill="none"/><circle r="200" stroke="#126263" fill="none"/><circle r="210" stroke="#126263" fill="none"/><circle r="220" stroke="#126263" fill="none"/><circle r="230" stroke="#126263" fill="none"/><circle r="240" stroke="#126263" fill="none"/>
-<g transform="rotate(-23)"><rect x="-125" y="-33" width="17" height="66" rx="9" fill="#ff71a6"/><rect x="-102" y="-56" width="17" height="112" rx="9" fill="#fff4df"/><rect x="-79" y="-98" width="17" height="196" rx="9" fill="#85dfcc"/><rect x="-56" y="-73" width="17" height="146" rx="9" fill="#ff71a6"/><rect x="-33" y="-120" width="17" height="240" rx="9" fill="#fff4df"/><rect x="-10" y="-90" width="17" height="180" rx="9" fill="#85dfcc"/><rect x="13" y="-58" width="17" height="116" rx="9" fill="#ff71a6"/><rect x="36" y="-110" width="17" height="220" rx="9" fill="#fff4df"/><rect x="59" y="-68" width="17" height="136" rx="9" fill="#85dfcc"/><rect x="82" y="-39" width="17" height="78" rx="9" fill="#ff71a6"/><rect x="105" y="-20" width="17" height="40" rx="9" fill="#fff4df"/></g>
-<path id="star" fill="#fff4df" d="M-115 -155 Q-114 -123 -85 -122 Q-114 -120 -115 -88 Q-117 -120 -145 -122 Q-117 -123 -115 -155"/>
-<use href="#star" transform="rotate(180)"/>
-</g></svg>

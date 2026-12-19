@@ -17,12 +17,13 @@ const STEPS = [
 
 export default function OrganisersPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
+    <main className="edition organisers mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
       <Link href="/" className="inline-block" aria-label="Somer home">
         <Logo />
       </Link>
       <p className="eyebrow mt-12">For organisers</p>
       <h1 className="display mt-2 text-5xl sm:text-6xl">List your event on Somer</h1>
+      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/festival-dusk.jpg)" }} />
       <p className="mt-4 max-w-2xl text-lg text-ink-2">
         Running a market, gig, festival, braai day or anything worth going to this summer? Somer helps South Africans find what’s on near them.
         Listing your event is free.

@@ -46,22 +46,22 @@ describe('toSaIso', () => {
 });
 
 describe('eventJsonLd', () => {
-  const ld = eventJsonLd(base) as Record<string, any>;
+  const ld = eventJsonLd(base);
   it('is a schema.org Event in SA time', () => {
     expect(ld['@type']).toBe('Event');
     expect(ld.startDate).toBe('2026-12-20T18:30:00+02:00');
     expect(ld.endDate).toBe('2026-12-20T22:00:00+02:00');
   });
   it('has a South African address and absolute image URLs', () => {
-    expect(ld.location.address).toMatchObject({ addressLocality: 'Cape Town', addressRegion: 'Western Cape', addressCountry: 'ZA' });
-    expect(ld.image[0]).toMatch(/^https?:\/\/.+\/photos\/concert\.jpg$/);
+    expect(ld.location).toMatchObject({ address: { addressLocality: 'Cape Town', addressRegion: 'Western Cape', addressCountry: 'ZA' } });
+    expect(ld.image).toHaveProperty('0', expect.stringMatching(/^https?:\/\/.+\/photos\/concert\.jpg$/));
   });
   it('prices in rand', () => expect(ld.offers).toMatchObject({ price: 250, priceCurrency: 'ZAR', availability: 'https://schema.org/InStock' }));
   it('uses plain dates for all-day events', () => expect(eventJsonLd({ ...base, all_day: true }).startDate).toBe('2026-12-20'));
   it('leaves offers out when the price is unknown', () => expect(eventJsonLd({ ...base, price_min: null, price_max: null, is_free: null }).offers).toBeUndefined());
   it('marks cancelled and sold-out events', () => {
     expect(eventJsonLd({ ...base, status: 'cancelled' }).eventStatus).toBe('https://schema.org/EventCancelled');
-    expect((eventJsonLd({ ...base, sold_out: true }) as Record<string, any>).offers.availability).toBe('https://schema.org/SoldOut');
+    expect(eventJsonLd({ ...base, sold_out: true })).toHaveProperty('offers.availability', 'https://schema.org/SoldOut');
   });
   it('cannot close its script tag', () => expect(jsonLdHtml({ name: '</script><script>alert(1)</script>' })).not.toContain('<'));
 });
@@ -87,7 +87,7 @@ describe('weekend pages', () => {
     const gig = { title: 'Saturday Gig', starts_at: new Date('2026-12-12T18:00:00Z') };
     expect(weekendDescription('Cape Town', [season, gig], wed)).toMatch(/including Saturday Gig, Christmas Show Season\./);
   });
-  it('lists event page URLs', () => expect((eventListJsonLd('x', [base]) as any).itemListElement[0].url).toMatch(/\/events\/4fe6cd46/));
+  it('lists event page URLs', () => expect(eventListJsonLd('x', [base])).toHaveProperty('itemListElement.0.url', expect.stringMatching(/\/events\/4fe6cd46/)));
 });
 
 describe('xmlEscape', () => {

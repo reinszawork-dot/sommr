@@ -122,7 +122,7 @@ export function PlannerMap({
           type: 'circle',
           source: 'places',
           filter: ['has', 'point_count'],
-          paint: { 'circle-color': '#d61f69', 'circle-radius': ['step', ['get', 'point_count'], 13, 10, 16, 40, 20], 'circle-stroke-width': 2.5, 'circle-stroke-color': '#fff6ec' },
+          paint: { 'circle-color': '#993e29', 'circle-radius': ['step', ['get', 'point_count'], 13, 10, 16, 40, 20], 'circle-stroke-width': 2.5, 'circle-stroke-color': '#fff6ec' },
         });
         map.addLayer({
           id: 'cluster-count',

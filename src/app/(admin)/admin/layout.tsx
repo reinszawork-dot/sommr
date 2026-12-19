@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const pending = await maybeOne<{ n: number }>(sql`
     select ((select count(*) from events where status = 'pending') + (select count(*) from places where status = 'pending'))::int as n`);
   return (
-    <div className="min-h-dvh">
+    <div className="studio min-h-dvh">
       <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur-xl">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
           <div className="flex h-14 items-center justify-between">

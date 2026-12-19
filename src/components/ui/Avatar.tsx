@@ -1,5 +1,5 @@
 // Palette inks that all carry cream initials at 4.5:1 or better.
-const TONES = ['#d61f69', '#006d6f', '#b5402f', '#0d4a33', '#004f51', '#c81d62'];
+const TONES = ['#993e29', '#006d6f', '#b5402f', '#0d4a33', '#004f51', '#973c2b'];
 
 export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
   const initials = name

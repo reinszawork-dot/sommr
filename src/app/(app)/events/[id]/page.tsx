@@ -13,7 +13,7 @@ import { SaveButton } from '@/components/common/SaveButton';
 import { ShareButton } from '@/components/common/ShareButton';
 import { WhatsAppButton } from '@/components/common/WhatsAppButton';
 import { TrackedLink } from '@/components/analytics/TrackedLink';
-import { Barcode, DatePanel, StubDate, startTime } from '@/components/events/EventCard';
+import { Barcode, StubDate, startTime } from '@/components/events/EventCard';
 import { NightPhoto } from '@/components/events/PaintedTicket';
 import { EventGallery } from '@/components/events/EventGallery';
 import { isTicketSite } from '@/lib/tickets';
@@ -73,7 +73,6 @@ export default async function EventPage({ params, searchParams }: PageProps<'/ev
   const ticketLink = isTicketSite(e.ticket_url);
   const photos = [e.image_url, ...e.gallery].filter((p): p is string => !!p);
   const linkLabel = !ticketLink ? 'Event info' : e.is_free ? 'Event details' : 'Get tickets';
-  const photoHost = (() => { try { return new URL(e.image_url ?? '').hostname.replace(/^www\./, ''); } catch { return null; } })();
   const location = [e.venue_name, e.address && e.address !== e.venue_name ? e.address : null, !e.address ? city?.name : null].filter(Boolean).join(', ');
 
   return (
@@ -134,21 +133,10 @@ ${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <ViewTransition name={`event-media-${e.id}`} share="morph" default="none">
-          <div className="relative overflow-hidden rounded-[14px] border-2 border-ink shadow-[4px_5px_0_var(--color-ink)] empty:hidden">
-            {photos.length ? (
+          {photos.length > 0 && (
+            <ViewTransition name={`event-media-${e.id}`} share="morph" default="none">
               <EventGallery photos={photos} title={e.title} />
-            ) : (
-              <div className="aspect-[16/9]">
-                <DatePanel event={e} category={cat} />
-              </div>
-            )}
-          </div>
-          </ViewTransition>
-          {photos.length && photoHost ? (
-            <p className="mt-2 text-xs text-ink-3">Photos: {photoHost}</p>
-          ) : (
-            <p className="mt-2 text-xs text-ink-3">No photos of this event yet. Our scouts add the organiser’s photos as they find them.</p>
+            </ViewTransition>
           )}
           {e.featured_note ? (
             <p className="mt-6 -rotate-1 rounded-[10px] bg-lemon px-5 py-4 text-ink shadow-[3px_4px_0_var(--color-ink)]">
@@ -156,7 +144,7 @@ ${multiDay ? 'Check session dates with the organiser.\n' : ''}Who’s keen?`}
               {e.featured_note}
             </p>
           ) : null}
-          <h2 className="hand mt-10 text-[2.4rem] uppercase leading-none sm:text-[2.8rem]">About the event</h2>
+          <h2 className="hand mt-10 first:mt-0 text-[2.4rem] uppercase leading-none sm:text-[2.8rem]">About the event</h2>
           {e.description ? (
             <ExpandableText text={e.description} className="prose-sommr mt-4 max-w-2xl" />
           ) : (

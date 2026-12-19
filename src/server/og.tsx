@@ -25,8 +25,8 @@ export const C = {
   ink3: '#8a4470',
   plum: '#04302f',
   berry: '#a8286e',
-  pink: '#ff4d8d',
-  pinkDeep: '#d61f69',
+  pink: '#ff7657',
+  pinkDeep: '#993e29',
   pinkSoft: '#ffe1ec',
   sun: '#ff7a1a',
   sunDeep: '#b23f08',
@@ -34,15 +34,15 @@ export const C = {
   sea: '#2f7de1',
   seaDeep: '#1f5fb8',
   seaSoft: '#dcebff',
-  leaf: '#ffc857',
+  leaf: '#ffbd63',
   leafSoft: '#ffeadb',
   coral: '#ff6b6b',
   coralSoft: '#ffe0cc',
-  lemon: '#ffc857',
-  mark: '#ffc857',
+  lemon: '#ffbd63',
+  mark: '#ffbd63',
 };
 
-/** Date-block tones and their line drawings, as in the app (SummerArt). */
+/** Date-block tones and their line drawings, for link previews. */
 export const TONES = [
   { bg: C.pinkSoft, ink: C.pinkDeep, art: 'sun' },
   { bg: C.sunSoft, ink: C.sunDeep, art: 'umbrella' },
@@ -229,7 +229,7 @@ function loadPalms() {
 export async function SunsetBackdrop({ sunX = 860, palmsAt = 'right' as 'right' | 'none' } = {}) {
   const palmSrc = palmsAt === 'none' ? null : await loadPalms();
   return (
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex', backgroundImage: 'linear-gradient(180deg, #ff4d8d 0%, #ff6585 34%, #ff8560 58%, #ffa043 80%, #ffc65c 100%)' }}>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1200, height: 630, display: 'flex', backgroundImage: 'linear-gradient(180deg, #ff7657 0%, #ff6585 34%, #ff8560 58%, #ffa043 80%, #ffc65c 100%)' }}>
       <div style={{ position: 'absolute', left: sunX - 230, top: 210, width: 460, height: 460, borderRadius: 999, backgroundImage: 'radial-gradient(circle, rgba(255,210,63,0.55), rgba(255,210,63,0) 62%)', display: 'flex' }} />
       {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
       <img src={SUN} width={300} height={260} alt="" style={{ position: 'absolute', left: sunX - 150, top: 630 - 82 - 260 }} />

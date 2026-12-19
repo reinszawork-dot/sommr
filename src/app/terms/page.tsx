@@ -12,12 +12,13 @@ const UPDATED = '7 December 2026';
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
+    <main className="edition terms mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
       <Link href="/" className="inline-block" aria-label="Somer home">
         <Logo />
       </Link>
       <p className="eyebrow mt-12">Last updated {UPDATED}</p>
       <h1 className="display mt-2 text-5xl">Terms of use</h1>
+      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/waves-aerial.jpg)" }} />
       <div className="legal mt-8 space-y-6 text-ink-2">
         <p>
           Somer is a free app by NextWave Digital, South Africa. By creating an account you agree to these terms and to our{' '}

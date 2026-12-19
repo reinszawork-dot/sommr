@@ -40,7 +40,6 @@ export function NavProgress() {
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
     // finish is stable for the component's lifetime
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function finish() {
@@ -56,7 +55,6 @@ export function NavProgress() {
 
   useEffect(() => {
     finish();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, search]);
 
   return <div className="nav-progress" aria-hidden="true" style={{ ['--p' as string]: p, opacity: visible ? 1 : 0 }} />;

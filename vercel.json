@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/import", "schedule": "17 3 * * *" }]
+  "crons": [
+    {
+      "path": "/api/cron/import",
+      "schedule": "17 3 * * *"
+    }
+  ],
+  "buildCommand": "npm run lint && npm run build"
 }

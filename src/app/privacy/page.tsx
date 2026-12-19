@@ -12,12 +12,13 @@ const UPDATED = '9 December 2026';
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
+    <main className="edition privacy mx-auto max-w-3xl px-5 pb-16 pt-6 sm:px-8">
       <Link href="/" className="inline-block" aria-label="Somer home">
         <Logo />
       </Link>
       <p className="eyebrow mt-12">Last updated {UPDATED}</p>
       <h1 className="display mt-2 text-5xl">Privacy policy</h1>
+      <div className="panorama" aria-hidden="true" style={{ backgroundImage: "url(/photos/twelve-apostles.jpg)" }} />
       <div className="legal mt-8 space-y-6 text-ink-2">
         <p>
           Somer is an app by NextWave Digital, South Africa. This policy explains what personal information we keep about you, why, and what you

@@ -11,14 +11,16 @@
     "dev": "next dev --port 3000",
     "build": "tsx --conditions=react-server scripts/predeploy.ts && next build",
     "start": "next start --port 3000",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "tsx --conditions=react-server scripts/migrate.ts",
     "db:seed": "tsx --conditions=react-server scripts/seed.ts",
     "make-admin": "tsx --conditions=react-server scripts/make-admin.ts",
     "import:events": "tsx --conditions=react-server scripts/import-events.ts",
     "postinstall": "node scripts/copy-vendor.mjs",
-    "db:setup": "npm run db:migrate && npm run db:seed"
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "lint": "eslint src scripts tests *.config.ts *.config.mjs --max-warnings=0",
+    "verify": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.16",
@@ -36,15 +38,20 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@next/eslint-plugin-next": "^16.4.6",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.20.5",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "playwright": "1.63.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "5.1.0"
   }
 }
